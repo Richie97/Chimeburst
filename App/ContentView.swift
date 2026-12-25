@@ -107,8 +107,8 @@ struct ContentView: View {
                     .background(gold, in: Capsule())
             }
             .padding(.top, 8)
-            if game.screen == .welcome, let page = WebPages.privacy {
-                Link("Privacy and help", destination: page)
+            if game.screen == .welcome {
+                Link("Privacy and help", destination: WebPages.privacy)
                     .font(.system(size: 17, weight: .semibold))
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
