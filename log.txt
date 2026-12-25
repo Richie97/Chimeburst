@@ -1,0 +1,1342 @@
+Xcode 26.6
+Build version 17F113
+-rwxr-xr-x  1 runner  staff  766720 Dec 15 05:08 /Applications/Xcode_26.6.app/Contents/Developer/../Applications/Icon Composer.app/Contents/Executables/ictool
+
+/Applications/Xcode_26.6.app/Contents/Developer/../Applications/Icon Composer.app/Contents/Executables:
+total 536
+drwxr-xr-x   3 runner  staff      96 Dec 15 05:08 .
+drwxr-xr-x  11 runner  staff     352 Dec 15 05:09 ..
+-rwxr-xr-x   1 runner  staff  766720 Dec 15 05:08 ictool
+ictool processes Icon Composer documents
+
+Usage:
+
+    ictool input-document --export-image --output-file <output-file-path> --platform <platform> --rendition <rendition> --width <width> --height <height> --scale <scale> [--light-angle <light-angle>] [--tint-color <tint-color>] [--tint-strength <tint-strength>]
+
+    ictool --version
+
+Example Invocations:
+
+    ictool input-document.icon --export-image --output-file output.png --platform iOS --rendition Default --width 1024 --height 1024 --scale 2
+    ictool input-document.icon --export-image --output-file output.png --platform iOS --rendition TintedDark --width 1024 --height 1024 --scale 2 --tint-color 0.25 --tint-strength 0.75
+{
+
+}
+{
+
+}
+{
+
+}
+{
+
+}
+{
+
+}
+{
+
+}
+== actool icon
+2026-12-25 01:51:43.302 AssetCatalogSimulatorAgent[1353:7787] The filter 'CIPortraitEffectSpillCorrection' is not implemented in the bundle at /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreImage/PortraitFilters.cifilter.
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.actool.compilation-results</key>
+	<dict>
+		<key>output-files</key>
+		<array>
+			<string>/Users/runner/work/Chimeburst/Chimeburst/c/icon.plist</string>
+			<string>/Users/runner/work/Chimeburst/Chimeburst/c/icon/AppIcon60x60@2x.png</string>
+			<string>/Users/runner/work/Chimeburst/Chimeburst/c/icon/AppIcon76x76@2x~ipad.png</string>
+			<string>/Users/runner/work/Chimeburst/Chimeburst/c/icon/Assets.car</string>
+		</array>
+	</dict>
+</dict>
+</plist>
+[
+  {
+    "Appearances" : {
+      "ISAppearanceTintable" : 10,
+      "UIAppearanceAny" : 0,
+      "UIAppearanceDark" : 1,
+      "UIAppearanceLight" : 4
+    },
+    "AssetStorageVersion" : "Xcode 26.6 (17F113) via AssetCatalogSimulatorAgent",
+    "Authoring Tool" : "@(#)PROGRAM:CoreThemeDefinition  PROJECT:CoreThemeDefinition-653.4  [IIO-2784.5.4]",
+    "CoreUIVersion" : 975,
+    "DumpToolVersion" : 975.2,
+    "Key Format" : [
+      "kCRThemeAppearanceName",
+      "kCRThemeLocalizationName",
+      "kCRThemeScaleName",
+      "kCRThemeIdiomName",
+      "kCRThemeSubtypeName",
+      "kCRThemeDimension2Name",
+      "kCRThemeDisplayGamutName",
+      "kCRThemeIdentifierName",
+      "kCRThemeElementName",
+      "kCRThemePartName"
+    ],
+    "MainVersion" : "@(#)PROGRAM:CoreUI  PROJECT:CoreUI-975",
+    "Platform" : "ios",
+    "PlatformVersion" : "17.0",
+    "SchemaVersion" : 2,
+    "StorageVersion" : 17,
+    "Timestamp" : 1798163507
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      1,
+      1
+    ],
+    "Colorspace" : "extended gray",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-1",
+    "NameIdentifier" : 27972,
+    "Scale" : 1,
+    "SHA1Digest" : "7A1A9E8F9B6F219BAFD7EE6E40305AFEDCEA0741BCBB505C436CFE9AF7BE4487",
+    "SizeOnDisk" : 244
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      1,
+      0.41600000858306885,
+      0.14900000393390656,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-10",
+    "NameIdentifier" : 41200,
+    "Scale" : 1,
+    "SHA1Digest" : "804DCF23C31A31D4446D34FF2F41BE5ED43B3C105262FDC5A7809812D2A5724C",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      0.82999998331069946,
+      1
+    ],
+    "Colorspace" : "extended gray",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-11",
+    "NameIdentifier" : 11601,
+    "Scale" : 1,
+    "SHA1Digest" : "E35B08E5D5AC9548ECD5FAF606D02A9E2E313C5F7B0919AAD241464B31B629F6",
+    "SizeOnDisk" : 244
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      0.16500000655651093,
+      0.063000001013278961,
+      0.20000000298023224,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-12",
+    "NameIdentifier" : 47538,
+    "Scale" : 1,
+    "SHA1Digest" : "125BEE1FAEAFC9BE49A0F2DFD2E0EE127BD5F088E375A1947BE0A068E907E81F",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      1,
+      0.81599998474121094,
+      0.28999999165534973,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-2",
+    "NameIdentifier" : 63909,
+    "Scale" : 1,
+    "SHA1Digest" : "677D49C54D357150EB7D4F3FAB00DF298A00D0F9B509C286575172E10B75C3E6",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      1,
+      0.3529999852180481,
+      0.10199999809265137,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-3",
+    "NameIdentifier" : 34310,
+    "Scale" : 1,
+    "SHA1Digest" : "017CC9A9CACC6A4A3AFFE50522F96B08B6CD12003E28FCA4A3357F9B819346B9",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      0.17299999296665192,
+      0.078000001609325409,
+      0.2199999988079071,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-4",
+    "NameIdentifier" : 4711,
+    "Scale" : 1,
+    "SHA1Digest" : "18DEDB4751B36A293F4F6D559F0DC67CCF453C5BE44729FFCE170AAEA73F4260",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      0.050999999046325684,
+      0.019999999552965164,
+      0.071000002324581146,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-5",
+    "NameIdentifier" : 40648,
+    "Scale" : 1,
+    "SHA1Digest" : "C59C6F3B3E7B1D148502C978A8FFD1FBF8777AA7200E2D7DEE0634BE2BE08D26",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      0.10999999940395355,
+      0.62400001287460327,
+      0.94900000095367432,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-6",
+    "NameIdentifier" : 11049,
+    "Scale" : 1,
+    "SHA1Digest" : "080A6BDE1D87F4733FCCBF7F0A9AB1195F530A3789C7630E15F653A9AAD23BD1",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      1,
+      0.78799998760223389,
+      0.23499999940395355,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-7",
+    "NameIdentifier" : 46986,
+    "Scale" : 1,
+    "SHA1Digest" : "F2018A3D5EC54FED1837B229E3104DEC3C5736AE9B4D815CA40A730E887A0E1D",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      0.62000000476837158,
+      1
+    ],
+    "Colorspace" : "extended gray",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-8",
+    "NameIdentifier" : 17387,
+    "Scale" : 1,
+    "SHA1Digest" : "47FCA4233FF1E71725BE34019BDCBDD6FDD2C76FB7623DC226649B67680B57C4",
+    "SizeOnDisk" : 244
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      1,
+      0.94099998474121094,
+      0.86299997568130493,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Color-9",
+    "NameIdentifier" : 53324,
+    "Scale" : 1,
+    "SHA1Digest" : "03C0343FDDA612D89FCE25EFBD78AFFD0D73E75E0E255A6F52A8427246EC3701",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "lzfse",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon1024x1024_UIAppearanceAny_97FB12D6-1A4B-4997-826A-0B10FFDE4460-1353-000000008A4A67B8.png",
+    "Scale" : 1,
+    "SHA1Digest" : "EB0AFE3C91CAB48C023A0A6884B2B25D018026E942856F73AF4D2DC2971EF11A",
+    "SizeOnDisk" : 593184
+  },
+  {
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "lzfse",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "pad",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon1024x1024_UIAppearanceAny_97FB12D6-1A4B-4997-826A-0B10FFDE4460-1353-000000008A4A67B8.png",
+    "Scale" : 1,
+    "SHA1Digest" : "EB0AFE3C91CAB48C023A0A6884B2B25D018026E942856F73AF4D2DC2971EF11A",
+    "SizeOnDisk" : 593184
+  },
+  {
+    "Appearance" : "UIAppearanceDark",
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "lzfse",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon1024x1024_UIAppearanceDark_48C93B3B-47DF-4440-99CA-9DA2B2BE119B-1353-000000008BCE3656.png",
+    "Scale" : 1,
+    "SHA1Digest" : "638036AD6C8ED3C84A32309CEBCFEABB8A34143D86FFFA70C929A25F67024973",
+    "SizeOnDisk" : 630008
+  },
+  {
+    "Appearance" : "UIAppearanceDark",
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "lzfse",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "pad",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon1024x1024_UIAppearanceDark_48C93B3B-47DF-4440-99CA-9DA2B2BE119B-1353-000000008BCE3656.png",
+    "Scale" : 1,
+    "SHA1Digest" : "638036AD6C8ED3C84A32309CEBCFEABB8A34143D86FFFA70C929A25F67024973",
+    "SizeOnDisk" : 630008
+  },
+  {
+    "Appearance" : "ISAppearanceTintable",
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "Monochrome",
+    "Colorspace" : "gray gamma 22",
+    "Compression" : "lzfse",
+    "Encoding" : "Gray",
+    "Icon Index" : 1,
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon1024x1024_ISAppearanceTintable_75F7BECD-FF7D-42E9-9B13-C278D319E461-1353-000000008CD1E061.png",
+    "Scale" : 1,
+    "SHA1Digest" : "21C8E75B883ADD79053D0098B5F34707577DD2E9D7979617545A8EC1CAE51819",
+    "SizeOnDisk" : 72363
+  },
+  {
+    "Appearance" : "ISAppearanceTintable",
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 16,
+    "ColorModel" : "Monochrome",
+    "Colorspace" : "extended gray",
+    "Compression" : "lzfse",
+    "DisplayGamut" : "P3",
+    "Encoding" : "GRAY-16",
+    "Icon Index" : 1,
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon1024x1024_ISAppearanceTintable_75F7BECD-FF7D-42E9-9B13-C278D319E461-1353-000000008CD1E061.png",
+    "Scale" : 1,
+    "SHA1Digest" : "4258B790DA7567BFCE1242AE304CE7704470E5A60F7F11EF8305433F924C6E14",
+    "SizeOnDisk" : 112325
+  },
+  {
+    "Appearance" : "ISAppearanceTintable",
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "Monochrome",
+    "Colorspace" : "gray gamma 22",
+    "Compression" : "lzfse",
+    "Encoding" : "Gray",
+    "Icon Index" : 1,
+    "Idiom" : "pad",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon1024x1024_ISAppearanceTintable_75F7BECD-FF7D-42E9-9B13-C278D319E461-1353-000000008CD1E061.png",
+    "Scale" : 1,
+    "SHA1Digest" : "21C8E75B883ADD79053D0098B5F34707577DD2E9D7979617545A8EC1CAE51819",
+    "SizeOnDisk" : 72363
+  },
+  {
+    "Appearance" : "ISAppearanceTintable",
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 16,
+    "ColorModel" : "Monochrome",
+    "Colorspace" : "extended gray",
+    "Compression" : "lzfse",
+    "DisplayGamut" : "P3",
+    "Encoding" : "GRAY-16",
+    "Icon Index" : 1,
+    "Idiom" : "pad",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon1024x1024_ISAppearanceTintable_75F7BECD-FF7D-42E9-9B13-C278D319E461-1353-000000008CD1E061.png",
+    "Scale" : 1,
+    "SHA1Digest" : "4258B790DA7567BFCE1242AE304CE7704470E5A60F7F11EF8305433F924C6E14",
+    "SizeOnDisk" : 112325
+  },
+  {
+    "Appearance" : "UIAppearanceDark",
+    "AssetType" : "IconGroup",
+    "Colorspace" : "generic",
+    "Idiom" : "universal",
+    "LayerCount" : 2,
+    "Layers" : [
+      {
+        "AssetType" : "Vector",
+        "Colorspace" : "generic",
+        "Compression" : "lzfse",
+        "Height" : 0,
+        "Idiom" : "universal",
+        "LayerGradientColorName" : "AppIcon_Assets\/Color-10",
+        "LayerHasLightingEffects" : true,
+        "LayerIndex" : 0,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "1024,1024",
+        "Name" : "AppIcon_Assets\/2-beads-cream",
+        "NameIdentifier" : 38517,
+        "Scale" : 1,
+        "SHA1Digest" : "E0E1B16E5B820C327EBFE93BF02C40BACDBAAA81D3212FF7CBD5B704EC72DB88",
+        "SizeOnDisk" : 2541,
+        "Width" : 0
+      },
+      {
+        "AssetType" : "Vector",
+        "Colorspace" : "generic",
+        "Compression" : "lzfse",
+        "Height" : 0,
+        "Idiom" : "universal",
+        "LayerGradientColorName" : "AppIcon_Assets\/Color-7",
+        "LayerHasLightingEffects" : true,
+        "LayerIndex" : 1,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "1024,1024",
+        "Name" : "AppIcon_Assets\/3-beads-blue",
+        "NameIdentifier" : 14295,
+        "Scale" : 1,
+        "SHA1Digest" : "49A37302BB84234D46C3737806B9F98C7FC1667929489A44B2AEDA49373129B2",
+        "SizeOnDisk" : 2536,
+        "Width" : 0
+      }
+    ],
+    "Name" : "AppIcon\/Group",
+    "NameIdentifier" : 55059,
+    "RenditionName" : "IconGroup",
+    "Scale" : 1,
+    "SHA1Digest" : "2839668769665A6E52181D0B23E90380F94FAE74E766E91FD48069D7D7B14D46",
+    "SizeOnDisk" : 479
+  },
+  {
+    "Appearance" : "UIAppearanceLight",
+    "AssetType" : "IconGroup",
+    "Colorspace" : "generic",
+    "Idiom" : "universal",
+    "LayerCount" : 2,
+    "Layers" : [
+      {
+        "AssetType" : "Vector",
+        "Colorspace" : "generic",
+        "Compression" : "lzfse",
+        "Height" : 0,
+        "Idiom" : "universal",
+        "LayerGradientColorName" : "AppIcon_Assets\/Color-9",
+        "LayerHasLightingEffects" : true,
+        "LayerIndex" : 0,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "1024,1024",
+        "Name" : "AppIcon_Assets\/2-beads-cream",
+        "NameIdentifier" : 38517,
+        "Scale" : 1,
+        "SHA1Digest" : "E0E1B16E5B820C327EBFE93BF02C40BACDBAAA81D3212FF7CBD5B704EC72DB88",
+        "SizeOnDisk" : 2541,
+        "Width" : 0
+      },
+      {
+        "AssetType" : "Vector",
+        "Colorspace" : "generic",
+        "Compression" : "lzfse",
+        "Height" : 0,
+        "Idiom" : "universal",
+        "LayerGradientColorName" : "AppIcon_Assets\/Color-6",
+        "LayerHasLightingEffects" : true,
+        "LayerIndex" : 1,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "1024,1024",
+        "Name" : "AppIcon_Assets\/3-beads-blue",
+        "NameIdentifier" : 14295,
+        "Scale" : 1,
+        "SHA1Digest" : "49A37302BB84234D46C3737806B9F98C7FC1667929489A44B2AEDA49373129B2",
+        "SizeOnDisk" : 2536,
+        "Width" : 0
+      }
+    ],
+    "Name" : "AppIcon\/Group",
+    "NameIdentifier" : 55059,
+    "RenditionName" : "IconGroup",
+    "Scale" : 1,
+    "SHA1Digest" : "ABC7A11BA366DB241A9C4F043D3D46E333CA5E2A0268237F332A1E0D84157C81",
+    "SizeOnDisk" : 478
+  },
+  {
+    "Appearance" : "ISAppearanceTintable",
+    "AssetType" : "IconGroup",
+    "Colorspace" : "generic",
+    "Idiom" : "universal",
+    "LayerCount" : 2,
+    "Layers" : [
+      {
+        "AssetType" : "Vector",
+        "Colorspace" : "generic",
+        "Compression" : "lzfse",
+        "Height" : 0,
+        "Idiom" : "universal",
+        "LayerGradientColorName" : "AppIcon_Assets\/Color-11",
+        "LayerHasLightingEffects" : true,
+        "LayerIndex" : 0,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "1024,1024",
+        "Name" : "AppIcon_Assets\/2-beads-cream",
+        "NameIdentifier" : 38517,
+        "Scale" : 1,
+        "SHA1Digest" : "E0E1B16E5B820C327EBFE93BF02C40BACDBAAA81D3212FF7CBD5B704EC72DB88",
+        "SizeOnDisk" : 2541,
+        "Width" : 0
+      },
+      {
+        "AssetType" : "Vector",
+        "Colorspace" : "generic",
+        "Compression" : "lzfse",
+        "Height" : 0,
+        "Idiom" : "universal",
+        "LayerGradientColorName" : "AppIcon_Assets\/Color-8",
+        "LayerHasLightingEffects" : true,
+        "LayerIndex" : 1,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "1024,1024",
+        "Name" : "AppIcon_Assets\/3-beads-blue",
+        "NameIdentifier" : 14295,
+        "Scale" : 1,
+        "SHA1Digest" : "49A37302BB84234D46C3737806B9F98C7FC1667929489A44B2AEDA49373129B2",
+        "SizeOnDisk" : 2536,
+        "Width" : 0
+      }
+    ],
+    "Name" : "AppIcon\/Group",
+    "NameIdentifier" : 55059,
+    "RenditionName" : "IconGroup",
+    "Scale" : 1,
+    "SHA1Digest" : "F5071D7AE9B611BF2A7A8EF3286D7A1535DCC8674DDCCDC840D14614D3A6D268",
+    "SizeOnDisk" : 479
+  },
+  {
+    "Appearance" : "UIAppearanceDark",
+    "AssetType" : "IconGroup",
+    "Colorspace" : "generic",
+    "Idiom" : "universal",
+    "LayerCount" : 1,
+    "Layers" : [
+      {
+        "AssetType" : "Vector",
+        "Colorspace" : "generic",
+        "Compression" : "lzfse",
+        "Height" : 0,
+        "Idiom" : "universal",
+        "LayerGradientColorName" : "AppIcon_Assets\/Color-9",
+        "LayerHasLightingEffects" : true,
+        "LayerIndex" : 0,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "1024,1024",
+        "Name" : "AppIcon_Assets\/1-ring",
+        "NameIdentifier" : 41310,
+        "Scale" : 1,
+        "SHA1Digest" : "E6576F7398D8A98BD2150B0FB0E9300B93DF2C100160E764253DA718C45F2641",
+        "SizeOnDisk" : 2562,
+        "Width" : 0
+      }
+    ],
+    "Name" : "AppIcon\/Group 2",
+    "NameIdentifier" : 57949,
+    "RenditionName" : "IconGroup",
+    "Scale" : 1,
+    "SHA1Digest" : "11A73B9C45E8FEE9078AEB3D48A298AFADC49BE79CF954C956206F39CAA846F4",
+    "SizeOnDisk" : 375
+  },
+  {
+    "Appearance" : "UIAppearanceLight",
+    "AssetType" : "IconGroup",
+    "Colorspace" : "generic",
+    "Idiom" : "universal",
+    "LayerCount" : 1,
+    "Layers" : [
+      {
+        "AssetType" : "Vector",
+        "Colorspace" : "generic",
+        "Compression" : "lzfse",
+        "Height" : 0,
+        "Idiom" : "universal",
+        "LayerGradientColorName" : "AppIcon_Assets\/Color-12",
+        "LayerHasLightingEffects" : true,
+        "LayerIndex" : 0,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "1024,1024",
+        "Name" : "AppIcon_Assets\/1-ring",
+        "NameIdentifier" : 41310,
+        "Scale" : 1,
+        "SHA1Digest" : "E6576F7398D8A98BD2150B0FB0E9300B93DF2C100160E764253DA718C45F2641",
+        "SizeOnDisk" : 2562,
+        "Width" : 0
+      }
+    ],
+    "Name" : "AppIcon\/Group 2",
+    "NameIdentifier" : 57949,
+    "RenditionName" : "IconGroup",
+    "Scale" : 1,
+    "SHA1Digest" : "6EE7C326F0BD573CCECB375FECD947ABEA930A719BB3F483C067A8FB0ECCA928",
+    "SizeOnDisk" : 376
+  },
+  {
+    "Appearance" : "ISAppearanceTintable",
+    "AssetType" : "IconGroup",
+    "Colorspace" : "generic",
+    "Idiom" : "universal",
+    "LayerCount" : 1,
+    "Layers" : [
+      {
+        "AssetType" : "Vector",
+        "Colorspace" : "generic",
+        "Compression" : "lzfse",
+        "Height" : 0,
+        "Idiom" : "universal",
+        "LayerGradientColorName" : "AppIcon_Assets\/Color-1",
+        "LayerHasLightingEffects" : true,
+        "LayerIndex" : 0,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "1024,1024",
+        "Name" : "AppIcon_Assets\/1-ring",
+        "NameIdentifier" : 41310,
+        "Scale" : 1,
+        "SHA1Digest" : "E6576F7398D8A98BD2150B0FB0E9300B93DF2C100160E764253DA718C45F2641",
+        "SizeOnDisk" : 2562,
+        "Width" : 0
+      }
+    ],
+    "Name" : "AppIcon\/Group 2",
+    "NameIdentifier" : 57949,
+    "RenditionName" : "IconGroup",
+    "Scale" : 1,
+    "SHA1Digest" : "E6618DAC19C5F9640B0338A4EF990992CA9D7070662D884DCBA8AA201210288C",
+    "SizeOnDisk" : 375
+  },
+  {
+    "Appearance" : "UIAppearanceDark",
+    "AssetType" : "IconImageStack",
+    "CanvasHeight" : 1024,
+    "CanvasWidth" : 1024,
+    "Colorspace" : "generic",
+    "CompositeImagePresent" : false,
+    "Idiom" : "universal",
+    "LayerCount" : 3,
+    "Layers" : [
+      {
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon_Assets\/Gradient-2",
+        "NameIdentifier" : 29778,
+        "Scale" : 1,
+        "SHA1Digest" : "A4D0D86F3C52775585F69B2EDECE65755655B678A8EAE73D3154AB3A0001DC5B",
+        "SizeOnDisk" : 306
+      },
+      {
+        "Appearance" : "UIAppearanceDark",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group 2",
+        "NameIdentifier" : 57949,
+        "Scale" : 1,
+        "SHA1Digest" : "11A73B9C45E8FEE9078AEB3D48A298AFADC49BE79CF954C956206F39CAA846F4",
+        "SizeOnDisk" : 375
+      },
+      {
+        "Appearance" : "UIAppearanceLight",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group 2",
+        "NameIdentifier" : 57949,
+        "Scale" : 1,
+        "SHA1Digest" : "6EE7C326F0BD573CCECB375FECD947ABEA930A719BB3F483C067A8FB0ECCA928",
+        "SizeOnDisk" : 376
+      },
+      {
+        "Appearance" : "ISAppearanceTintable",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group 2",
+        "NameIdentifier" : 57949,
+        "Scale" : 1,
+        "SHA1Digest" : "E6618DAC19C5F9640B0338A4EF990992CA9D7070662D884DCBA8AA201210288C",
+        "SizeOnDisk" : 375
+      },
+      {
+        "Appearance" : "UIAppearanceDark",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group",
+        "NameIdentifier" : 55059,
+        "Scale" : 1,
+        "SHA1Digest" : "2839668769665A6E52181D0B23E90380F94FAE74E766E91FD48069D7D7B14D46",
+        "SizeOnDisk" : 479
+      },
+      {
+        "Appearance" : "UIAppearanceLight",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group",
+        "NameIdentifier" : 55059,
+        "Scale" : 1,
+        "SHA1Digest" : "ABC7A11BA366DB241A9C4F043D3D46E333CA5E2A0268237F332A1E0D84157C81",
+        "SizeOnDisk" : 478
+      },
+      {
+        "Appearance" : "ISAppearanceTintable",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group",
+        "NameIdentifier" : 55059,
+        "Scale" : 1,
+        "SHA1Digest" : "F5071D7AE9B611BF2A7A8EF3286D7A1535DCC8674DDCCDC840D14614D3A6D268",
+        "SizeOnDisk" : 479
+      }
+    ],
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "RenditionName" : "AppIcon.iconstack",
+    "Scale" : 1,
+    "SHA1Digest" : "8EC28C6E79C604F798294EF55A6DD176FEECD268D66A68CAA044276609C2B9F7",
+    "SizeOnDisk" : 551
+  },
+  {
+    "Appearance" : "UIAppearanceLight",
+    "AssetType" : "IconImageStack",
+    "CanvasHeight" : 1024,
+    "CanvasWidth" : 1024,
+    "Colorspace" : "generic",
+    "CompositeImagePresent" : false,
+    "Idiom" : "universal",
+    "LayerCount" : 3,
+    "Layers" : [
+      {
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon_Assets\/Gradient-1",
+        "NameIdentifier" : 59377,
+        "Scale" : 1,
+        "SHA1Digest" : "43EF47368D2B310187779E5B92AC2C47CE1B3CB48B8DB34659DCB00A2FEE0392",
+        "SizeOnDisk" : 306
+      },
+      {
+        "Appearance" : "UIAppearanceDark",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group 2",
+        "NameIdentifier" : 57949,
+        "Scale" : 1,
+        "SHA1Digest" : "11A73B9C45E8FEE9078AEB3D48A298AFADC49BE79CF954C956206F39CAA846F4",
+        "SizeOnDisk" : 375
+      },
+      {
+        "Appearance" : "UIAppearanceLight",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group 2",
+        "NameIdentifier" : 57949,
+        "Scale" : 1,
+        "SHA1Digest" : "6EE7C326F0BD573CCECB375FECD947ABEA930A719BB3F483C067A8FB0ECCA928",
+        "SizeOnDisk" : 376
+      },
+      {
+        "Appearance" : "ISAppearanceTintable",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group 2",
+        "NameIdentifier" : 57949,
+        "Scale" : 1,
+        "SHA1Digest" : "E6618DAC19C5F9640B0338A4EF990992CA9D7070662D884DCBA8AA201210288C",
+        "SizeOnDisk" : 375
+      },
+      {
+        "Appearance" : "UIAppearanceDark",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group",
+        "NameIdentifier" : 55059,
+        "Scale" : 1,
+        "SHA1Digest" : "2839668769665A6E52181D0B23E90380F94FAE74E766E91FD48069D7D7B14D46",
+        "SizeOnDisk" : 479
+      },
+      {
+        "Appearance" : "UIAppearanceLight",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group",
+        "NameIdentifier" : 55059,
+        "Scale" : 1,
+        "SHA1Digest" : "ABC7A11BA366DB241A9C4F043D3D46E333CA5E2A0268237F332A1E0D84157C81",
+        "SizeOnDisk" : 478
+      },
+      {
+        "Appearance" : "ISAppearanceTintable",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group",
+        "NameIdentifier" : 55059,
+        "Scale" : 1,
+        "SHA1Digest" : "F5071D7AE9B611BF2A7A8EF3286D7A1535DCC8674DDCCDC840D14614D3A6D268",
+        "SizeOnDisk" : 479
+      }
+    ],
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "RenditionName" : "AppIcon.iconstack",
+    "Scale" : 1,
+    "SHA1Digest" : "A34A1AB8BC04A30A634E351A3F582D4F874FAC18316C3501B9554AB2701C4A11",
+    "SizeOnDisk" : 551
+  },
+  {
+    "Appearance" : "ISAppearanceTintable",
+    "AssetType" : "IconImageStack",
+    "CanvasHeight" : 1024,
+    "CanvasWidth" : 1024,
+    "Colorspace" : "generic",
+    "CompositeImagePresent" : false,
+    "Idiom" : "universal",
+    "LayerCount" : 3,
+    "Layers" : [
+      {
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon_Assets\/Gradient-1",
+        "NameIdentifier" : 59377,
+        "Scale" : 1,
+        "SHA1Digest" : "43EF47368D2B310187779E5B92AC2C47CE1B3CB48B8DB34659DCB00A2FEE0392",
+        "SizeOnDisk" : 306
+      },
+      {
+        "Appearance" : "UIAppearanceDark",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group 2",
+        "NameIdentifier" : 57949,
+        "Scale" : 1,
+        "SHA1Digest" : "11A73B9C45E8FEE9078AEB3D48A298AFADC49BE79CF954C956206F39CAA846F4",
+        "SizeOnDisk" : 375
+      },
+      {
+        "Appearance" : "UIAppearanceLight",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group 2",
+        "NameIdentifier" : 57949,
+        "Scale" : 1,
+        "SHA1Digest" : "6EE7C326F0BD573CCECB375FECD947ABEA930A719BB3F483C067A8FB0ECCA928",
+        "SizeOnDisk" : 376
+      },
+      {
+        "Appearance" : "ISAppearanceTintable",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group 2",
+        "NameIdentifier" : 57949,
+        "Scale" : 1,
+        "SHA1Digest" : "E6618DAC19C5F9640B0338A4EF990992CA9D7070662D884DCBA8AA201210288C",
+        "SizeOnDisk" : 375
+      },
+      {
+        "Appearance" : "UIAppearanceDark",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group",
+        "NameIdentifier" : 55059,
+        "Scale" : 1,
+        "SHA1Digest" : "2839668769665A6E52181D0B23E90380F94FAE74E766E91FD48069D7D7B14D46",
+        "SizeOnDisk" : 479
+      },
+      {
+        "Appearance" : "UIAppearanceLight",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group",
+        "NameIdentifier" : 55059,
+        "Scale" : 1,
+        "SHA1Digest" : "ABC7A11BA366DB241A9C4F043D3D46E333CA5E2A0268237F332A1E0D84157C81",
+        "SizeOnDisk" : 478
+      },
+      {
+        "Appearance" : "ISAppearanceTintable",
+        "AssetType" : "IconGroup",
+        "Colorspace" : "generic",
+        "Idiom" : "universal",
+        "LayerGathersSpecularByElement" : true,
+        "LayerHasSpecular" : true,
+        "LayerOpacity" : 1,
+        "LayerPosition" : "0,0",
+        "LayerShadowOpacity" : 0.34999999403953552,
+        "LayerShadowStyle" : 3,
+        "LayerSize" : "0,0",
+        "Name" : "AppIcon\/Group",
+        "NameIdentifier" : 55059,
+        "Scale" : 1,
+        "SHA1Digest" : "F5071D7AE9B611BF2A7A8EF3286D7A1535DCC8674DDCCDC840D14614D3A6D268",
+        "SizeOnDisk" : 479
+      }
+    ],
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "RenditionName" : "AppIcon.iconstack",
+    "Scale" : 1,
+    "SHA1Digest" : "A34A1AB8BC04A30A634E351A3F582D4F874FAC18316C3501B9554AB2701C4A11",
+    "SizeOnDisk" : 551
+  },
+  {
+    "AssetType" : "MultiSized Image",
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Scale" : 1,
+    "SHA1Digest" : "8E49D581FF1D34636A0ECFFD14AD9B1285DB705B1278A7F599E196C35454BDA3",
+    "SizeOnDisk" : 236,
+    "Sizes" : [
+      "1024x1024 index:1 idiom:phone"
+    ]
+  },
+  {
+    "AssetType" : "MultiSized Image",
+    "Idiom" : "pad",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Scale" : 1,
+    "SHA1Digest" : "8E49D581FF1D34636A0ECFFD14AD9B1285DB705B1278A7F599E196C35454BDA3",
+    "SizeOnDisk" : 236,
+    "Sizes" : [
+      "1024x1024 index:1 idiom:pad"
+    ]
+  },
+  {
+    "AssetType" : "Named Gradient",
+    "Gradient Colors" : [
+      "AppIcon_Assets\/Color-2",
+      "AppIcon_Assets\/Color-3"
+    ],
+    "Gradient Start\/Stop" : "0.000,0.000 - 0.600,1.000",
+    "Gradient Stops" : [
+      0,
+      1
+    ],
+    "Gradient Type" : 1,
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Gradient-1",
+    "NameIdentifier" : 59377,
+    "Scale" : 1,
+    "SHA1Digest" : "43EF47368D2B310187779E5B92AC2C47CE1B3CB48B8DB34659DCB00A2FEE0392",
+    "SizeOnDisk" : 306
+  },
+  {
+    "AssetType" : "Named Gradient",
+    "Gradient Colors" : [
+      "AppIcon_Assets\/Color-4",
+      "AppIcon_Assets\/Color-5"
+    ],
+    "Gradient Start\/Stop" : "0.000,0.000 - 0.600,1.000",
+    "Gradient Stops" : [
+      0,
+      1
+    ],
+    "Gradient Type" : 1,
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/Gradient-2",
+    "NameIdentifier" : 29778,
+    "Scale" : 1,
+    "SHA1Digest" : "A4D0D86F3C52775585F69B2EDECE65755655B678A8EAE73D3154AB3A0001DC5B",
+    "SizeOnDisk" : 306
+  },
+  {
+    "AssetType" : "Vector",
+    "Colorspace" : "generic",
+    "Compression" : "lzfse",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/1-ring",
+    "NameIdentifier" : 41310,
+    "RenditionName" : "image.svg",
+    "Scale" : 1,
+    "SHA1Digest" : "E6576F7398D8A98BD2150B0FB0E9300B93DF2C100160E764253DA718C45F2641",
+    "SizeOnDisk" : 2562
+  },
+  {
+    "AssetType" : "Vector",
+    "Colorspace" : "generic",
+    "Compression" : "lzfse",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/2-beads-cream",
+    "NameIdentifier" : 38517,
+    "RenditionName" : "image.svg",
+    "Scale" : 1,
+    "SHA1Digest" : "E0E1B16E5B820C327EBFE93BF02C40BACDBAAA81D3212FF7CBD5B704EC72DB88",
+    "SizeOnDisk" : 2541
+  },
+  {
+    "AssetType" : "Vector",
+    "Colorspace" : "generic",
+    "Compression" : "lzfse",
+    "Idiom" : "universal",
+    "Name" : "AppIcon_Assets\/3-beads-blue",
+    "NameIdentifier" : 14295,
+    "RenditionName" : "image.svg",
+    "Scale" : 1,
+    "SHA1Digest" : "49A37302BB84234D46C3737806B9F98C7FC1667929489A44B2AEDA49373129B2",
+    "SizeOnDisk" : 2536
+  }
+]
+== actool catalog
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.actool.compilation-results</key>
+	<dict>
+		<key>output-files</key>
+		<array>
+			<string>/Users/runner/work/Chimeburst/Chimeburst/c/catalog.plist</string>
+			<string>/Users/runner/work/Chimeburst/Chimeburst/c/catalog/AppIcon60x60@2x.png</string>
+			<string>/Users/runner/work/Chimeburst/Chimeburst/c/catalog/AppIcon76x76@2x~ipad.png</string>
+			<string>/Users/runner/work/Chimeburst/Chimeburst/c/catalog/Assets.car</string>
+		</array>
+	</dict>
+</dict>
+</plist>
+[
+  {
+    "Appearances" : {
+      "ISAppearanceTintable" : 10,
+      "UIAppearanceAny" : 0,
+      "UIAppearanceDark" : 1
+    },
+    "AssetStorageVersion" : "Xcode 26.6 (17F113) via AssetCatalogSimulatorAgent",
+    "Authoring Tool" : "@(#)PROGRAM:CoreThemeDefinition  PROJECT:CoreThemeDefinition-653.4  [IIO-2784.5.4]",
+    "CoreUIVersion" : 975,
+    "DumpToolVersion" : 975.2,
+    "Key Format" : [
+      "kCRThemeAppearanceName",
+      "kCRThemeLocalizationName",
+      "kCRThemeScaleName",
+      "kCRThemeIdiomName",
+      "kCRThemeSubtypeName",
+      "kCRThemeDimension2Name",
+      "kCRThemeIdentifierName",
+      "kCRThemeElementName",
+      "kCRThemePartName"
+    ],
+    "MainVersion" : "@(#)PROGRAM:CoreUI  PROJECT:CoreUI-975",
+    "Platform" : "ios",
+    "PlatformVersion" : "17.0",
+    "SchemaVersion" : 2,
+    "StorageVersion" : 17,
+    "Timestamp" : 1798163509
+  },
+  {
+    "AssetType" : "Color",
+    "Color components" : [
+      1,
+      0.78799998760223389,
+      0.23499999940395355,
+      1
+    ],
+    "Colorspace" : "srgb",
+    "Idiom" : "universal",
+    "Name" : "AccentColor",
+    "NameIdentifier" : 20419,
+    "Scale" : 1,
+    "SHA1Digest" : "D5D62D73916B196D04A7D26D9AC25F63B0CE9DCF96F8C5D0E7D23FB2E920DD40",
+    "SizeOnDisk" : 260
+  },
+  {
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "lzfse",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon.png",
+    "Scale" : 1,
+    "SHA1Digest" : "9EA5A0616E3E5AAB111450F0E647DA0AB6CE9634D8149DA4708A534F43636309",
+    "SizeOnDisk" : 153191
+  },
+  {
+    "Appearance" : "UIAppearanceDark",
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "RGB",
+    "Colorspace" : "srgb",
+    "Compression" : "lzfse",
+    "Encoding" : "ARGB",
+    "Icon Index" : 1,
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : false,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon-dark.png",
+    "Scale" : 1,
+    "SHA1Digest" : "A8437829F756270D07352216B39CD7054F446C0A887980820D3062217BE235BF",
+    "SizeOnDisk" : 73654
+  },
+  {
+    "Appearance" : "ISAppearanceTintable",
+    "AssetType" : "Icon Image",
+    "BitsPerComponent" : 8,
+    "ColorModel" : "Monochrome",
+    "Colorspace" : "gray gamma 22",
+    "Compression" : "lzfse",
+    "Encoding" : "Gray",
+    "Icon Index" : 1,
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Opaque" : true,
+    "PixelHeight" : 1024,
+    "PixelWidth" : 1024,
+    "RenditionName" : "AppIcon-tinted.png",
+    "Scale" : 1,
+    "SHA1Digest" : "B9CCBAE317F57CB89551E4F2CDCBBB3B4E2F51A36164CBFE29B5FECFDF0024DD",
+    "SizeOnDisk" : 38257
+  },
+  {
+    "AssetType" : "MultiSized Image",
+    "Idiom" : "phone",
+    "Name" : "AppIcon",
+    "NameIdentifier" : 6849,
+    "Scale" : 1,
+    "SHA1Digest" : "8E49D581FF1D34636A0ECFFD14AD9B1285DB705B1278A7F599E196C35454BDA3",
+    "SizeOnDisk" : 236,
+    "Sizes" : [
+      "1024x1024 index:1 idiom:phone"
+    ]
+  }
+]
