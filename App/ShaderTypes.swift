@@ -13,22 +13,30 @@ struct SceneUniforms {
     var glow: Float
     /// How close the ring is to bursting, 0 to 1.
     var pressure: Float
-    var unused: Float = 0
+    /// Turns slowly, for anything that shimmers.
+    var time: Float
+    /// The ground behind the ring, and at the edges of the screen.
+    var inner: SIMD4<Float>
+    var outer: SIMD4<Float>
 }
 
 struct BeadPoint {
     var at: SIMD2<Float>
     var size: Float
     var heat: Float
-    /// Red, green, blue, and 1 for a stone or 0 for a bead.
     var color: SIMD4<Float>
+    /// 1 in full light, less when a level goes dark.
+    var light: Float
+    /// 0 for a bead, 1 for a stone, 2 and up for each special bead.
+    var kind: Float
+    var unused = SIMD2<Float>(0, 0)
 }
 
 struct RingPoint {
     var at: SIMD2<Float>
     /// -1 on the inner side of the line, 1 on the outer.
     var side: Float
-    /// 1 in the gold arc.
+    /// 1 in the gold arc, -1 in the crack.
     var gold: Float
 }
 

@@ -34,6 +34,7 @@ final class Mixer: @unchecked Sendable {
     private struct Inbox {
         var cues: [Cue] = []
         var fill: Float = 0
+        var pitch: Float = 1
         var isPlaying = false
         var isMuted = false
     }
@@ -49,6 +50,7 @@ final class Mixer: @unchecked Sendable {
     private let layers: UnsafeMutableBufferPointer<Layer>
     private let pending: UnsafeMutableBufferPointer<Cue>
     private var fill: Float = 0
+    private var pitch: Float = 1
     private var isPlaying = false
     private var isMuted = false
     private var bed: Float = 0
@@ -100,6 +102,11 @@ final class Mixer: @unchecked Sendable {
         }
     }
 
+    /// How much faster the held chord runs, so each world has its own key.
+    func setPitch(_ pitch: Float) {
+        inbox.withLockUnchecked { $0.pitch = pitch }
+    }
+
     func setMuted(_ isMuted: Bool) {
         inbox.withLockUnchecked { $0.isMuted = isMuted }
     }
@@ -123,7 +130,7 @@ final class Mixer: @unchecked Sendable {
             for i in 0..<layers.count {
                 let opened = max(layers[i].opensAt > 0 ? 0 : 0.55, min(1, (fill - layers[i].opensAt) * 4))
                 layers[i].gain += (layers[i].level * opened - layers[i].gain) * slow
-                layers[i].phase += layers[i].step
+                layers[i].phase += layers[i].step * pitch
                 if layers[i].phase >= 1 { layers[i].phase -= 1 }
                 let p = layers[i].phase
                 let wave = layers[i].isSoft ? sin(2 * .pi * p) : 1 - 4 * abs(p - 0.5)
@@ -168,6 +175,7 @@ final class Mixer: @unchecked Sendable {
         // If the game is writing right now, its cues are picked up a few milliseconds later.
         let taken: Int? = inbox.withLockIfAvailableUnchecked { box in
             fill = box.fill
+            pitch = box.pitch
             isPlaying = box.isPlaying
             isMuted = box.isMuted
             let count = min(limit, box.cues.count)

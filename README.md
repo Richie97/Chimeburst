@@ -2,7 +2,25 @@
 
 A one-thumb iPhone game. Two arms turn inside a ring: touch a direction and they clap there, and every bead they catch multiplies. Burst the ring before you run out of claps.
 
-This is the first native build, with one level. It exists to answer one question: is it hard to put down on a real phone?
+## How it goes on forever
+
+Every level is worked out from its number, in `Journey.swift`, so there is always a next one and it is the same for everybody. Levels come in worlds of ten, each with its own colors and key:
+
+- **Level 5** of a world is a rush against the clock, **level 8** gives you three claps, and **level 10** is the big one.
+- **Worlds 2 to 7** each bring one twist: a current, more stones, a crack that lets beads out, a ring that tips, a gold arc that won't stay still, and the dark. From world 8 on, two or three twists come together.
+- **Special beads** open when you clap right on them. The arms pass over them, so you have to aim.
+
+| Bead | First seen | What it does |
+| --- | --- | --- |
+| Spare | level 4 | gives a clap back, or three seconds in a rush |
+| Comet | level 7 | races round the ring, and breaks into a crowd |
+| Prism | level 9 | makes two more of every bead in its clap |
+| Spark | level 12 | splits the beads the arms missed |
+| Magnet | level 15 | pulls every bead to the clap |
+| Breaker | level 18 | smashes the stones into beads |
+| Twin | level 23 | makes the next clap land on both sides |
+
+After every second loss on a level the game gives one more clap, up to three, so nobody gets stuck.
 
 ## Run it on your iPhone
 
@@ -20,7 +38,7 @@ The Run button builds the Release version, because thousands of bead checks a fr
 ## Test the rules
 
 ```sh
-swift test --package-path ChimeRules
+swift test -c release -Xswiftc -enable-testing --package-path ChimeRules
 ```
 
 ## TestFlight
@@ -47,15 +65,17 @@ To upload again without a merge, open **Actions > iOS** and press **Run workflow
 
 ## What's where
 
-- `ChimeRules/` holds the whole game with no drawing and no sound: beads, arms, ring, claps, stones and the gold arc.
+- `ChimeRules/` holds the whole game with no drawing and no sound: beads, arms, ring, claps, special beads and levels.
 - `App/Game.swift` runs the rules and passes what happens to the sound, the haptics and the screen.
 - `App/Renderer.swift` and `App/Shaders.metal` draw it with Metal.
+- `App/World.swift` holds the colors and keys, and `App/Words.swift` what the game says.
 - `App/Notes.swift` computes every sound, and `App/Mixer.swift` plays them. There are no audio files.
 - `App/HapticEngine.swift` is the feel: a hum as the arms close, a knock for each clap and a long roll for the burst.
 
 ## Where to tune
 
-- The level: `Level.first` in `ChimeRules/Sources/ChimeRules/Level.swift`.
+- The levels: `Journey.swift`. `slack` sets how forgiving they are, and `arrivals` when each special bead turns up.
+- What a special bead does: `open` in `Simulation.swift`.
 - How the arms move: `press` and `moveArms` in `Simulation.swift`.
 - Haptic strength: the numbers in `App/HapticEngine.swift`.
 - Pitch and loudness: `App/Notes.swift` and `App/SoundEngine.swift`.

@@ -11,8 +11,26 @@ public struct Bead: Sendable {
     /// 0 or 1: which of the two bead colors.
     public var tint: UInt8 = 0
     public var isStone = false
+    /// The power inside, if this is a special bead.
+    public var gift: Gift?
     /// True while the bead is held between the closing arms.
     public var isCaught = false
+    /// True once the bead has reached the crack, until it is taken out of the ring.
+    var isLeaving = false
+
+    /// Stones and special beads are larger, and the arms pass over them.
+    var isBig: Bool { isStone || gift != nil }
+}
+
+/// A bead that got out through the crack, kept only so it can be drawn as it fades.
+public struct Escape: Sendable {
+    public var x: Float
+    public var y: Float
+    public var vx: Float
+    public var vy: Float
+    public var tint: UInt8
+    /// 1 as it leaves, fading to 0.
+    public var life: Float
 }
 
 public struct Ripple: Sendable {
@@ -32,6 +50,8 @@ public struct Clap: Sendable, Equatable {
     public var streak: Int
     /// 1 for the first clap of the round.
     public var number: Int
+    /// Special beads that opened.
+    public var gifts: [Gift] = []
 }
 
 public enum GameEvent: Sendable, Equatable {
@@ -40,6 +60,10 @@ public enum GameEvent: Sendable, Equatable {
     case clap(Clap)
     /// A bead hit the ring at this x position and speed.
     case tick(x: Float, speed: Float)
+    /// A special bead has come into the ring.
+    case gift(Gift)
+    /// A bead got out through the crack at this x position.
+    case leak(x: Float)
     /// The ring has reached its goal and is about to go.
     case full
     case burst
@@ -62,8 +86,11 @@ public final class Simulation {
     static let shut: Float = 0.1
     static let rest: Float = 2.62
     static let stoneSize: Float = 17
+    static let giftSize: Float = 24
 
     public let level: Level
+    /// How wide an ordinary bead is. The ring looks full when it holds the goal.
+    public let beadSize: Float
     public private(set) var state = State.playing
     public private(set) var phase = Phase.resting
     public private(set) var claps: Int
@@ -86,6 +113,20 @@ public final class Simulation {
     /// The two arms. The beads they will catch are on the way round from `armA` up to `armB`.
     public private(set) var armA: Float = -.pi / 2 - 0.5
     public private(set) var armB: Float = -.pi / 2 + 0.5
+    /// Seconds since the round began.
+    public private(set) var time: Float = 0
+    /// Seconds left in a rush.
+    public private(set) var timeLeft: Float
+    /// Middle of the crack, if the level has one.
+    public private(set) var crack: Float?
+    public private(set) var escapes: [Escape] = []
+    /// True when the next clap will land on both sides.
+    public private(set) var isTwinned = false
+    /// Seconds the magnet still pulls, and where to.
+    public private(set) var pullLeft: Float = 0
+    public private(set) var pullAngle: Float = 0
+    /// Which way the beads fall, in a level that tips them.
+    public private(set) var tilt: Float = .pi / 2
     /// Seconds since the last clap.
     public private(set) var sinceClap: Float = 9
 
@@ -94,10 +135,8 @@ public final class Simulation {
 
     private let capacity: Int
     private let room: Int
-    private let beadSize: Float
     private var random: SeededRandom
     private var events: [GameEvent] = []
-    private var time: Float = 0
     private var speedA: Float = 0
     private var speedB: Float = 0
     private var left: Float = 0
@@ -106,6 +145,9 @@ public final class Simulation {
     private var springTime: Float = 0
     private var queued: Float?
     private var fuse: Float = 0
+    private var giftsToCome: ArraySlice<Gift>
+    private var giftCount = 0
+    private var crackWait: Float = 0
     private var stoneSpin: Float
     private var edge: [Float]
     private var edgeSpeed: [Float]
@@ -115,7 +157,7 @@ public final class Simulation {
 
     public init(level: Level, seed: UInt64) {
         var random = SeededRandom(seed: seed)
-        let room = Int((Float(level.goal) * 1.12).rounded()) + level.stones
+        let room = Int((Float(level.goal) * 1.12).rounded()) + level.stones + level.gifts.count
         let capacity = room + level.start + level.stones + 8
         let beads = UnsafeMutablePointer<Bead>.allocate(capacity: capacity)
         beads.initialize(repeating: Bead(), count: capacity)
@@ -124,6 +166,8 @@ public final class Simulation {
         self.capacity = capacity
         self.beads = beads
         claps = level.claps
+        timeLeft = level.seconds
+        giftsToCome = level.gifts[...]
         // Beads are sized so the ring looks full at the goal.
         let share = 0.62 * Simulation.ringRadius * Simulation.ringRadius * Float.pi / Float(level.goal)
         beadSize = min(17, share.squareRoot())
@@ -148,6 +192,8 @@ public final class Simulation {
             count -= 1
         }
         if level.arc > 0 { arc = self.random.unit() * fullTurn }
+        if level.crack > 0 { crack = self.random.unit() * fullTurn }
+        for _ in 0..<level.giftsAtOnce { sendGift() }
     }
 
     deinit {
@@ -160,7 +206,7 @@ public final class Simulation {
     /// Swings the arms round to meet at this angle. Returns false when the press can't count.
     @discardableResult
     public func press(at angle: Float) -> Bool {
-        guard state == .playing, claps > 0, phase != .closing else { return false }
+        guard state == .playing, claps > 0 || level.isRush, phase != .closing else { return false }
         if phase == .springing && springTime < 0.22 {
             queued = angle
             return true
@@ -200,6 +246,7 @@ public final class Simulation {
             ripples[i].radius += (ripples[i].limit - ripples[i].radius) * (1 - exp(-dt * 5)) + 20 * dt
         }
         ripples.removeAll { $0.radius >= $0.limit - 1 }
+        moveExtras(dt)
 
         if state == .full {
             fuse -= dt
@@ -213,9 +260,11 @@ public final class Simulation {
             separate()
             keepInside()
             moveEdge(dt)
+            letGo()
             if met { clap() }
         }
-        if state == .playing && claps == 0 && phase != .closing && sinceClap > 1.1 {
+        let isOut = level.isRush ? timeLeft <= 0 : claps == 0 && sinceClap > 1.1
+        if state == .playing && phase != .closing && (isOut || count == 0) {
             state = .lost
             events.append(.lost)
         }
@@ -244,6 +293,12 @@ public final class Simulation {
         return max(0, min(1, (level.arc - abs(wrapped(angle - arc))) / 0.06 + 0.5))
     }
 
+    /// 1 inside the crack, 0 outside, with a soft edge.
+    public func crackWeight(at angle: Float) -> Float {
+        guard let crack, state == .playing else { return 0 }
+        return max(0, min(1, (level.crack - abs(wrapped(angle - crack))) / 0.05 + 0.5))
+    }
+
     // MARK: Rules
 
     @discardableResult
@@ -255,18 +310,57 @@ public final class Simulation {
         return i
     }
 
+    /// The next special bead comes out of the hub, if there is room for one more.
+    private func sendGift() {
+        guard giftCount < level.giftsAtOnce, total < room, let gift = giftsToCome.popFirst() else { return }
+        let a = random.unit() * fullTurn
+        let i = add(x: cos(a) * 70, y: sin(a) * 70, tint: 0)
+        beads[i].gift = gift
+        beads[i].size = Self.giftSize
+        beads[i].heat = 1
+        beads[i].vx = cos(a) * 90
+        beads[i].vy = sin(a) * 90
+        count -= 1 // it joins the count when it opens
+        giftCount += 1
+        events.append(.gift(gift))
+    }
+
     private func clap() {
         let inArc = arc.map { abs(wrapped(aim - $0)) < level.arc + 0.06 } ?? false
         let before = total
         var caught = 0
         var jammed = false
-        for i in 0..<before where beads[i].isCaught {
-            if beads[i].isStone { jammed = true } else { caught += 1 }
+        for i in 0..<before where beads[i].isCaught && beads[i].isStone { jammed = true }
+
+        // Special beads turn into ordinary ones as they open. A jammed clap opens none.
+        var opened: [(gift: Gift, x: Float, y: Float)] = []
+        if !jammed {
+            for i in 0..<before where beads[i].isCaught {
+                guard let gift = beads[i].gift else { continue }
+                opened.append((gift, beads[i].x, beads[i].y))
+                beads[i].gift = nil
+                beads[i].size = beadSize
+                count += 1
+                giftCount -= 1
+            }
         }
-        let copies = jammed ? 0 : (inArc ? 3 : 2)
+        let isDouble = isTwinned && !jammed
+        if isDouble { isTwinned = false }
+        let otherSide = aim + .pi
+        let prisms = opened.reduce(0) { $0 + ($1.gift == .prism ? 1 : 0) }
+        let copies = jammed ? 0 : (inArc ? 3 : 2) + 2 * prisms
         let color = UInt8(used & 1)
         var made = 0
-        for i in 0..<before where beads[i].isCaught {
+        for i in 0..<before {
+            var side = aim
+            if !beads[i].isCaught {
+                guard isDouble, !beads[i].isBig else { continue }
+                let r2 = beads[i].x * beads[i].x + beads[i].y * beads[i].y
+                guard r2 > Self.innerRadius * Self.innerRadius,
+                      abs(wrapped(atan2(beads[i].y, beads[i].x) - otherSide)) < Self.pinch
+                else { continue }
+                side = otherSide
+            }
             beads[i].isCaught = false
             beads[i].heat = jammed ? 0.4 : 1
             if beads[i].isStone {
@@ -274,17 +368,20 @@ public final class Simulation {
                 beads[i].vy = 0
                 continue
             }
+            throwInward(i, from: side)
+            if beads[i].gift != nil { continue }
+            caught += 1
             if !jammed { beads[i].tint = color }
-            throwInward(i)
             for _ in 0..<copies where total < room {
                 let j = add(x: beads[i].x + random.spread(4.5), y: beads[i].y + random.spread(4.5), tint: color)
                 beads[j].heat = 1
-                throwInward(j)
+                throwInward(j, from: side)
                 made += 1
             }
         }
+        for item in opened { made += open(item.gift, x: item.x, y: item.y, tint: color) }
 
-        claps -= 1
+        if !level.isRush { claps = max(0, claps - 1) }
         used += 1
         sinceClap = 0
         biggest = max(biggest, made)
@@ -296,7 +393,7 @@ public final class Simulation {
             let away = abs(wrapped(Float(k) / Float(Self.nodes) * fullTurn - aim))
             if away < 0.6 { edgeSpeed[k] += (0.6 - away) * (120 + 200 * fill) }
         }
-        events.append(.clap(Clap(angle: aim, caught: caught, made: made, jammed: jammed, inArc: inArc, streak: streak, number: used)))
+        events.append(.clap(Clap(angle: aim, caught: caught, made: made, jammed: jammed, inArc: inArc, streak: streak, number: used, gifts: opened.map(\.gift))))
 
         phase = .springing
         springTime = 0
@@ -305,16 +402,81 @@ public final class Simulation {
             let way: Float = random.unit() < 0.5 ? -1 : 1
             arc = turned(old + (1.3 + random.unit() * 2.4) * way)
         }
+        if isDouble { ripples.append(Ripple(x: cos(otherSide) * 120, y: sin(otherSide) * 120, radius: 8, limit: 120)) }
         if count >= level.goal {
             state = .full
             fuse = 0.55
             events.append(.full)
+        } else {
+            sendGift()
         }
     }
 
-    private func throwInward(_ i: Int) {
+    /// What each special bead does. Returns how many beads it made.
+    private func open(_ gift: Gift, x: Float, y: Float, tint: UInt8) -> Int {
+        let before = total
+        switch gift {
+        case .spare:
+            if level.isRush { timeLeft += 3 } else { claps += 1 }
+        case .prism:
+            break // counted with the clap that caught it
+        case .magnet:
+            pullLeft = 3.5
+            pullAngle = aim
+        case .twin:
+            isTwinned = true
+        case .comet:
+            for _ in 0..<max(15, level.goal / 10) where total < room {
+                let j = add(x: x + random.spread(9), y: y + random.spread(9), tint: tint)
+                beads[j].heat = 1
+                throwInward(j, from: aim)
+            }
+        case .spark:
+            for i in 0..<before where !beads[i].isBig && beads[i].heat < 0.99 && total < room {
+                beads[i].heat = 0.9
+                let j = add(x: beads[i].x + random.spread(4), y: beads[i].y + random.spread(4), tint: beads[i].tint)
+                beads[j].heat = 0.9
+            }
+        case .breaker:
+            for i in 0..<before where beads[i].isStone {
+                beads[i].isStone = false
+                beads[i].size = beadSize
+                beads[i].heat = 1
+                beads[i].tint = tint
+                count += 1
+                ripples.append(Ripple(x: beads[i].x, y: beads[i].y, radius: 6, limit: 70))
+                for _ in 0..<max(5, level.goal / 50) where total < room {
+                    let j = add(x: beads[i].x + random.spread(8), y: beads[i].y + random.spread(8), tint: tint)
+                    beads[j].heat = 1
+                    beads[j].vx = random.spread(260)
+                    beads[j].vy = random.spread(260)
+                }
+            }
+        }
+        return total - before
+    }
+
+    /// Takes out the beads that reached the crack.
+    private func letGo() {
+        var i = 0
+        while i < total {
+            guard beads[i].isLeaving else {
+                i += 1
+                continue
+            }
+            let bead = beads[i]
+            let r = max(1, (bead.x * bead.x + bead.y * bead.y).squareRoot())
+            escapes.append(Escape(x: bead.x, y: bead.y, vx: bead.x / r * 130 + bead.vx * 0.3, vy: bead.y / r * 130 + bead.vy * 0.3, tint: bead.tint, life: 1))
+            events.append(.leak(x: bead.x))
+            total -= 1
+            count -= 1
+            beads[i] = beads[total]
+        }
+    }
+
+    private func throwInward(_ i: Int, from side: Float) {
         let speed = 170 + 520 * random.unit() * random.unit()
-        let way = aim + .pi + random.spread(0.95)
+        let way = side + .pi + random.spread(0.95)
         beads[i].vx = cos(way) * speed
         beads[i].vy = sin(way) * speed
     }
@@ -337,6 +499,23 @@ public final class Simulation {
     }
 
     // MARK: Motion
+
+    /// The clock, the gold arc, the crack and everything else that moves by itself.
+    private func moveExtras(_ dt: Float) {
+        for i in escapes.indices {
+            escapes[i].x += escapes[i].vx * dt
+            escapes[i].y += escapes[i].vy * dt
+            escapes[i].life -= dt * 1.6
+        }
+        escapes.removeAll { $0.life <= 0 }
+        pullLeft = max(0, pullLeft - dt)
+        crackWait -= dt
+        tilt = turned(tilt + 0.3 * dt)
+        if let old = arc { arc = turned(old + level.arcDrift * dt) }
+        if let old = crack { crack = turned(old + 0.16 * dt) }
+        // The clock waits for the first clap.
+        if level.isRush && state == .playing && used > 0 { timeLeft = max(0, timeLeft - dt) }
+    }
 
     /// Returns true on the step when the arms meet.
     private func moveArms(_ dt: Float) -> Bool {
@@ -386,30 +565,46 @@ public final class Simulation {
         let drag = exp(-dt * 1.7)
         let cool = exp(-dt * 2.1)
         for k in 0..<Self.nodes { edgePush[k] = 0 }
+        let fallX = cos(tilt) * level.weight * dt
+        let fallY = sin(tilt) * level.weight * dt
+        let stream = level.current * dt * 1.7
+        let magnetX = cos(pullAngle) * 118
+        let magnetY = sin(pullAngle) * 118
 
         for i in 0..<total {
             var b = beads[i]
             b.vx *= drag
             b.vy *= drag
             b.heat *= cool
-            if !b.isStone { // a gentle push off the hub, so beads don't settle where the arms can't reach
+            if !b.isBig { // a gentle push off the hub, so beads don't settle where the arms can't reach
                 let near = 150 * max(0, 1 - (b.x * b.x + b.y * b.y).squareRoot() / 135)
                 b.vx += b.x / 60 * near * dt * 1.6
                 b.vy += b.y / 60 * near * dt * 1.6
+                b.vx += fallX - b.y * stream
+                b.vy += fallY + b.x * stream
+                if pullLeft > 0 {
+                    let mx = magnetX - b.x
+                    let my = magnetY - b.y
+                    let distance = (mx * mx + my * my).squareRoot() + 12
+                    b.vx += mx / distance * 520 * dt
+                    b.vy += my / distance * 520 * dt
+                }
             }
             var x = b.x + b.vx * dt
             var y = b.y + b.vy * dt
             var r = (x * x + y * y).squareRoot() + 0.0001
 
-            if b.isStone { // stones circle slowly and let the arms pass over them
-                let turn = stoneSpin * dt
-                let settle = (112 / r - 1) * dt * 2
+            if b.isBig { // these circle by themselves, and only a clap right on them catches them
+                let isComet = b.gift == .comet
+                let turn = (isComet ? 1.3 : b.isStone ? stoneSpin : stoneSpin * -0.8) * dt
+                let settle = ((isComet ? 134 : 112) / r - 1) * dt * 2
                 let sx = x - y * turn + x * settle
                 let sy = y + x * turn + y * settle
                 x = sx
                 y = sy
                 r = (x * x + y * y).squareRoot() + 0.0001
-                if isPinching && half < 0.3 && abs(wrapped(atan2(y, x) - aim)) < 0.3 { b.isCaught = true }
+                let width: Float = b.isStone ? 0.3 : 0.34
+                if isPinching && half < width && abs(wrapped(atan2(y, x) - aim)) < width { b.isCaught = true }
             } else if r > Self.innerRadius - 4 {
                 var a = atan2(y, x)
                 let w = (5 + b.size / 2) / r
@@ -449,6 +644,11 @@ public final class Simulation {
                     b.vy -= 1.5 * out * y / limit
                     if out > 90 { events.append(.tick(x: x, speed: out)) }
                 }
+                if let crack, crackWait <= 0, state == .playing, !b.isBig, !b.isCaught,
+                   abs(wrapped(atan2(y, x) - crack)) < level.crack {
+                    b.isLeaving = true
+                    crackWait = 1 / (3 + Float(level.goal) * 0.02)
+                }
             }
             b.x = x
             b.y = y
@@ -482,9 +682,9 @@ public final class Simulation {
             next[i] = head[c]
             head[c] = Int32(i)
         }
-        let stoneReach = Int(((Self.stoneSize + beadSize) / 2 / cell).rounded(.up))
+        let bigReach = Int((Self.giftSize / cell).rounded(.up))
         for i in 0..<total {
-            let reach = beads[i].isStone ? stoneReach : 1
+            let reach = beads[i].isBig ? bigReach : 1
             let cx = column(beads[i].x)
             let cy = column(beads[i].y)
             for row in max(0, cy - reach)...min(side - 1, cy + reach) {
@@ -500,8 +700,10 @@ public final class Simulation {
     }
 
     private func pushApart(_ i: Int, _ j: Int) {
-        // Each pair is handled once: by the stone if there is one, otherwise by the lower number.
-        if j == i || (j < i && !beads[i].isStone) || (beads[j].isStone && !beads[i].isStone) { return }
+        // Each pair is handled once: by the big one if only one is, otherwise by the lower number.
+        let isBigI = beads[i].isBig
+        let isBigJ = beads[j].isBig
+        if j == i || (isBigI == isBigJ ? j < i : isBigJ) { return }
         let reach = (beads[i].size + beads[j].size) / 2
         let dx = beads[j].x - beads[i].x
         let dy = beads[j].y - beads[i].y
@@ -511,8 +713,8 @@ public final class Simulation {
         let bothCaught = beads[i].isCaught && beads[j].isCaught
         let isHot = beads[i].heat + beads[j].heat > 1
         let m = (reach - d) / d * (bothCaught ? 0.03 : isHot ? 0.16 : 0.42)
-        let wi: Float = beads[i].isStone ? 0.25 : 1
-        let wj: Float = beads[j].isStone ? 0.25 : 1
+        let wi: Float = isBigI ? 0.25 : 1
+        let wj: Float = isBigJ ? 0.25 : 1
         beads[i].x -= dx * m * wi
         beads[i].y -= dy * m * wi
         beads[j].x += dx * m * wj

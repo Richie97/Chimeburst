@@ -90,6 +90,7 @@ final class HapticEngine {
                 var events = [knock(at: 0, strength: 0.45 + 0.55 * size, sharpness: clap.inArc ? 0.9 : 0.55)]
                 if clap.caught > 0 { events.append(shake(at: 0.02, for: 0.08 + 0.2 * Double(size), strength: 0.3 + 0.4 * size, sharpness: 0.25)) }
                 if clap.inArc { events.append(knock(at: 0.09, strength: 0.5, sharpness: 1)) }
+                for gift in clap.gifts { events += feel(of: gift) }
                 play(events)
             }
         case .full:
@@ -100,9 +101,28 @@ final class HapticEngine {
             play(events)
         case .lost:
             play([shake(at: 0, for: 0.3, strength: 0.35, sharpness: 0.05)])
-        case .swing, .tick:
+        case .leak:
+            play([knock(at: 0, strength: 0.25, sharpness: 0.2)])
+        case .swing, .tick, .gift:
             break
         }
+    }
+
+    /// What a special bead adds to the clap that opens it.
+    private func feel(of gift: Gift) -> [CHHapticEvent] {
+        switch gift {
+        case .spare: [knock(at: 0.16, strength: 0.6, sharpness: 0.8), knock(at: 0.26, strength: 0.8, sharpness: 0.9)]
+        case .comet, .spark: (0..<7).map { knock(at: 0.12 + Double($0) * 0.05, strength: 0.65 - 0.07 * Float($0), sharpness: 1) }
+        case .prism: [shake(at: 0.05, for: 0.3, strength: 0.7, sharpness: 0.8)]
+        case .magnet: [shake(at: 0.08, for: 0.6, strength: 0.4, sharpness: 0.05)]
+        case .breaker: [knock(at: 0.05, strength: 1, sharpness: 0.1), shake(at: 0.05, for: 0.25, strength: 0.9, sharpness: 0.3)]
+        case .twin: [knock(at: 0.16, strength: 0.7, sharpness: 0.5)]
+        }
+    }
+
+    /// The last seconds of a rush.
+    func countDown(_ seconds: Int) {
+        play([knock(at: 0, strength: seconds == 0 ? 0.9 : 0.5, sharpness: 0.6)])
     }
 
     private func knock(at time: TimeInterval, strength: Float, sharpness: Float) -> CHHapticEvent {

@@ -10,8 +10,17 @@ final class Game: ObservableObject {
     @Published private(set) var screen = Screen.welcome
     @Published private(set) var count = 0
     @Published private(set) var claps = 0
-    @Published private(set) var message = ""
-    @Published private(set) var messageID = 0
+    /// Whole seconds left in a rush.
+    @Published private(set) var seconds = 0
+    @Published private(set) var notice = Notice()
+    /// The level being played, or picked on the first screen.
+    @Published private(set) var number: Int
+    /// The furthest level reached.
+    @Published private(set) var furthest: Int {
+        didSet { UserDefaults.standard.set(furthest, forKey: "furthest") }
+    }
+    /// Levels burst in a row without losing one.
+    @Published private(set) var streak = 0
     @Published var isMuted: Bool {
         didSet {
             UserDefaults.standard.set(isMuted, forKey: "isMuted")
@@ -34,7 +43,7 @@ final class Game: ObservableObject {
         }
     }
 
-    let level = Level.first
+    private(set) var level: Level
     private(set) var simulation: Simulation
     /// Where the finger is pointing, for the marker outside the ring.
     private(set) var finger: Float?
@@ -45,27 +54,55 @@ final class Game: ObservableObject {
     private let haptics = HapticEngine()
     private var cardDelay: Float?
     private var demoWait: Float = 0
+    /// Times this level has been lost since it was last won.
+    private var losses = 0
 
     init() {
-        simulation = Simulation(level: .first, seed: 9)
+        let reached = max(1, UserDefaults.standard.integer(forKey: "furthest"))
+        furthest = reached
+        number = reached
+        level = Journey.level(reached)
+        simulation = Simulation(level: .demo, seed: 9)
         isMuted = UserDefaults.standard.bool(forKey: "isMuted")
         sound.isMuted = isMuted
     }
 
+    var world: World { World.of(number) }
     var used: Int { simulation.used }
     var biggest: Int { simulation.biggest }
+    /// Extra claps for someone who is stuck: one after every second loss, up to three.
+    var help: Int { min(3, losses / 2) }
 
+    /// Picks a level on the first screen.
+    func pick(_ choice: Int) {
+        guard screen == .welcome, (1...furthest).contains(choice) else { return }
+        number = choice
+        losses = 0
+    }
+
+    func showLevels() {
+        if screen == .won { number = min(number + 1, furthest) }
+        simulation = Simulation(level: .demo, seed: UInt64.random(in: 0...UInt64.max))
+        demoWait = 0
+        screen = .welcome
+    }
+
+    /// Starts the picked level, the next one after a win, or the same one after a loss.
     func play() {
         sound.start()
         haptics.start()
+        if screen == .won { number += 1 }
+        level = Journey.level(number, help: help)
         simulation = Simulation(level: level, seed: UInt64.random(in: 0...UInt64.max))
+        sound.pitch = world.pitch
         finger = nil
         leftover = 0
         cardDelay = nil
         count = simulation.count
         claps = simulation.claps
+        seconds = Int(level.seconds)
         screen = .playing
-        show("Touch where the arms should clap")
+        show(Notice.opening(number, level))
     }
 
     func press(at angle: Float) {
@@ -80,10 +117,10 @@ final class Game: ObservableObject {
     }
 
     /// Called once for every frame.
-    func advance(by seconds: Float) {
+    func advance(by passed: Float) {
         guard isActive else { return }
-        if screen == .welcome { demonstrate(seconds) }
-        leftover += min(seconds, 0.05)
+        if screen == .welcome { demonstrate(passed) }
+        leftover += min(passed, 0.05)
         while leftover >= Simulation.stepLength {
             leftover -= Simulation.stepLength
             for event in simulation.step() { handle(event) }
@@ -91,18 +128,41 @@ final class Game: ObservableObject {
         let fill = simulation.state == .won ? 1 : simulation.pressure
         let isPlaying = screen == .playing && (simulation.state == .playing || simulation.state == .full)
         sound.setFill(fill, isPlaying: isPlaying)
-        if screen == .playing {
-            haptics.setClosing(simulation.closing, fill: fill)
-            if count != simulation.count { count = simulation.count }
-            if let delay = cardDelay {
-                cardDelay = delay - seconds
-                if delay <= seconds {
-                    cardDelay = nil
-                    message = ""
-                    screen = simulation.state == .won ? .won : .lost
-                }
+        guard screen == .playing else { return }
+
+        haptics.setClosing(simulation.closing, fill: fill)
+        if count != simulation.count { count = simulation.count }
+        if level.isRush { watchTheClock() }
+        if let delay = cardDelay {
+            cardDelay = delay - passed
+            if delay <= passed {
+                cardDelay = nil
+                notice = Notice()
+                finish(hasWon: simulation.state == .won)
             }
         }
+    }
+
+    private func watchTheClock() {
+        let now = Int(simulation.timeLeft.rounded(.up))
+        guard now != seconds else { return }
+        if now < seconds && now <= 3 && simulation.state == .playing {
+            sound.countDown(now)
+            haptics.countDown(now)
+        }
+        seconds = now
+    }
+
+    private func finish(hasWon: Bool) {
+        if hasWon {
+            streak += 1
+            losses = 0
+            furthest = max(furthest, number + 1)
+        } else {
+            streak = 0
+            losses += 1
+        }
+        screen = hasWon ? .won : .lost
     }
 
     private func handle(_ event: GameEvent) {
@@ -115,34 +175,37 @@ final class Game: ObservableObject {
             claps = simulation.claps
             if clap.jammed {
                 show("Jammed")
+            } else if let gift = clap.gifts.first {
+                show(clap.gifts.count > 1 ? clap.gifts.map(\.name).joined(separator: " + ") : gift.name)
             } else if clap.caught == 0 {
                 show("Missed")
             } else if clap.inArc {
                 show(clap.streak > 1 ? "Gold × \(clap.streak)" : "Gold")
             } else {
-                message = ""
+                notice = Notice(id: notice.id + 1)
             }
         case .burst:
             cardDelay = 2.2
         case .lost:
             cardDelay = 0.5
-        case .swing, .tick, .full:
+        case .swing, .tick, .gift, .leak, .full:
             break
         }
     }
 
-    private func show(_ text: String) {
-        message = text
-        messageID += 1
+    private func show(_ title: String) { show(Notice(title: title)) }
+
+    private func show(_ next: Notice) {
+        notice = Notice(title: next.title, detail: next.detail, id: notice.id + 1)
     }
 
     /// Before the first round the game plays itself, silently.
-    private func demonstrate(_ seconds: Float) {
-        demoWait += seconds
+    private func demonstrate(_ passed: Float) {
+        demoWait += passed
         let isOver = simulation.state == .won || simulation.state == .lost
         if isOver && demoWait > 3.4 {
             demoWait = 0
-            simulation = Simulation(level: level, seed: UInt64.random(in: 0...UInt64.max))
+            simulation = Simulation(level: .demo, seed: UInt64.random(in: 0...UInt64.max))
         } else if simulation.state == .playing && simulation.phase != .closing && demoWait > 1.3 && simulation.claps > 0 {
             demoWait = 0
             simulation.press(at: thickestAngle())
