@@ -69,6 +69,7 @@ To upload again without a merge, open **Actions > iOS** and press **Run workflow
 - `App/Game.swift` runs the rules and passes what happens to the sound, the haptics and the screen.
 - `App/Renderer.swift` and `App/Shaders.metal` draw it with Metal.
 - `App/AppIcon.icon` is the app icon. Open it with Icon Composer, which comes with Xcode.
+- `App/WebPages.swift` holds the address of the privacy policy. Set it before the App Store build, or the first screen has no link to the policy.
 - `App/World.swift` holds the colors and keys, and `App/Words.swift` what the game says.
 - `App/Notes.swift` computes every sound, and `App/Mixer.swift` plays them. There are no audio files.
 - `App/HapticEngine.swift` is the feel: a hum as the arms close, a knock for each clap and a long roll for the burst.

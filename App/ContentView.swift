@@ -107,6 +107,11 @@ struct ContentView: View {
                     .background(gold, in: Capsule())
             }
             .padding(.top, 8)
+            if game.screen == .welcome, let page = WebPages.privacy {
+                Link("Privacy and help", destination: page)
+                    .font(.system(size: 17, weight: .semibold))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
             if game.screen != .welcome {
                 Button("Levels") { game.showLevels() }
                     .font(.system(size: 17, weight: .semibold))
