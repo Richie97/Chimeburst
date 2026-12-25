@@ -68,6 +68,7 @@ To upload again without a merge, open **Actions > iOS** and press **Run workflow
 - `ChimeRules/` holds the whole game with no drawing and no sound: beads, arms, ring, claps, special beads and levels.
 - `App/Game.swift` runs the rules and passes what happens to the sound, the haptics and the screen.
 - `App/Renderer.swift` and `App/Shaders.metal` draw it with Metal.
+- `App/AppIcon.icon` is the app icon. Open it with Icon Composer, which comes with Xcode.
 - `App/World.swift` holds the colors and keys, and `App/Words.swift` what the game says.
 - `App/Notes.swift` computes every sound, and `App/Mixer.swift` plays them. There are no audio files.
 - `App/HapticEngine.swift` is the feel: a hum as the arms close, a knock for each clap and a long roll for the burst.
