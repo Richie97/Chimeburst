@@ -27,11 +27,15 @@ final class Renderer: NSObject, MTKViewDelegate {
     private let gate = DispatchSemaphore(value: Renderer.framesInFlight)
     private var frame = 0
     private var lastTime: CFTimeInterval?
+    /// Where the ring goes, and where it is drawn while it moves there.
+    private var stage: Stage
+    private var hub: CGPoint
+    private var pointsPerUnit: CGFloat
 
     private let ink = SIMD3<Float>(1, 0.94, 0.86)
     private let stoneTint = SIMD3<Float>(0.73, 0.66, 0.80)
 
-    init?(view: MTKView, game: Game) {
+    init?(view: MTKView, game: Game, stage: Stage) {
         guard let device = view.device, let queue = device.makeCommandQueue(), let library = device.makeDefaultLibrary() else { return nil }
         let format = view.colorPixelFormat
 
@@ -67,6 +71,9 @@ final class Renderer: NSObject, MTKViewDelegate {
         }
 
         self.game = game
+        self.stage = stage
+        hub = stage.hub
+        pointsPerUnit = stage.scale
         self.queue = queue
         self.ground = ground
         self.ringLine = ringLine
@@ -76,11 +83,35 @@ final class Renderer: NSObject, MTKViewDelegate {
         super.init()
     }
 
+    /// The ring slides to its new place when the phone folds under it. In a window of a new size it starts there.
+    func move(to next: Stage, slides: Bool) {
+        stage = next
+        guard !slides else { return }
+        hub = next.hub
+        pointsPerUnit = next.scale
+    }
+
+    private func slide(_ passed: Double) {
+        let part = 1 - exp(-min(passed, 0.05) * 12)
+        hub.x += (stage.hub.x - hub.x) * part
+        hub.y += (stage.hub.y - hub.y) * part
+        pointsPerUnit += (stage.scale - pointsPerUnit) * part
+    }
+
+    /// The direction from the middle of the ring to a point in the view, or nil too close to tell.
+    func angle(to point: CGPoint) -> Float? {
+        let dx = Float(point.x - hub.x), dy = Float(point.y - hub.y)
+        return dx * dx + dy * dy > 100 ? atan2(dy, dx) : nil
+    }
+
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
 
     func draw(in view: MTKView) {
         let now = CACurrentMediaTime()
-        if let last = lastTime { game.advance(by: Float(now - last)) }
+        if let last = lastTime {
+            game.advance(by: Float(now - last))
+            slide(now - last)
+        }
         lastTime = now
 
         let pixels = view.drawableSize
@@ -98,11 +129,11 @@ final class Renderer: NSObject, MTKViewDelegate {
         let isWhole = simulation.state != .won
         let world = game.world
 
-        // The ring needs about 390 units across and 600 down, whatever the shape of the screen.
-        let scale = min(Float(pixels.width) / 390, Float(pixels.height) / 600)
+        let pixelsPerPoint = Float(pixels.width / max(1, view.bounds.width))
+        let scale = Float(pointsPerUnit) * pixelsPerPoint
         let size = SIMD2<Float>(Float(pixels.width), Float(pixels.height)) / scale
         var scene = SceneUniforms(
-            size: size, hub: size / 2, scale: scale,
+            size: size, hub: SIMD2(Float(hub.x), Float(hub.y)) * pixelsPerPoint / scale, scale: scale,
             glow: isWhole ? simulation.pressure : simulation.flash,
             pressure: simulation.state == .full ? 1 : simulation.pressure,
             time: simulation.time, inner: SIMD4(world.ground.0, 1), outer: SIMD4(world.ground.1, 1)
