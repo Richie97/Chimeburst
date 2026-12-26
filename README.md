@@ -7,7 +7,7 @@ A one-thumb iPhone game. Two arms turn inside a ring: touch a direction and they
 Every level is worked out from its number, in `Journey.swift`, so there is always a next one and it is the same for everybody. Levels come in worlds of ten, each with its own colors and key:
 
 - **Level 5** of a world is a rush against the clock, **level 8** gives you three claps, and **level 10** is the big one.
-- **Worlds 2 to 7** each bring one twist: a current, more stones, a crack that lets beads out, a ring that tips, a gold arc that won't stay still, and the dark. From world 8 on, two or three twists come together.
+- **Worlds 2 to 7** each bring one twist: a current, more stones, a crack that lets beads out, a ring that tips, a gold arc that won't stay still, and the dark. Worlds 8 to 10 mix two at a time.
 - **Special beads** open when you clap right on them. The arms pass over them, so you have to aim.
 
 | Bead | First seen | What it does |
@@ -19,6 +19,20 @@ Every level is worked out from its number, in `Journey.swift`, so there is alway
 | Magnet | level 15 | pulls every bead to the clap |
 | Breaker | level 18 | smashes the stones into beads |
 | Twin | level 23 | makes the next clap land on both sides |
+
+### After level 100
+
+The first hundred levels teach the game. From there on it keeps getting harder, with rules that never show up before:
+
+| New rule | First seen | What it does |
+| --- | --- | --- |
+| Hunting stones | levels 101 to 110 | the stones move to the spot of the last clap |
+| Burnout | levels 111 to 120 | beads that three claps in a row miss burn out, and later two |
+| Splitting stones | levels 121 to 130 | a clap that jams throws out another stone, up to five |
+| Shrinking gold | levels 131 to 140 | the gold arc narrows with each miss, and a hit opens it again |
+| Rings in rings | level 150 | every tenth level has two rings to fill, and three from level 500. A ring that breaks gives three claps back |
+
+From level 141 on, three twists come together, one or two of them from this table. Behind them the goals creep closer to the most that the claps can reach, the gold arc gets smaller, and streams, tilts and stones get faster. The climb is steep at first and gentler later, and it levels off near level 4,600, where a very good player can still win.
 
 After every second loss on a level the game gives one more clap, up to three, so nobody gets stuck.
 
@@ -77,7 +91,7 @@ To upload again without a merge, open **Actions > iOS** and press **Run workflow
 
 ## Where to tune
 
-- The levels: `Journey.swift`. `slack` sets how forgiving they are, and `arrivals` when each special bead turns up.
+- The levels: `Journey.swift`. `slack` sets how forgiving they are, and `arrivals` when each special bead turns up. After level 100, `climb` sets how fast it gets harder and `steepLevel` what that does. A test holds levels 1 to 100 as they are.
 - What a special bead does: `open` in `Simulation.swift`.
 - How the arms move: `press` and `moveArms` in `Simulation.swift`.
 - Haptic strength: the numbers in `App/HapticEngine.swift`.

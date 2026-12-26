@@ -34,6 +34,9 @@ final class Renderer: NSObject, MTKViewDelegate {
 
     private let ink = SIMD3<Float>(1, 0.94, 0.86)
     private let stoneTint = SIMD3<Float>(0.73, 0.66, 0.80)
+    /// Stones that hunt, and the spot they are after.
+    private let huntTint = SIMD3<Float>(0.96, 0.50, 0.42)
+    private static let mostRings = 3
 
     init?(view: MTKView, game: Game, stage: Stage) {
         guard let device = view.device, let queue = device.makeCommandQueue(), let library = device.makeDefaultLibrary() else { return nil }
@@ -64,7 +67,7 @@ final class Renderer: NSObject, MTKViewDelegate {
         var frames: [FrameBuffers] = []
         for _ in 0..<Renderer.framesInFlight {
             guard let beads = device.makeBuffer(length: MemoryLayout<BeadPoint>.stride * Renderer.maxBeads, options: .storageModeShared),
-                  let ring = device.makeBuffer(length: MemoryLayout<RingPoint>.stride * (Renderer.ringSteps + 1) * 2, options: .storageModeShared),
+                  let ring = device.makeBuffer(length: MemoryLayout<RingPoint>.stride * (Renderer.ringSteps + 1) * 2 * Renderer.mostRings, options: .storageModeShared),
                   let shapes = device.makeBuffer(length: MemoryLayout<Patch>.stride * Renderer.maxShapes, options: .storageModeShared)
             else { return nil }
             frames.append(FrameBuffers(beads: beads, ring: ring, shapes: shapes))
@@ -146,10 +149,13 @@ final class Renderer: NSObject, MTKViewDelegate {
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
 
         if isWhole {
-            let points = writeRing(simulation, to: buffers.ring)
+            let rings = min(simulation.ringsLeft, Renderer.mostRings)
+            let points = writeRings(simulation, count: rings, to: buffers.ring)
             encoder.setRenderPipelineState(ringLine)
             encoder.setVertexBuffer(buffers.ring, offset: 0, index: 1)
-            encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: points)
+            for ring in 0..<rings {
+                encoder.drawPrimitives(type: .triangleStrip, vertexStart: ring * points, vertexCount: points)
+            }
         }
 
         let beads = writeBeads(simulation, world: world, to: buffers.beads)
@@ -191,8 +197,11 @@ final class Renderer: NSObject, MTKViewDelegate {
             var color = tints[Int(bead.tint & 1)]
             var kind: Float = 0
             var seen = max(light, bead.heat)
+            if bead.missed > 0 { // it goes dark before it burns out
+                seen *= 1 - 0.72 * Float(bead.missed) / Float(max(1, simulation.level.burnout - 1))
+            }
             if bead.isStone {
-                color = SIMD4(stoneTint, 1)
+                color = SIMD4(simulation.level.hunt > 0 ? huntTint : stoneTint, 1)
                 kind = 1
                 seen = max(light, 0.45)
             } else if let gift = bead.gift {
@@ -216,17 +225,23 @@ final class Renderer: NSObject, MTKViewDelegate {
         return count
     }
 
-    private func writeRing(_ simulation: Simulation, to buffer: MTLBuffer) -> Int {
+    /// The ring the beads are in comes first, with its gold arc. The rings still around it are plain lines.
+    /// Returns the number of points in each.
+    private func writeRings(_ simulation: Simulation, count rings: Int, to buffer: MTLBuffer) -> Int {
         let count = (Renderer.ringSteps + 1) * 2
-        let out = buffer.contents().bindMemory(to: RingPoint.self, capacity: count)
+        let out = buffer.contents().bindMemory(to: RingPoint.self, capacity: count * rings)
         for i in 0...Renderer.ringSteps {
             let angle = Float(i % Renderer.ringSteps) / Float(Renderer.ringSteps) * fullTurn
-            let radius = simulation.edgeRadius(at: angle) + 1
+            let edge = simulation.edgeRadius(at: angle) + 1
             let way = SIMD2<Float>(cos(angle), sin(angle))
             let crack = simulation.crackWeight(at: angle)
-            let gold = crack > 0 ? -crack : simulation.arcWeight(at: angle)
-            out[i * 2] = RingPoint(at: way * (radius - 13), side: -1, gold: gold)
-            out[i * 2 + 1] = RingPoint(at: way * (radius + 13), side: 1, gold: gold)
+            for ring in 0..<rings {
+                let radius = edge + 7 * Float(ring)
+                let gold = crack > 0 ? -crack : ring == 0 ? simulation.arcWeight(at: angle) : 0
+                let at = ring * count + i * 2
+                out[at] = RingPoint(at: way * (radius - 13), side: -1, gold: gold)
+                out[at + 1] = RingPoint(at: way * (radius + 13), side: 1, gold: gold)
+            }
         }
         return count
     }
@@ -252,6 +267,9 @@ final class Renderer: NSObject, MTKViewDelegate {
         }
         if isWhole && simulation.level.weight > 0 { // the side the beads are falling to
             add(.light, at: SIMD2(cos(simulation.tilt), sin(simulation.tilt)) * 200, extent: SIMD2(repeating: 130), a: 130, color: world.beads.1, strength: 0.35)
+        }
+        if isWhole, simulation.level.hunt > 0, let spot = simulation.lastClap { // where the stones are heading
+            add(.light, at: SIMD2(cos(spot), sin(spot)) * 112, extent: SIMD2(repeating: 52), a: 52, color: huntTint, strength: 0.4)
         }
         if isWhole && simulation.pullLeft > 0 {
             let strength = 0.6 * min(1, simulation.pullLeft)

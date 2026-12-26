@@ -104,6 +104,11 @@ final class SoundEngine {
             mixer.play(.init(sample: Sample.tick(7), level: 0.2, speed: pitch, delay: 0.09))
         case .leak(let x):
             mixer.play(.init(sample: Sample.tick(0), level: 0.16, pan: pan(x), speed: pitch * 0.5))
+        case .shell:
+            mixer.play(.init(sample: Sample.burst, level: 0.5, speed: 1.35))
+            for i in 0..<5 {
+                mixer.play(.init(sample: Sample.clap(i * 2), level: 0.22, pan: i % 2 == 0 ? -0.4 : 0.4, speed: pitch, delay: 0.12 + Float(i) * 0.08))
+            }
         case .full:
             for i in 0..<7 {
                 mixer.play(.init(sample: Sample.tick(9 - i), level: 0.24, speed: pitch, delay: Float(i) * 0.075))

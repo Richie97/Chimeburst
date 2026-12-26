@@ -125,7 +125,7 @@ struct ContentView: View {
             Text(game.count, format: .number)
                 .font(.system(size: 42, weight: .heavy))
                 .monospacedDigit()
-            Text("of \(game.level.goal) to burst")
+            Text(game.rings > 1 ? "of \(game.level.goal) to break this ring" : "of \(game.level.goal) to burst")
                 .font(.system(size: 16, weight: .medium))
                 .opacity(0.8)
             Text("\(World.title(of: game.number)) · Level \(game.number)")
@@ -209,7 +209,7 @@ struct ContentView: View {
         switch game.screen {
         case .welcome: "Chimeburst"
         case .won: game.level.kind == .big ? "\(World.title(of: game.number)) is clear" : "It burst"
-        case .lost, .playing: game.level.isRush ? "Time's up" : game.count > game.level.goal * 7 / 10 ? "So close" : "The ring held"
+        case .lost, .playing: game.level.isRush ? "Time's up" : game.rings == 1 && game.count > game.level.goal * 7 / 10 ? "So close" : "The ring held"
         }
     }
 
@@ -221,7 +221,8 @@ struct ContentView: View {
             let run = game.streak > 1 ? " That's \(game.streak) levels in a row." : ""
             return "You used \(game.used) claps, and your biggest made \(game.biggest) beads.\(run)"
         case .lost, .playing:
-            let reached = "You reached \(game.count) of \(game.level.goal)."
+            let place = game.level.rings == 1 ? "" : game.rings == 1 ? " on the last ring" : " with \(game.rings) rings to go"
+            let reached = "You reached \(game.count) of \(game.level.goal)\(place)."
             guard game.help > 0 else { return "\(reached) Let the arms open wide, then clap where the beads are thickest." }
             let extra = game.level.isRush ? "\(game.help * 3) more seconds" : game.help == 1 ? "1 extra clap" : "\(game.help) extra claps"
             return "\(reached) You get \(extra) this time."

@@ -10,6 +10,8 @@ final class Game: ObservableObject {
     @Published private(set) var screen = Screen.welcome
     @Published private(set) var count = 0
     @Published private(set) var claps = 0
+    /// Rings still to break in this level.
+    @Published private(set) var rings = 1
     /// Whole seconds left in a rush.
     @Published private(set) var seconds = 0
     @Published private(set) var notice = Notice()
@@ -103,6 +105,7 @@ final class Game: ObservableObject {
         hold = 0
         count = simulation.count
         claps = simulation.claps
+        rings = simulation.ringsLeft
         seconds = Int(level.seconds)
         screen = .playing
         show(Notice.opening(number, level))
@@ -192,7 +195,7 @@ final class Game: ObservableObject {
             finger = nil
             claps = simulation.claps
             if clap.jammed {
-                show("Jammed")
+                show(clap.split ? "The stone split" : "Jammed")
             } else if let gift = clap.gifts.first {
                 show(clap.gifts.count > 1 ? clap.gifts.map(\.name).joined(separator: " + ") : gift.name)
             } else if clap.caught == 0 {
@@ -202,6 +205,10 @@ final class Game: ObservableObject {
             } else {
                 notice = Notice(id: notice.id + 1)
             }
+        case .shell:
+            claps = simulation.claps
+            rings = simulation.ringsLeft
+            show(rings == 1 ? "Last ring" : "\(rings) rings to go")
         case .burst:
             cardDelay = 2.2
         case .lost:
