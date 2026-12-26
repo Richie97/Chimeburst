@@ -1,0 +1,259 @@
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination id=CD4B1A15-067A-46C6-8418-C9FF0C703F97 -derivedDataPath dd "-only-testing:DuoTests/DuoTests/testPoses" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 400
+
+2026-12-26 07:38:09.885308+0000 DuoTests-Runner[11125:36808] [Default] Running tests...
+    t =      nans Device orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-26 07:38:29.892.
+Test Suite 'DuoTests.xctest' started at 2026-12-26 07:38:29.894.
+Test Suite 'DuoTests' started at 2026-12-26 07:38:29.894.
+Test Case '-[DuoTests.DuoTests testPoses]' started.
+    t =     0.03s Start Test at 2026-12-26 07:38:29.929
+objc[11125]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.TtPImJ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1069a8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.TtPImJ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1068dc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.16s Set Up
+    t =     2.17s Setting hinge angle to 0.00° (0.00 radians)
+    t =     2.18s Setting device orientation to Portrait
+objc[11125]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.TtPImJ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices (0x22dea1ea0) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.TtPImJ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x1069dc438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.27s     Wait for com.apple.springboard to idle
+    t =     4.58s Open io.speedshift.chimeburst
+    t =     4.58s     Launch io.speedshift.chimeburst
+2026-12-26 07:38:37.399 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:38:37.399 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    17.09s         Setting up automation session
+    t =    19.40s         Wait for io.speedshift.chimeburst to idle
+    t =    27.25s Getting hinge angle
+<unknown>:0: warning: -[DuoTests.DuoTests testPoses] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    27.46s Checking existence of `"probe" StaticText`
+    t =    27.64s Find the "probe" StaticText
+PROBE closed-up-play1 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 6 count 13 left 0.0 ran 1.4666656 at 1798270737.435262 stage 
+    t =    29.45s Getting hinge angle
+    t =    29.45s Checking existence of `"probe" StaticText`
+    t =    29.88s Find the "probe" StaticText
+PROBE closed-up-play2 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 70 left 0.0 ran 3.62502 at 1798270739.8014631 stage 
+    t =    32.09s Getting hinge angle
+    t =    32.15s Checking existence of `"probe" StaticText`
+    t =    32.35s Find the "probe" StaticText
+PROBE closed-up-play3 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 4 count 186 left 0.0 ran 6.024994 at 1798270742.2517781 stage 
+    t =    33.73s Getting hinge angle
+    t =    33.74s Checking existence of `"probe" StaticText`
+    t =    33.80s Find the "probe" StaticText
+PROBE closed-up-play4 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 4 count 186 left 0.0 ran 7.4249725 at 1798270743.6517787 stage 
+    t =    35.16s Setting hinge angle to 0.00° (0.00 radians)
+    t =    35.17s Setting device orientation to Landscape Left
+    t =    35.22s     Device orientation changed to Landscape Left
+    t =    36.01s     Interface orientation changed to Landscape Right
+    t =    36.19s     Wait for io.speedshift.chimeburst to idle
+    t =    37.02s     Wait for com.apple.springboard to idle
+    t =    39.13s Open io.speedshift.chimeburst
+    t =    39.35s     Launch io.speedshift.chimeburst
+    t =    39.38s         Terminate io.speedshift.chimeburst:11196
+    t =    40.96s             Interface orientation changed to Portrait
+2026-12-26 07:39:14.407 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:39:14.407 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    45.02s         Interface orientation changed to Landscape Right
+    t =    45.11s         Setting up automation session
+    t =    49.69s         Wait for io.speedshift.chimeburst to idle
+    t =    55.68s Getting hinge angle
+    t =    55.69s Checking existence of `"probe" StaticText`
+    t =    55.96s Find the "probe" StaticText
+PROBE closed-side-play1 | hinge Optional(0.0) | safe (594.0, 432.0) insets t0.0 l84.0 b34.0 r0.0 state playing level 9 claps 6 count 13 left 0.0 ran 2.500005 at 1798270765.81082 stage 
+    t =    57.43s Getting hinge angle
+    t =    57.52s Checking existence of `"probe" StaticText`
+    t =    57.62s Find the "probe" StaticText
+PROBE closed-side-play2 | hinge Optional(0.0) | safe (594.0, 432.0) insets t0.0 l84.0 b34.0 r0.0 state playing level 9 claps 5 count 70 left 0.0 ran 4.1166897 at 1798270767.4453623 stage 
+    t =    58.93s Getting hinge angle
+    t =    58.96s Checking existence of `"probe" StaticText`
+    t =    59.41s Find the "probe" StaticText
+PROBE closed-side-play3 | hinge Optional(0.0) | safe (594.0, 432.0) insets t0.0 l84.0 b34.0 r0.0 state playing level 9 claps 5 count 99 left 0.0 ran 5.8916626 at 1798270769.2685094 stage 
+    t =    60.77s Getting hinge angle
+    t =    60.78s Checking existence of `"probe" StaticText`
+    t =    60.82s Find the "probe" StaticText
+PROBE closed-side-play4 | hinge Optional(0.0) | safe (594.0, 432.0) insets t0.0 l84.0 b34.0 r0.0 state playing level 9 claps 4 count 318 left 0.0 ran 7.2249756 at 1798270770.619431 stage 
+    t =    62.26s Setting hinge angle to 90.00° (1.57 radians)
+    t =    62.27s Setting device orientation to Portrait
+    t =    62.42s     Device orientation changed to Portrait
+    t =    62.43s     Device orientation changed to Portrait
+    t =    62.96s     Interface orientation changed to Portrait
+    t =    65.20s     Wait for io.speedshift.chimeburst to idle
+    t =    66.02s         Interface orientation changed to Landscape Left
+    t =    66.19s     Wait for com.apple.springboard to idle
+    t =    71.07s Open io.speedshift.chimeburst
+    t =    71.07s     Launch io.speedshift.chimeburst
+    t =    71.07s         Terminate io.speedshift.chimeburst:11359
+2026-12-26 07:39:50.486 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:39:50.487 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   103.11s         Setting up automation session
+    t =   103.65s         Wait for io.speedshift.chimeburst to idle
+    t =   107.80s Getting hinge angle
+    t =   108.17s Checking existence of `"probe" StaticText`
+    t =   112.33s Find the "probe" StaticText
+PROBE half-up-play1 | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 2 count 649 left 0.0 ran 11.324913 at 1798270822.187162 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =   114.29s Getting hinge angle
+    t =   114.32s Checking existence of `"probe" StaticText`
+    t =   114.87s Find the "probe" StaticText
+PROBE half-up-play2 | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 1 count 814 left 0.0 ran 13.783209 at 1798270824.7861953 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =   116.59s Getting hinge angle
+    t =   116.60s Checking existence of `"probe" StaticText`
+    t =   117.02s Find the "probe" StaticText
+PROBE half-up-play3 | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state won level 9 claps 1 count 814 left 0.0 ran 15.724846 at 1798270826.9836879 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =   119.22s Getting hinge angle
+    t =   119.24s Checking existence of `"probe" StaticText`
+    t =   119.31s Find the "probe" StaticText
+PROBE half-up-play4 | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 10 claps 7 count 10 left 0.0 ran 0.7749996 at 1798270829.167139 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =   121.36s Setting hinge angle to 90.00° (1.57 radians)
+    t =   121.38s Setting device orientation to Landscape Left
+    t =   121.53s     Device orientation changed to Landscape Left
+    t =   122.63s     Interface orientation changed to Portrait
+    t =   123.56s     Wait for io.speedshift.chimeburst to idle
+    t =   123.90s     Wait for com.apple.springboard to idle
+    t =   126.21s Open io.speedshift.chimeburst
+    t =   126.21s     Launch io.speedshift.chimeburst
+    t =   126.21s         Terminate io.speedshift.chimeburst:11500
+2026-12-26 07:40:40.712 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:40:40.713 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   134.63s         Setting up automation session
+    t =   142.49s         Wait for io.speedshift.chimeburst to idle
+    t =   150.15s Getting hinge angle
+    t =   150.17s Checking existence of `"probe" StaticText`
+    t =   150.64s Find the "probe" StaticText
+PROBE half-side-play1 | hinge Optional(1.5707963267948966) | safe (669.0, 917.0) insets t0.0 l0.0 b34.0 r0.0 division true (0.0, 455.5, 669.0, 40.0) occlusion false (21.0, 215.66666666666666, 37.0, 57.99999999999997) state playing level 9 claps 6 count 13 left 0.0 ran 1.6499988 at 1798270860.591402 stage hub (334.5, 723.25) scale 1.1274752475247525 panel (20.0, 0.0, 629.0, 439.5) split true
+    t =   152.62s Getting hinge angle
+    t =   152.63s Checking existence of `"probe" StaticText`
+    t =   152.69s Find the "probe" StaticText
+PROBE half-side-play2 | hinge Optional(1.5707963267948966) | safe (669.0, 917.0) insets t0.0 l0.0 b34.0 r0.0 division true (0.0, 455.5, 669.0, 40.0) occlusion false (21.0, 215.66666666666666, 37.0, 57.99999999999997) state playing level 9 claps 5 count 70 left 0.0 ran 3.5250187 at 1798270862.4895873 stage hub (334.5, 723.25) scale 1.1274752475247525 panel (20.0, 0.0, 629.0, 439.5) split true
+    t =   154.50s Getting hinge angle
+    t =   154.51s Checking existence of `"probe" StaticText`
+    t =   154.81s Find the "probe" StaticText
+PROBE half-side-play3 | hinge Optional(1.5707963267948966) | safe (669.0, 917.0) insets t0.0 l0.0 b34.0 r0.0 division true (0.0, 455.5, 669.0, 40.0) occlusion false (21.0, 215.66666666666666, 37.0, 57.99999999999997) state playing level 9 claps 5 count 191 left 0.0 ran 5.341671 at 1798270864.990645 stage hub (334.5, 723.25) scale 1.1274752475247525 panel (20.0, 0.0, 629.0, 439.5) split true
+    t =   156.89s Getting hinge angle
+    t =   156.90s Checking existence of `"probe" StaticText`
+    t =   156.98s Find the "probe" StaticText
+PROBE half-side-play4 | hinge Optional(1.5707963267948966) | safe (669.0, 917.0) insets t0.0 l0.0 b34.0 r0.0 division true (0.0, 455.5, 669.0, 40.0) occlusion false (21.0, 215.66666666666666, 37.0, 57.99999999999997) state playing level 9 claps 5 count 191 left 0.0 ran 7.1083107 at 1798270866.7887254 stage hub (334.5, 723.25) scale 1.1274752475247525 panel (20.0, 0.0, 629.0, 439.5) split true
+    t =   158.78s Setting hinge angle to 180.00° (3.14 radians)
+    t =   158.80s Setting device orientation to Portrait
+    t =   158.88s     Device orientation changed to Portrait
+    t =   159.19s     Device orientation changed to Portrait
+    t =   160.18s     Interface orientation changed to Landscape Left
+    t =   161.87s     Wait for io.speedshift.chimeburst to idle
+    t =   162.07s     Wait for com.apple.springboard to idle
+    t =   165.74s Open io.speedshift.chimeburst
+    t =   165.75s     Launch io.speedshift.chimeburst
+    t =   165.75s         Terminate io.speedshift.chimeburst:11643
+2026-12-26 07:41:19.749 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:41:19.750 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   171.82s         Setting up automation session
+    t =   178.53s         Wait for io.speedshift.chimeburst to idle
+    t =   184.79s Getting hinge angle
+    t =   184.79s Checking existence of `"probe" StaticText`
+    t =   185.13s Find the "probe" StaticText
+PROBE open-up-play1 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 6 count 13 left 0.0 ran 0.62499976 at 1798270894.8662739 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   187.30s Getting hinge angle
+    t =   187.30s Checking existence of `"probe" StaticText`
+    t =   187.33s Find the "probe" StaticText
+PROBE open-up-play2 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 39 left 0.0 ran 2.7000077 at 1798270897.145215 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   189.26s Getting hinge angle
+    t =   189.27s Checking existence of `"probe" StaticText`
+    t =   189.31s Find the "probe" StaticText
+PROBE open-up-play3 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 39 left 0.0 ran 4.6750145 at 1798270899.1452155 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   191.04s Getting hinge angle
+    t =   191.05s Checking existence of `"probe" StaticText`
+    t =   191.18s Find the "probe" StaticText
+PROBE open-up-play4 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 4 count 147 left 0.0 ran 6.5416527 at 1798270901.0044932 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   192.98s Setting hinge angle to 180.00° (3.14 radians)
+    t =   193.00s Setting device orientation to Landscape Left
+    t =   193.10s     Device orientation changed to Landscape Left
+    t =   193.58s     Interface orientation changed to Portrait
+    t =   194.35s     Wait for io.speedshift.chimeburst to idle
+    t =   194.41s     Wait for com.apple.springboard to idle
+    t =   198.02s Open io.speedshift.chimeburst
+    t =   198.02s     Launch io.speedshift.chimeburst
+    t =   198.02s         Terminate io.speedshift.chimeburst:11698
+2026-12-26 07:41:50.725 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:41:50.740 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   205.51s         Setting up automation session
+    t =   212.31s         Wait for io.speedshift.chimeburst to idle
+    t =   220.78s Getting hinge angle
+    t =   220.79s Checking existence of `"probe" StaticText`
+    t =   221.51s Find the "probe" StaticText
+PROBE open-side-play1 | hinge Optional(3.141592653589793) | safe (669.0, 917.0) insets t0.0 l0.0 b34.0 r0.0 division false (0.0, 455.5, 669.0, 40.0) occlusion false (21.0, 215.66666666666666, 37.0, 57.99999999999997) state playing level 9 claps 6 count 13 left 0.0 ran 0.14166668 at 1798270931.393951 stage hub (334.5, 475.5) scale 1.585 panel (20.0, 0.0, 629.0, 901.0) split false
+    t =   223.85s Getting hinge angle
+    t =   223.85s Checking existence of `"probe" StaticText`
+    t =   224.05s Find the "probe" StaticText
+PROBE open-side-play2 | hinge Optional(3.141592653589793) | safe (669.0, 917.0) insets t0.0 l0.0 b34.0 r0.0 division false (0.0, 455.5, 669.0, 40.0) occlusion false (21.0, 215.66666666666666, 37.0, 57.99999999999997) state playing level 9 claps 6 count 13 left 0.0 ran 2.408337 at 1798270933.8939517 stage hub (334.5, 475.5) scale 1.585 panel (20.0, 0.0, 629.0, 901.0) split false
+    t =   225.85s Getting hinge angle
+    t =   225.86s Checking existence of `"probe" StaticText`
+    t =   225.91s Find the "probe" StaticText
+PROBE open-side-play3 | hinge Optional(3.141592653589793) | safe (669.0, 917.0) insets t0.0 l0.0 b34.0 r0.0 division false (0.0, 455.5, 669.0, 40.0) occlusion false (21.0, 215.66666666666666, 37.0, 57.99999999999997) state playing level 9 claps 5 count 39 left 0.0 ran 4.208355 at 1798270935.7542524 stage hub (334.5, 475.5) scale 1.585 panel (20.0, 0.0, 629.0, 901.0) split false
+    t =   227.53s Getting hinge angle
+    t =   227.53s Checking existence of `"probe" StaticText`
+    t =   227.57s Find the "probe" StaticText
+PROBE open-side-play4 | hinge Optional(3.141592653589793) | safe (669.0, 917.0) insets t0.0 l0.0 b34.0 r0.0 division false (0.0, 455.5, 669.0, 40.0) occlusion false (21.0, 215.66666666666666, 37.0, 57.99999999999997) state playing level 9 claps 4 count 117 left 0.0 ran 5.874996 at 1798270937.417315 stage hub (334.5, 475.5) scale 1.585 panel (20.0, 0.0, 629.0, 901.0) split false
+    t =   229.18s Setting hinge angle to 0.00° (0.00 radians)
+    t =   229.22s Setting device orientation to Portrait
+    t =   229.33s     Device orientation changed to Portrait
+    t =   229.34s     Device orientation changed to Portrait
+    t =   229.71s     Device orientation changed to Portrait
+    t =   231.44s     Wait for io.speedshift.chimeburst to idle
+    t =   231.47s     Wait for com.apple.springboard to idle
+    t =   231.59s         Interface orientation changed to Portrait
+    t =   243.38s Open io.speedshift.chimeburst
+    t =   243.40s     Launch io.speedshift.chimeburst
+    t =   243.41s         Terminate io.speedshift.chimeburst:11747
+2026-12-26 07:42:37.532 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:42:37.532 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   256.18s         Setting up automation session
+    t =   258.77s         Wait for io.speedshift.chimeburst to idle
+    t =   262.78s Getting hinge angle
+    t =   262.79s Checking existence of `"probe" StaticText`
+    t =   263.22s Find the "probe" StaticText
+PROBE closed-welcome | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state welcome level 9 claps 0 count 0 left 0.0 ran 3.4083505 at 1798270973.095347 stage 
+    t =   264.06s Setting hinge angle to 90.00° (1.57 radians)
+    t =   264.07s Setting device orientation to Portrait
+    t =   264.12s     Wait for io.speedshift.chimeburst to idle
+    t =   264.13s     Wait for com.apple.springboard to idle
+    t =   265.18s Open io.speedshift.chimeburst
+    t =   265.18s     Launch io.speedshift.chimeburst
+    t =   265.18s         Terminate io.speedshift.chimeburst:12171
+    t =   265.22s             Device orientation changed to Portrait
+    t =   265.23s             Interface orientation changed to Landscape Left
+2026-12-26 07:43:02.048 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:43:02.061 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   281.57s         Setting up automation session
+    t =   281.97s         Wait for io.speedshift.chimeburst to idle
+    t =   286.31s Getting hinge angle
+    t =   286.33s Checking existence of `"probe" StaticText`
+    t =   289.84s Find the "probe" StaticText
+PROBE half-welcome | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state welcome level 9 claps 0 count 0 left 0.0 ran 6.424988 at 1798271000.319376 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   292.34s Setting hinge angle to 180.00° (3.14 radians)
+    t =   292.37s Setting device orientation to Portrait
+    t =   292.44s     Wait for io.speedshift.chimeburst to idle
+    t =   292.45s     Wait for com.apple.springboard to idle
+    t =   294.17s Open io.speedshift.chimeburst
+    t =   294.17s     Launch io.speedshift.chimeburst
+    t =   294.17s         Terminate io.speedshift.chimeburst:12193
+    t =   294.18s             Device orientation changed to Portrait
+2026-12-26 07:43:29.914 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:43:29.915 xcodebuild[10378:33279] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   302.13s         Setting up automation session
+    t =   305.10s         Wait for io.speedshift.chimeburst to idle
+    t =   308.60s Getting hinge angle
+    t =   308.60s Checking existence of `"probe" StaticText`
+    t =   308.68s Find the "probe" StaticText
+PROBE open-welcome | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state welcome level 9 claps 0 count 0 left 0.0 ran 3.041679 at 1798271018.522904 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   309.14s Tear Down
+Test Case '-[DuoTests.DuoTests testPoses]' passed (320.821 seconds).
+Test Suite 'DuoTests' passed at 2026-12-26 07:43:50.755.
+	 Executed 1 test, with 0 failures (0 unexpected) in 320.821 (320.861) seconds
+Test Suite 'DuoTests.xctest' passed at 2026-12-26 07:43:50.774.
+	 Executed 1 test, with 0 failures (0 unexpected) in 320.821 (320.880) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 07:43:50.774.
+	 Executed 1 test, with 0 failures (0 unexpected) in 320.821 (320.882) seconds
+2026-12-26 07:45:10.347 xcodebuild[10378:33279] [MT] IDETestOperationsObserverDebug: 453.938 elapsed -- Testing started completed.
+2026-12-26 07:45:10.347 xcodebuild[10378:33279] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 07:45:10.347 xcodebuild[10378:33279] [MT] IDETestOperationsObserverDebug: 453.939 sec, +453.939 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chimeburst/Chimeburst/dd/Logs/Test/Test-Duo-2026.12.26_07-37-31-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
