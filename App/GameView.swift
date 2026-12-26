@@ -30,6 +30,10 @@ struct GameView: UIViewRepresentable {
         let coordinator = context.coordinator
         guard coordinator.stage != stage || coordinator.window != window else { return }
         coordinator.renderer?.move(to: stage, slides: coordinator.window == window)
+        if coordinator.window != window {
+            // The other screen of an iPhone Duo may turn when this one may not.
+            view.window?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+        }
         coordinator.window = window
         coordinator.stage = stage
         game.probeStage = "hub \(stage.hub) scale \(stage.scale) panel \(stage.panel) split \(stage.isSplit)"
