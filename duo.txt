@@ -1,0 +1,217 @@
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination id=413EDC3B-E324-4F76-8B99-3432642757F2 -derivedDataPath dd "-only-testing:DuoTests/DuoTests/testFoldsMidLevel" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 900
+
+2026-12-26 08:06:24.837215+0000 DuoTests-Runner[11268:35892] [Default] Running tests...
+    t =      nans Device orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-26 08:06:35.737.
+Test Suite 'DuoTests.xctest' started at 2026-12-26 08:06:35.738.
+Test Suite 'DuoTests' started at 2026-12-26 08:06:35.738.
+Test Case '-[DuoTests.DuoTests testFoldsMidLevel]' started.
+    t =     0.02s Start Test at 2026-12-26 08:06:35.757
+objc[11268]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.jAE4Sm/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1065f8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.jAE4Sm/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10658c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[11268]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.jAE4Sm/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices (0x22dea1ea0) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.jAE4Sm/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x10664c438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.84s Set Up
+    t =     1.84s Setting hinge angle to 180.00° (3.14 radians)
+    t =     1.84s Setting device orientation to Portrait
+    t =     1.90s     Device orientation changed to Portrait
+    t =     2.20s     Device orientation changed to Portrait
+    t =     2.82s     Wait for com.apple.springboard to idle
+    t =     3.78s         Interface orientation changed to Landscape Left
+    t =     5.35s Open io.speedshift.chimeburst
+    t =     5.35s     Launch io.speedshift.chimeburst
+2026-12-26 08:06:44.244 xcodebuild[10160:32988] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:06:44.244 xcodebuild[10160:32988] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    16.88s         Setting up automation session
+    t =    18.55s         Wait for io.speedshift.chimeburst to idle
+    t =    21.62s Tap "Play" Button
+    t =    21.62s     Wait for io.speedshift.chimeburst to idle
+    t =    21.78s     Find the "Play" Button
+    t =    22.59s     Check for interrupting elements affecting "Play" Button
+    t =    22.93s         Wait for com.apple.springboard to idle
+    t =    23.10s     Synthesize event
+    t =    23.78s     Wait for io.speedshift.chimeburst to idle
+<unknown>:0: warning: -[DuoTests.DuoTests testFoldsMidLevel] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    26.90s Getting hinge angle
+    t =    26.92s Checking existence of `"probe" StaticText`
+    t =    27.37s Find the "probe" StaticText
+PROBE mid9-0-open | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 6 count 13 left 0.0 ran 1.8749986 at 1798272423.0375147 presses stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    28.22s Press Window (First Match)[0.90, 0.50] for 0.3 seconds
+    t =    28.22s     Wait for io.speedshift.chimeburst to idle
+    t =    28.22s     Find the Window (First Match)
+    t =    28.31s     Check for interrupting elements affecting Window
+    t =    28.63s         Wait for com.apple.springboard to idle
+    t =    28.79s     Synthesize event
+    t =    28.80s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =    28.96s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =    29.07s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =    29.68s     Wait for io.speedshift.chimeburst to idle
+    t =    32.70s Getting hinge angle
+    t =    32.71s Checking existence of `"probe" StaticText`
+    t =    32.76s Find the "probe" StaticText
+PROBE mid9-0b-clapped | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 39 left 0.0 ran 6.9333134 at 1798272428.4055746 presses 0.0007962289 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    33.47s Setting hinge angle to 90.00° (1.57 radians)
+    t =    33.47s Getting hinge angle
+    t =    33.48s Checking existence of `"probe" StaticText`
+    t =    33.59s     Device orientation changed to Portrait
+    t =    34.09s Find the "probe" StaticText
+PROBE mid9-1-half | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 39 left 0.0 ran 7.883299 at 1798272429.8038201 presses 0.0007962289 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    39.73s Getting hinge angle
+    t =    39.78s Checking existence of `"probe" StaticText`
+    t =    40.10s Find the "probe" StaticText
+PROBE mid9-1-half-later | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 39 left 0.0 ran 12.4748955 at 1798272435.6436324 presses 0.0007962289 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =    41.91s Setting hinge angle to 0.00° (0.00 radians)
+    t =    41.98s Getting hinge angle
+    t =    43.05s Checking existence of `"probe" StaticText`
+    t =    43.43s     Device orientation changed to Portrait
+    t =    43.44s     Interface orientation changed to Portrait
+    t =    46.66s Find the "probe" StaticText
+PROBE mid9-2-closed | hinge Optional(1.5707963267948966) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 39 left 0.0 ran 15.758179 at 1798272442.289204 presses 0.0007962289 stage hub (191.0, 341.0) scale 0.9794871794871794 panel (20.0, 0.0, 342.0, 628.0) split false
+    t =    53.69s Getting hinge angle
+    t =    53.69s Checking existence of `"probe" StaticText`
+    t =    54.31s Find the "probe" StaticText
+PROBE mid9-2-closed-later | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 39 left 0.0 ran 22.166414 at 1798272450.0892057 presses 0.0007962289 stage hub (191.0, 341.0) scale 0.9794871794871794 panel (20.0, 0.0, 342.0, 628.0) split false
+    t =    56.64s Setting hinge angle to 90.00° (1.57 radians)
+    t =    56.67s Getting hinge angle
+    t =    56.68s Checking existence of `"probe" StaticText`
+    t =    56.68s     Device orientation changed to Portrait
+    t =    57.21s     Interface orientation changed to Landscape Left
+    t =    59.95s Find the "probe" StaticText
+PROBE mid9-3-half | hinge Optional(0.0) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 39 left 0.0 ran 24.85804 at 1798272455.5113204 presses 0.0007962289 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =    64.51s Getting hinge angle
+    t =    64.51s Checking existence of `"probe" StaticText`
+    t =    64.68s Find the "probe" StaticText
+PROBE mid9-3-half-later | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 39 left 0.0 ran 29.257973 at 1798272460.4113216 presses 0.0007962289 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =    65.50s Setting hinge angle to 180.00° (3.14 radians)
+    t =    65.51s Getting hinge angle
+    t =    65.51s Checking existence of `"probe" StaticText`
+    t =    65.86s     Device orientation changed to Portrait
+    t =    66.11s Find the "probe" StaticText
+PROBE mid9-4-open | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 39 left 0.0 ran 30.257957 at 1798272461.8148012 presses 0.0007962289 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    70.99s Getting hinge angle
+    t =    71.01s Checking existence of `"probe" StaticText`
+    t =    71.09s Find the "probe" StaticText
+PROBE mid9-4-open-later | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 39 left 0.0 ran 34.525135 at 1798272466.8148022 presses 0.0007962289 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    71.74s Press Window (First Match)[0.68, 0.90] for 0.3 seconds
+    t =    71.75s     Wait for io.speedshift.chimeburst to idle
+    t =    71.75s     Find the Window (First Match)
+    t =    71.77s     Check for interrupting elements affecting Window
+    t =    71.86s         Wait for com.apple.springboard to idle
+    t =    72.00s     Synthesize event
+    t =    72.00s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =    72.03s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =    72.05s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =    72.61s     Wait for io.speedshift.chimeburst to idle
+    t =    75.62s Getting hinge angle
+    t =    75.62s Checking existence of `"probe" StaticText`
+    t =    75.66s Find the "probe" StaticText
+PROBE mid9-5-clap | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 4 count 150 left 0.0 ran 39.026096 at 1798272471.3051636 presses 0.0007962289 1.5708462 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    76.36s Setting hinge angle to 180.00° (3.14 radians)
+    t =    76.36s Setting device orientation to Portrait
+    t =    76.37s     Wait for io.speedshift.chimeburst to idle
+    t =    76.38s     Wait for com.apple.springboard to idle
+    t =    76.38s Open io.speedshift.chimeburst
+    t =    76.38s     Launch io.speedshift.chimeburst
+    t =    76.38s         Terminate io.speedshift.chimeburst:11636
+2026-12-26 08:07:54.084 xcodebuild[10160:32988] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:07:54.094 xcodebuild[10160:32988] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    82.71s         Setting up automation session
+    t =    83.91s         Wait for io.speedshift.chimeburst to idle
+    t =    85.86s Tap "Play" Button
+    t =    85.86s     Wait for io.speedshift.chimeburst to idle
+    t =    85.91s     Find the "Play" Button
+    t =    86.12s     Check for interrupting elements affecting "Play" Button
+    t =    86.20s         Wait for com.apple.springboard to idle
+    t =    86.25s     Synthesize event
+    t =    86.85s     Wait for io.speedshift.chimeburst to idle
+    t =    89.23s Getting hinge angle
+    t =    89.23s Checking existence of `"probe" StaticText`
+    t =    89.31s Find the "probe" StaticText
+PROBE mid15-0-open | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 16 left 9.0 ran 2.0999997 at 1798272484.9718213 presses stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    89.96s Press Window (First Match)[0.90, 0.50] for 0.3 seconds
+    t =    89.96s     Wait for io.speedshift.chimeburst to idle
+    t =    89.97s     Find the Window (First Match)
+    t =    90.14s     Check for interrupting elements affecting Window
+    t =    90.29s         Wait for com.apple.springboard to idle
+    t =    90.37s     Synthesize event
+    t =    90.37s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =    90.46s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =    90.59s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =    91.21s     Wait for io.speedshift.chimeburst to idle
+    t =    94.22s Getting hinge angle
+    t =    94.23s Checking existence of `"probe" StaticText`
+    t =    94.29s Find the "probe" StaticText
+PROBE mid15-0b-clapped | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 6.4750385 ran 7.116644 at 1798272490.005435 presses 0.0007962289 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    94.84s Setting hinge angle to 90.00° (1.57 radians)
+    t =    94.85s Getting hinge angle
+    t =    94.85s Checking existence of `"probe" StaticText`
+    t =    94.96s     Device orientation changed to Portrait
+    t =    95.25s Find the "probe" StaticText
+PROBE mid15-1-half | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 5.6750507 ran 7.9166317 at 1798272491.0452552 presses 0.0007962289 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   100.44s Getting hinge angle
+    t =   100.44s Checking existence of `"probe" StaticText`
+    t =   100.47s Find the "probe" StaticText
+PROBE mid15-1-half-later | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 5.6167183 ran 11.858238 at 1798272496.1102722 presses 0.0007962289 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =   100.98s Setting hinge angle to 0.00° (0.00 radians)
+    t =   100.99s Getting hinge angle
+    t =   100.99s Checking existence of `"probe" StaticText`
+    t =   101.18s Find the "probe" StaticText
+    t =   101.29s     Device orientation changed to Portrait
+    t =   101.74s     Interface orientation changed to Portrait
+PROBE mid15-2-closed | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 5.6167183 ran 12.624893 at 1798272496.9102724 presses 0.0007962289 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =   107.87s Getting hinge angle
+    t =   107.87s Checking existence of `"probe" StaticText`
+    t =   107.98s Find the "probe" StaticText
+PROBE mid15-2-closed-later | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 48 left 5.6167183 ran 17.066492 at 1798272503.7084465 presses 0.0007962289 stage hub (191.0, 341.0) scale 0.9794871794871794 panel (20.0, 0.0, 342.0, 628.0) split false
+    t =   108.30s Setting hinge angle to 90.00° (1.57 radians)
+    t =   108.31s Getting hinge angle
+    t =   108.31s Checking existence of `"probe" StaticText`
+    t =   108.44s     Device orientation changed to Portrait
+    t =   108.79s     Interface orientation changed to Landscape Left
+    t =   109.12s Find the "probe" StaticText
+PROBE mid15-3-half | hinge Optional(0.0) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 5.6167183 ran 17.58315 at 1798272504.697696 presses 0.0007962289 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   114.17s Getting hinge angle
+    t =   114.17s Checking existence of `"probe" StaticText`
+    t =   114.21s Find the "probe" StaticText
+PROBE mid15-3-half-later | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 5.6167183 ran 21.216429 at 1798272509.8807902 presses 0.0007962289 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =   114.75s Setting hinge angle to 180.00° (3.14 radians)
+    t =   114.76s Getting hinge angle
+    t =   114.76s Checking existence of `"probe" StaticText`
+    t =   114.88s Find the "probe" StaticText
+PROBE mid15-4-open | hinge Optional(1.5707963267948966) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division true (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 5.6167183 ran 21.908085 at 1798272510.5807903 presses 0.0007962289 stage hub (723.25, 334.5) scale 1.167948717948718 panel (20.0, 0.0, 415.5, 619.0) split true
+    t =   115.14s Device orientation changed to Portrait
+    t =   119.47s Getting hinge angle
+    t =   119.48s Checking existence of `"probe" StaticText`
+    t =   119.50s Find the "probe" StaticText
+PROBE mid15-4-open-later | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 5.6167183 ran 25.591362 at 1798272515.178625 presses 0.0007962289 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   119.94s Press Window (First Match)[0.68, 0.90] for 0.3 seconds
+    t =   119.94s     Wait for io.speedshift.chimeburst to idle
+    t =   119.95s     Find the Window (First Match)
+    t =   119.96s     Check for interrupting elements affecting Window
+    t =   119.99s         Wait for com.apple.springboard to idle
+    t =   120.05s     Synthesize event
+    t =   120.05s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =   120.07s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =   120.09s         Find the Window at {{0.0, -0.0}, {951.0, 669.0}}
+    t =   120.62s     Wait for io.speedshift.chimeburst to idle
+    t =   123.63s Getting hinge angle
+    t =   123.63s Checking existence of `"probe" StaticText`
+    t =   123.66s Find the "probe" StaticText
+PROBE mid15-5-clap | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 141 left 2.1500516 ran 29.707966 at 1798272519.2893891 presses 0.0007962289 1.5708462 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   124.30s Tear Down
+Test Case '-[DuoTests.DuoTests testFoldsMidLevel]' passed (130.359 seconds).
+Test Suite 'DuoTests' passed at 2026-12-26 08:08:46.117.
+	 Executed 1 test, with 0 failures (0 unexpected) in 130.359 (130.379) seconds
+Test Suite 'DuoTests.xctest' passed at 2026-12-26 08:08:46.125.
+	 Executed 1 test, with 0 failures (0 unexpected) in 130.359 (130.387) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 08:08:46.127.
+	 Executed 1 test, with 0 failures (0 unexpected) in 130.359 (130.390) seconds
+2026-12-26 08:09:23.548 xcodebuild[10160:32988] [MT] IDETestOperationsObserverDebug: 200.675 elapsed -- Testing started completed.
+2026-12-26 08:09:23.548 xcodebuild[10160:32988] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 08:09:23.549 xcodebuild[10160:32988] [MT] IDETestOperationsObserverDebug: 200.675 sec, +200.675 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chimeburst/Chimeburst/dd/Logs/Test/Test-Duo-2026.12.26_08-06-02-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
