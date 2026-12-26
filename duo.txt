@@ -1,0 +1,312 @@
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination id=A7861AB6-9C72-47DA-B7D3-717CD3410DA4 -derivedDataPath dd "-only-testing:DuoTests/DuoTests/testStoreOpen" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 900
+
+2026-12-26 08:01:38.317421+0000 DuoTests-Runner[11070:34923] [Default] Running tests...
+    t =      nans Device orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-26 08:01:45.626.
+Test Suite 'DuoTests.xctest' started at 2026-12-26 08:01:45.627.
+Test Suite 'DuoTests' started at 2026-12-26 08:01:45.627.
+Test Case '-[DuoTests.DuoTests testStoreOpen]' started.
+    t =     0.03s Start Test at 2026-12-26 08:01:45.657
+objc[11070]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.VwZp2F/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1097b4310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.VwZp2F/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106728398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[11070]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.VwZp2F/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices (0x22dea1ea0) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.VwZp2F/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x1067a8438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.77s Set Up
+    t =     1.78s Setting hinge angle to 180.00° (3.14 radians)
+    t =     1.78s Setting device orientation to Portrait
+    t =     1.82s     Device orientation changed to Portrait
+    t =     2.15s     Device orientation changed to Portrait
+    t =     2.25s     Wait for com.apple.springboard to idle
+    t =     2.98s         Interface orientation changed to Landscape Left
+    t =     8.62s Open io.speedshift.chimeburst
+2026-12-26 08:01:55.720 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:01:55.721 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     8.62s     Launch io.speedshift.chimeburst
+    t =    13.90s         Setting up automation session
+    t =    17.87s         Wait for io.speedshift.chimeburst to idle
+    t =    25.60s Getting hinge angle
+<unknown>:0: warning: -[DuoTests.DuoTests testStoreOpen] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    25.69s Checking existence of `"probe" StaticText`
+    t =    25.83s Find the "probe" StaticText
+PROBE open-9-1 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 70 left 0.0 ran 4.008358 at 1798272131.390681 presses 2.8536518 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    26.48s Getting hinge angle
+    t =    26.49s Checking existence of `"probe" StaticText`
+    t =    26.51s Find the "probe" StaticText
+PROBE open-9-2 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 70 left 0.0 ran 4.7250137 at 1798272132.090681 presses 2.8536518 3.0825417 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    27.12s Getting hinge angle
+    t =    27.12s Checking existence of `"probe" StaticText`
+    t =    27.16s Find the "probe" StaticText
+PROBE open-9-3 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 191 left 0.0 ran 5.383337 at 1798272132.747883 presses 2.8536518 3.0825417 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    27.88s Getting hinge angle
+    t =    27.88s Checking existence of `"probe" StaticText`
+    t =    27.93s Find the "probe" StaticText
+PROBE open-9-4 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 191 left 0.0 ran 6.158325 at 1798272133.5478833 presses 2.8536518 3.0825417 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    28.69s Getting hinge angle
+    t =    28.70s Checking existence of `"probe" StaticText`
+    t =    28.81s Find the "probe" StaticText
+PROBE open-9-5 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 191 left 0.0 ran 6.9833126 at 1798272134.3478835 presses 2.8536518 3.0825417 2.0943952 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    29.50s Getting hinge angle
+    t =    29.51s Checking existence of `"probe" StaticText`
+    t =    29.53s Find the "probe" StaticText
+PROBE open-9-6 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 5 count 191 left 0.0 ran 7.766634 at 1798272135.1478837 presses 2.8536518 3.0825417 2.0943952 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    30.12s Getting hinge angle
+    t =    30.12s Checking existence of `"probe" StaticText`
+    t =    30.14s Find the "probe" StaticText
+PROBE open-9-7 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 4 count 455 left 0.0 ran 8.358292 at 1798272135.734303 presses 2.8536518 3.0825417 2.0943952 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    30.71s Getting hinge angle
+    t =    30.72s Checking existence of `"probe" StaticText`
+    t =    30.74s Find the "probe" StaticText
+PROBE open-9-8 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 4 count 455 left 0.0 ran 8.958282 at 1798272136.3343034 presses 2.8536518 3.0825417 2.0943952 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    31.32s Getting hinge angle
+    t =    31.32s Checking existence of `"probe" StaticText`
+    t =    31.35s Find the "probe" StaticText
+PROBE open-9-9 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 4 count 455 left 0.0 ran 9.558273 at 1798272136.9343033 presses 2.8536518 3.0825417 2.0943952 4.9741883 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    31.96s Getting hinge angle
+    t =    31.97s Checking existence of `"probe" StaticText`
+    t =    31.99s Find the "probe" StaticText
+PROBE open-9-10 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 3 count 814 left 0.0 ran 10.208263 at 1798272137.582469 presses 2.8536518 3.0825417 2.0943952 4.9741883 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    32.56s Getting hinge angle
+    t =    32.67s Checking existence of `"probe" StaticText`
+    t =    32.70s Find the "probe" StaticText
+PROBE open-9-11 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 3 count 814 left 0.0 ran 10.908253 at 1798272138.2824693 presses 2.8536518 3.0825417 2.0943952 4.9741883 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    33.43s Getting hinge angle
+    t =    33.43s Checking existence of `"probe" StaticText`
+    t =    33.53s Find the "probe" StaticText
+PROBE open-9-12 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 3 count 814 left 0.0 ran 11.691574 at 1798272139.0824695 presses 2.8536518 3.0825417 2.0943952 4.9741883 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 2.8797932 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    34.10s Open io.speedshift.chimeburst
+    t =    34.10s     Launch io.speedshift.chimeburst
+    t =    34.10s         Terminate io.speedshift.chimeburst:11801
+2026-12-26 08:02:21.871 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:02:21.871 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    37.77s         Setting up automation session
+    t =    40.54s         Wait for io.speedshift.chimeburst to idle
+    t =    47.18s Getting hinge angle
+    t =    47.18s Checking existence of `"probe" StaticText`
+    t =    47.32s Find the "probe" StaticText
+PROBE open-45-1 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 59 left 8.850033 ran 4.133356 at 1798272152.922271 presses -1.6378937 1.8325956 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    47.79s Getting hinge angle
+    t =    47.79s Checking existence of `"probe" StaticText`
+    t =    47.81s Find the "probe" StaticText
+PROBE open-45-2 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 59 left 8.308374 ran 4.6750145 at 1798272153.4222713 presses -1.6378937 1.8325956 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    48.28s Getting hinge angle
+    t =    48.28s Checking existence of `"probe" StaticText`
+    t =    48.30s Find the "probe" StaticText
+PROBE open-45-3 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 59 left 7.8750477 ran 5.108341 at 1798272153.864342 presses -1.6378937 1.8325956 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    48.76s Getting hinge angle
+    t =    48.76s Checking existence of `"probe" StaticText`
+    t =    48.78s Find the "probe" StaticText
+PROBE open-45-4 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 59 left 7.3750553 ran 5.6083336 at 1798272154.3643422 presses -1.6378937 1.8325956 2.6179936 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    49.24s Getting hinge angle
+    t =    49.24s Checking existence of `"probe" StaticText`
+    t =    49.26s Find the "probe" StaticText
+PROBE open-45-5 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 59 left 6.8583965 ran 6.1249924 at 1798272154.864403 presses -1.6378937 1.8325956 2.6179936 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    49.72s Getting hinge angle
+    t =    49.72s Checking existence of `"probe" StaticText`
+    t =    49.75s Find the "probe" StaticText
+PROBE open-45-6 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 161 left 6.3750706 ran 6.6083183 at 1798272155.3847442 presses -1.6378937 1.8325956 2.6179936 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    50.21s Getting hinge angle
+    t =    50.21s Checking existence of `"probe" StaticText`
+    t =    50.23s Find the "probe" StaticText
+PROBE open-45-7 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 161 left 5.9584103 ran 7.0249786 at 1798272155.7811708 presses -1.6378937 1.8325956 2.6179936 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    50.70s Getting hinge angle
+    t =    50.70s Checking existence of `"probe" StaticText`
+    t =    50.72s Find the "probe" StaticText
+PROBE open-45-8 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 161 left 5.4417515 ran 7.5416374 at 1798272156.281171 presses -1.6378937 1.8325956 2.6179936 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    51.21s Getting hinge angle
+    t =    51.22s Checking existence of `"probe" StaticText`
+    t =    51.26s Find the "probe" StaticText
+PROBE open-45-9 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 161 left 4.8667603 ran 8.116629 at 1798272156.864392 presses -1.6378937 1.8325956 2.6179936 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    51.74s Getting hinge angle
+    t =    51.74s Checking existence of `"probe" StaticText`
+    t =    52.03s Find the "probe" StaticText
+PROBE open-45-10 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 161 left 4.4750996 ran 8.508289 at 1798272157.2643921 presses -1.6378937 1.8325956 2.6179936 3.403392 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    52.50s Getting hinge angle
+    t =    52.50s Checking existence of `"probe" StaticText`
+    t =    52.53s Find the "probe" StaticText
+PROBE open-45-11 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 161 left 3.966773 ran 9.016615 at 1798272158.064517 presses -1.6378937 1.8325956 2.6179936 3.403392 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    53.00s Getting hinge angle
+    t =    53.00s Checking existence of `"probe" StaticText`
+    t =    53.02s Find the "probe" StaticText
+PROBE open-45-12 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 45 claps 0 count 536 left 3.383432 ran 9.599939 at 1798272158.6320662 presses -1.6378937 1.8325956 2.6179936 3.403392 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    53.49s Open io.speedshift.chimeburst
+    t =    53.49s     Launch io.speedshift.chimeburst
+    t =    53.49s         Terminate io.speedshift.chimeburst:12326
+2026-12-26 08:02:40.167 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:02:40.168 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    56.45s         Setting up automation session
+    t =    57.64s         Wait for io.speedshift.chimeburst to idle
+    t =    64.26s Getting hinge angle
+    t =    64.26s Checking existence of `"probe" StaticText`
+    t =    64.38s Find the "probe" StaticText
+PROBE open-75-1 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 60 left 7.591688 ran 4.0750237 at 1798272169.9244409 presses 2.9825134 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    64.93s Getting hinge angle
+    t =    64.93s Checking existence of `"probe" StaticText`
+    t =    64.96s Find the "probe" StaticText
+PROBE open-75-2 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 60 left 6.975031 ran 4.691681 at 1798272170.514296 presses 2.9825134 1.140403 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    65.52s Getting hinge angle
+    t =    65.52s Checking existence of `"probe" StaticText`
+    t =    65.55s Find the "probe" StaticText
+PROBE open-75-3 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 214 left 6.3083744 ran 5.3583374 at 1798272171.181252 presses 2.9825134 1.140403 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    66.12s Getting hinge angle
+    t =    66.12s Checking existence of `"probe" StaticText`
+    t =    66.15s Find the "probe" StaticText
+PROBE open-75-4 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 214 left 5.758383 ran 5.908329 at 1798272171.7144542 presses 2.9825134 1.140403 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    66.73s Getting hinge angle
+    t =    66.73s Checking existence of `"probe" StaticText`
+    t =    66.76s Find the "probe" StaticText
+PROBE open-75-5 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 214 left 5.1750584 ran 6.4916534 at 1798272172.314454 presses 2.9825134 1.140403 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    67.32s Getting hinge angle
+    t =    67.32s Checking existence of `"probe" StaticText`
+    t =    67.34s Find the "probe" StaticText
+PROBE open-75-6 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 214 left 4.558401 ran 7.1083107 at 1798272172.914468 presses 2.9825134 1.140403 3.1415925 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    67.93s Getting hinge angle
+    t =    67.93s Checking existence of `"probe" StaticText`
+    t =    67.97s Find the "probe" StaticText
+PROBE open-75-7 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 214 left 3.975076 ran 7.691635 at 1798272173.515256 presses 2.9825134 1.140403 3.1415925 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    68.54s Getting hinge angle
+    t =    68.55s Checking existence of `"probe" StaticText`
+    t =    68.56s Find the "probe" StaticText
+PROBE open-75-8 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 416 left 3.3417342 ran 8.324959 at 1798272174.148129 presses 2.9825134 1.140403 3.1415925 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    69.15s Getting hinge angle
+    t =    69.15s Checking existence of `"probe" StaticText`
+    t =    69.18s Find the "probe" StaticText
+PROBE open-75-9 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 416 left 2.77506 ran 8.891617 at 1798272174.714603 presses 2.9825134 1.140403 3.1415925 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    69.73s Getting hinge angle
+    t =    69.73s Checking existence of `"probe" StaticText`
+    t =    69.76s Find the "probe" StaticText
+PROBE open-75-10 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 416 left 2.175052 ran 9.491608 at 1798272175.3146033 presses 2.9825134 1.140403 3.1415925 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    70.31s Getting hinge angle
+    t =    70.31s Checking existence of `"probe" StaticText`
+    t =    70.34s Find the "probe" StaticText
+PROBE open-75-11 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 416 left 1.57505 ran 10.0915985 at 1798272175.9153972 presses 2.9825134 1.140403 3.1415925 5.235987 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    70.87s Getting hinge angle
+    t =    70.88s Checking existence of `"probe" StaticText`
+    t =    70.93s Find the "probe" StaticText
+PROBE open-75-12 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 75 claps 0 count 416 left 0.97505057 ran 10.691589 at 1798272176.515933 presses 2.9825134 1.140403 3.1415925 5.235987 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    71.55s Open io.speedshift.chimeburst
+    t =    71.55s     Launch io.speedshift.chimeburst
+    t =    71.55s         Terminate io.speedshift.chimeburst:12938
+2026-12-26 08:02:58.346 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:02:58.346 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    74.49s         Setting up automation session
+    t =    76.79s         Wait for io.speedshift.chimeburst to idle
+    t =    83.62s Getting hinge angle
+    t =    83.62s Checking existence of `"probe" StaticText`
+    t =    83.69s Find the "probe" StaticText
+PROBE open-20-1 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 6 count 30 left 0.0 ran 4.1500225 at 1798272189.273268 presses -2.572929 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    84.27s Getting hinge angle
+    t =    84.27s Checking existence of `"probe" StaticText`
+    t =    84.31s Find the "probe" StaticText
+PROBE open-20-2 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 6 count 30 left 0.0 ran 4.7916794 at 1798272189.8732681 presses -2.572929 2.2490852 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    84.91s Getting hinge angle
+    t =    84.91s Checking existence of `"probe" StaticText`
+    t =    84.95s Find the "probe" StaticText
+PROBE open-20-3 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 6 count 83 left 0.0 ran 5.4750023 at 1798272190.5651321 presses -2.572929 2.2490852 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    85.62s Getting hinge angle
+    t =    85.62s Checking existence of `"probe" StaticText`
+    t =    85.66s Find the "probe" StaticText
+PROBE open-20-4 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 6 count 83 left 0.0 ran 6.1666584 at 1798272191.2651322 presses -2.572929 2.2490852 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    86.31s Getting hinge angle
+    t =    86.31s Checking existence of `"probe" StaticText`
+    t =    86.33s Find the "probe" StaticText
+PROBE open-20-5 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 6 count 83 left 0.0 ran 6.7749825 at 1798272191.8651323 presses -2.572929 2.2490852 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    86.89s Getting hinge angle
+    t =    86.89s Checking existence of `"probe" StaticText`
+    t =    86.96s Find the "probe" StaticText
+PROBE open-20-6 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 5 count 191 left 0.0 ran 7.4666386 at 1798272192.564517 presses -2.572929 2.2490852 -1.3188694 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    87.57s Getting hinge angle
+    t =    87.57s Checking existence of `"probe" StaticText`
+    t =    87.61s Find the "probe" StaticText
+PROBE open-20-7 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 5 count 191 left 0.0 ran 8.074963 at 1798272193.1645172 presses -2.572929 2.2490852 -1.3188694 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    88.24s Getting hinge angle
+    t =    88.24s Checking existence of `"probe" StaticText`
+    t =    88.39s Find the "probe" StaticText
+PROBE open-20-8 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 5 count 191 left 0.0 ran 8.87495 at 1798272193.9645174 presses -2.572929 2.2490852 -1.3188694 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    89.10s Getting hinge angle
+    t =    89.10s Checking existence of `"probe" StaticText`
+    t =    89.16s Find the "probe" StaticText
+PROBE open-20-9 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 4 count 678 left 0.0 ran 9.683271 at 1798272194.782486 presses -2.572929 2.2490852 -1.3188694 2.0943952 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    89.80s Getting hinge angle
+    t =    89.81s Checking existence of `"probe" StaticText`
+    t =    89.93s Find the "probe" StaticText
+PROBE open-20-10 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 4 count 678 left 0.0 ran 10.399927 at 1798272195.4824862 presses -2.572929 2.2490852 -1.3188694 2.0943952 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    90.63s Getting hinge angle
+    t =    90.74s Checking existence of `"probe" StaticText`
+    t =    90.81s Find the "probe" StaticText
+PROBE open-20-11 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 4 count 678 left 0.0 ran 11.274914 at 1798272196.3824863 presses -2.572929 2.2490852 -1.3188694 2.0943952 4.450589 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    91.45s Getting hinge angle
+    t =    91.45s Checking existence of `"probe" StaticText`
+    t =    91.55s Find the "probe" StaticText
+PROBE open-20-12 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 20 claps 3 count 1338 left 0.0 ran 12.033236 at 1798272197.150372 presses -2.572929 2.2490852 -1.3188694 2.0943952 4.450589 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =    92.20s Open io.speedshift.chimeburst
+    t =    92.20s     Launch io.speedshift.chimeburst
+    t =    92.21s         Terminate io.speedshift.chimeburst:13635
+2026-12-26 08:03:19.106 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:03:19.106 xcodebuild[9710:31500] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    94.40s         Setting up automation session
+    t =    97.52s         Wait for io.speedshift.chimeburst to idle
+    t =   104.25s Getting hinge angle
+    t =   104.26s Checking existence of `"probe" StaticText`
+    t =   104.33s Find the "probe" StaticText
+PROBE open-15-1 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 7.458357 ran 4.216688 at 1798272209.917784 presses 0.2617994 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   104.93s Getting hinge angle
+    t =   104.93s Checking existence of `"probe" StaticText`
+    t =   104.96s Find the "probe" StaticText
+PROBE open-15-2 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 48 left 6.7583675 ran 4.9166775 at 1798272210.583128 presses 0.2617994 5.497787 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   105.57s Getting hinge angle
+    t =   105.57s Checking existence of `"probe" StaticText`
+    t =   105.60s Find the "probe" StaticText
+PROBE open-15-3 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 140 left 6.208376 ran 5.466669 at 1798272211.148171 presses 0.2617994 5.497787 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   106.22s Getting hinge angle
+    t =   106.22s Checking existence of `"probe" StaticText`
+    t =   106.25s Find the "probe" StaticText
+PROBE open-15-4 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 140 left 5.566719 ran 6.108326 at 1798272211.7837253 presses 0.2617994 5.497787 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   106.88s Getting hinge angle
+    t =   106.89s Checking existence of `"probe" StaticText`
+    t =   106.92s Find the "probe" StaticText
+PROBE open-15-5 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 140 left 4.875063 ran 6.799982 at 1798272212.481127 presses 0.2617994 5.497787 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   107.50s Getting hinge angle
+    t =   107.51s Checking existence of `"probe" StaticText`
+    t =   107.56s Find the "probe" StaticText
+PROBE open-15-6 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 140 left 4.1750736 ran 7.4999714 at 1798272213.181127 presses 0.2617994 5.497787 4.1887903 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   108.21s Getting hinge angle
+    t =   108.21s Checking existence of `"probe" StaticText`
+    t =   108.24s Find the "probe" StaticText
+PROBE open-15-7 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 388 left 3.52507 ran 8.149961 at 1798272213.816176 presses 0.2617994 5.497787 4.1887903 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   108.83s Getting hinge angle
+    t =   108.84s Checking existence of `"probe" StaticText`
+    t =   108.86s Find the "probe" StaticText
+PROBE open-15-8 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 388 left 2.8750613 ran 8.799952 at 1798272214.4814181 presses 0.2617994 5.497787 4.1887903 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   109.49s Getting hinge angle
+    t =   109.50s Checking existence of `"probe" StaticText`
+    t =   109.53s Find the "probe" StaticText
+PROBE open-15-9 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 388 left 2.2583864 ran 9.416609 at 1798272215.081418 presses 0.2617994 5.497787 4.1887903 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   110.20s Getting hinge angle
+    t =   110.21s Checking existence of `"probe" StaticText`
+    t =   110.26s Find the "probe" StaticText
+PROBE open-15-10 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 388 left 1.4750501 ran 10.19993 at 1798272215.881248 presses 0.2617994 5.497787 4.1887903 3.1415925 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   110.87s Getting hinge angle
+    t =   110.87s Checking existence of `"probe" StaticText`
+    t =   110.91s Find the "probe" StaticText
+PROBE open-15-11 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 920 left 0.858384 ran 10.816587 at 1798272216.4831781 presses 0.2617994 5.497787 4.1887903 3.1415925 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   111.59s Getting hinge angle
+    t =   111.59s Checking existence of `"probe" StaticText`
+    t =   111.64s Find the "probe" StaticText
+PROBE open-15-12 | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 15 claps 0 count 920 left 0.15838452 ran 11.516577 at 1798272217.1831782 presses 0.2617994 5.497787 4.1887903 3.1415925 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+    t =   112.35s Tear Down
+Test Case '-[DuoTests.DuoTests testStoreOpen]' passed (119.784 seconds).
+Test Suite 'DuoTests' passed at 2026-12-26 08:03:45.444.
+	 Executed 1 test, with 0 failures (0 unexpected) in 119.784 (119.817) seconds
+Test Suite 'DuoTests.xctest' passed at 2026-12-26 08:03:45.451.
+	 Executed 1 test, with 0 failures (0 unexpected) in 119.784 (119.825) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 08:03:45.453.
+	 Executed 1 test, with 0 failures (0 unexpected) in 119.784 (119.827) seconds
+2026-12-26 08:04:37.352 xcodebuild[9710:31500] [MT] IDETestOperationsObserverDebug: 201.055 elapsed -- Testing started completed.
+2026-12-26 08:04:37.352 xcodebuild[9710:31500] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 08:04:37.352 xcodebuild[9710:31500] [MT] IDETestOperationsObserverDebug: 201.055 sec, +201.055 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chimeburst/Chimeburst/dd/Logs/Test/Test-Duo-2026.12.26_08-01-15-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
