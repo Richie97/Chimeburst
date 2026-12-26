@@ -1,144 +1,54 @@
-# Every pull request: test the rules and build the app, with no secrets.
-# Every merge to main: the same checks, then sign the app and send it to TestFlight.
-#
-# The repository is public, so GitHub's standard Mac runners are free here.
-# README > "TestFlight" lists what the upload needs.
-name: iOS
-
-on:
-  pull_request:
-  push:
-    branches: [main, "claude/**"]
-  workflow_dispatch: # run by hand on main to upload again
-
-permissions:
-  contents: read
-
-# A new push replaces the run before it, except on main, where every merge gets its build.
-concurrency:
-  group: ios-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
-  cancel-in-progress: true
-
-defaults:
-  run:
-    shell: bash # turns on pipefail, so a pipe can't hide a failed build
-
+# Temporary: plays the Xcode 27.3 build in iOS 27 simulators and takes pictures. Not for merging.
+name: Look on iOS 27
+on: { push: { branches: ["store/captures", "store/icon-check"] } }
+permissions: { contents: write }
+concurrency: { group: "look-${{ github.ref }}", cancel-in-progress: true }
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
 jobs:
-  # The rules have no drawing and no sound, so they run on Linux, where runners start at once.
-  rules:
-    name: Test the rules
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-      - run: swift test -c release -Xswiftc -enable-testing --package-path ChimeRules
-
-  app:
-    name: Build the app
+  shots:
     runs-on: xcode-27
     timeout-minutes: 30
-    # The runner starts on an older Xcode, so this picks the newest release it has. When Apple
-    # releases another, change the number here and in the job below once the runner has it.
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-
-      # Xcode comes without the compiler for the game's shaders, and the runner lacks it for this one.
-      - name: Get the Metal toolchain
-        run: xcodebuild -downloadComponent MetalToolchain
-
-      # Unsigned, so a pull request needs no Apple account, and a fork's works too.
-      - name: Build the app
+      - name: Build and take pictures
+        shell: bash
         run: |
-          xcodebuild archive \
-            -project Chimeburst.xcodeproj \
-            -scheme Chimeburst \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/Chimeburst.xcarchive" \
-            CODE_SIGNING_ALLOWED=NO
-
-  testflight:
-    name: Send to TestFlight
-    needs: [rules, app]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: xcode-27
-    timeout-minutes: 45
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
-    # The secrets live in this environment, which should allow the main branch only.
-    environment: testflight
-    concurrency:
-      group: testflight
-      cancel-in-progress: false
-    steps:
-      - name: Check the App Store Connect settings
-        env:
-          TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-          PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
-        run: |
-          missing=()
-          [ -n "$TEAM_ID" ] || missing+=("variable APPLE_TEAM_ID")
-          [ -n "$ISSUER_ID" ] || missing+=("secret APP_STORE_CONNECT_ISSUER_ID")
-          [ -n "$KEY_ID" ] || missing+=("secret APP_STORE_CONNECT_KEY_ID")
-          [ -n "$PRIVATE_KEY" ] || missing+=("secret APP_STORE_CONNECT_PRIVATE_KEY")
-          if [ ${#missing[@]} -gt 0 ]; then
-            for item in "${missing[@]}"; do
-              echo "::error::The testflight environment has no $item. See TestFlight in the README."
+          app=io.speedshift.chimeburst; mkdir -p shots
+          time xcodebuild -downloadComponent MetalToolchain
+          xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|iPhone"
+          pick() { xcrun simctl list devices available -j | jq -r --arg n "$1" '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name==$n)]|last|.udid'; }
+          first=$(pick "iPhone 18 Pro")
+          xcodebuild build -project Chimeburst.xcodeproj -scheme Chimeburst -destination "id=$first" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { tail -40 build.log; exit 1; }
+          grep -E "warning:|\*\*" build.log | sort -u | head -20
+          command -v xcodegen >/dev/null || brew install -q xcodegen
+          xcodegen -q -s duo.yml
+          mkdir -p duo; duo=$(pick "iPhone Duo"); echo "duo $duo"
+          TEST_RUNNER_OUT="$PWD/duo" xcodebuild test -project Duo.xcodeproj -scheme Duo -destination "id=$duo" -derivedDataPath dd2 > duo.log 2>&1 || true
+          grep -E "PROBE|SHOT|error:|failed|passed|Executed|XCUI.*(rror|ail)" duo.log | cut -c1-900 | head -80; tail -5 duo.log
+          ls -la duo
+          for f in duo/*.png; do sips -Z 1400 -s format jpeg -s formatOptions 80 "$f" --out "shots/duo-$(basename "$f" .png).jpg" >/dev/null || true; done
+          for d in "iPhone 18 Pro" "iPhone 17e"; do
+            id=$(pick "$d"); t=$(echo "$d" | tr ' ' '-'); echo "== $d $id"
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" >/dev/null
+            xcrun simctl install "$id" dd/Build/Products/Release-iphonesimulator/Chimeburst.app
+            snap() { xcrun simctl io "$id" screenshot --type=png raw.png >/dev/null 2>&1 && sips -s format jpeg -s formatOptions 85 raw.png --out "shots/$t-$1.jpg" >/dev/null; }
+            xcrun simctl launch "$id" $app -furthest 24; sleep 8; snap welcome
+            for n in 9 45; do
+              xcrun simctl terminate "$id" $app || true
+              SIMCTL_CHILD_AUTOPLAY=1 xcrun simctl launch "$id" $app -furthest $n; sleep 3
+              for k in 1 2 3 4 5 6; do snap "$n-$k"; sleep 1; done
             done
-            exit 1
-          fi
-
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          persist-credentials: false
-
-      - name: Get the Metal toolchain
-        run: xcodebuild -downloadComponent MetalToolchain
-
-      # Archived unsigned and signed at export: a signed archive would make a new
-      # development certificate on every run, until Apple's limit stops the builds.
-      - name: Archive
-        env:
-          BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
+            xcrun simctl spawn "$id" launchctl list | grep -i chimeburst || echo "NOT RUNNING on $d"
+            xcrun simctl shutdown "$id"
+          done
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i chime || echo "no crash reports"
+          ls shots | wc -l
+      - name: Put them on a branch of their own
+        env: { OUT_BRANCH: "${{ github.ref_name == 'store/captures' && 'store/captures-out' || 'store/icon-out' }}" }
         run: |
-          xcodebuild archive \
-            -project Chimeburst.xcodeproj \
-            -scheme Chimeburst \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/Chimeburst.xcarchive" \
-            CODE_SIGNING_ALLOWED=NO \
-            CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
-
-      # Apple keeps the distribution certificate and signs with it, so none is
-      # stored here. The key exists on the runner only for this step.
-      - name: Sign and upload
-        env:
-          TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
-          PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
-        run: |
-          key="$RUNNER_TEMP/AuthKey.p8"
-          trap 'rm -f "$key"' EXIT
-          (umask 077 && printf '%s\n' "$PRIVATE_KEY" > "$key")
-
-          options="$RUNNER_TEMP/ExportOptions.plist"
-          cp Config/ExportOptions.plist "$options"
-          plutil -insert teamID -string "$TEAM_ID" "$options"
-
-          xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/Chimeburst.xcarchive" \
-            -exportPath "$RUNNER_TEMP/export" \
-            -exportOptionsPlist "$options" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$key" \
-            -authenticationKeyID "$KEY_ID" \
-            -authenticationKeyIssuerID "$ISSUER_ID"
-
-      - name: Say which build went up
-        env:
-          BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
-        run: echo "Uploaded build $BUILD_NUMBER. TestFlight shows it once Apple has processed it." >> "$GITHUB_STEP_SUMMARY"
+          mkdir out && cp shots/*.jpg out/ && cd out
+          git init -q -b $OUT_BRANCH
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Simulator pictures"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $OUT_BRANCH

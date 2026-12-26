@@ -53,6 +53,7 @@ final class Game: ObservableObject {
     private let sound = SoundEngine()
     private let haptics = HapticEngine()
     private var cardDelay: Float?
+    var probeStage = ""
     /// Seconds the round still waits, while the phone is being folded.
     private var hold: Float = 0
     private var demoWait: Float = 0
@@ -134,7 +135,10 @@ final class Game: ObservableObject {
             hold -= min(passed, 0.05)
             return
         }
-        if screen == .welcome { demonstrate(passed) }
+        if ProcessInfo.processInfo.environment["AUTOPLAY"] != nil {
+            if screen != .playing { shot += passed; if shot > 1.5 { shot = 0; play() } }
+            else if simulation.phase != .closing && simulation.sinceClap > 1.6 && simulation.time > 1.6 { press(at: target()) }
+        } else if screen == .welcome { demonstrate(passed) }
         leftover += min(passed, 0.05)
         while leftover >= Simulation.stepLength {
             leftover -= Simulation.stepLength
@@ -225,6 +229,15 @@ final class Game: ObservableObject {
             demoWait = 0
             simulation.press(at: thickestAngle())
         }
+    }
+
+    private var shot: Float = 0
+    private func target() -> Float {
+        for i in 0..<simulation.total where simulation.beads[i].gift != nil && simulation.beads[i].gift != .comet {
+            let a = atan2(simulation.beads[i].y, simulation.beads[i].x)
+            if !(0..<simulation.total).contains(where: { simulation.beads[$0].isStone && abs(wrapped(atan2(simulation.beads[$0].y, simulation.beads[$0].x) - a)) < 0.6 }) { return a }
+        }
+        return thickestAngle()
     }
 
     private func thickestAngle() -> Float {

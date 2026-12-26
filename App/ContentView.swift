@@ -34,6 +34,18 @@ struct ContentView: View {
         .foregroundStyle(ink)
         .fontDesign(.rounded)
         .background(Color.black)
+        .overlay { GeometryReader { proxy in TimelineView(.periodic(from: .now, by: 0.1)) { now in Text(Self.probe(proxy) + " state \(game.screen) level \(game.number) claps \(game.claps) count \(game.count) left \(game.simulation.timeLeft) ran \(game.simulation.time) at \(now.date.timeIntervalSince1970) stage \(game.probeStage)") }.font(.system(size: 4)).opacity(0.02).accessibilityIdentifier("probe").allowsHitTesting(false) } }
+    }
+
+    static func probe(_ proxy: GeometryProxy) -> String {
+        let i = proxy.safeAreaInsets
+        var words = "safe \(proxy.size) insets t\(i.top) l\(i.leading) b\(i.bottom) r\(i.trailing)"
+        if #available(iOS 27.1, *) {
+            for (name, kind) in [("division", ReservedRegion.Kind.division), ("occlusion", .occlusion)] {
+                for region in proxy.reservedRegions(kind: kind, options: .includeInactive) { words += " \(name) \(region.isActive) \(region.frame)" }
+            }
+        }
+        return words
     }
 
     /// The fold of a half open iPhone Duo, in the window's own points. Nil while it's closed or flat.
