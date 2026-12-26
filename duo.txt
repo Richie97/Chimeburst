@@ -1,0 +1,114 @@
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination id=00A58028-B70A-4148-AE27-2B6843291395 -derivedDataPath dd "-skip-testing:DuoTests/DuoTests/testAsItStarts" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 400
+
+2026-12-26 07:22:41.553412+0000 DuoTests-Runner[8061:27929] [Default] Running tests...
+    t =      nans Device orientation changed to Portrait
+objc[8061]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.EIBEcD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1057bc310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.EIBEcD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105750398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[8061]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.EIBEcD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices (0x22dea1ea0) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.EIBEcD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x10869c438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Suite 'Selected tests' started at 2026-12-26 07:22:49.685.
+Test Suite 'DuoTests.xctest' started at 2026-12-26 07:22:49.686.
+Test Suite 'DuoTests' started at 2026-12-26 07:22:49.686.
+Test Case '-[DuoTests.DuoTests testCards]' started.
+    t =     0.01s Start Test at 2026-12-26 07:22:49.692
+    t =     0.89s Set Up
+    t =     0.89s Setting hinge angle to 0.00° (0.00 radians)
+    t =     0.90s Setting device orientation to Landscape Left
+    t =     0.92s     Device orientation changed to Landscape Left
+    t =     1.06s     Wait for com.apple.springboard to idle
+    t =     1.32s Open io.speedshift.chimeburst
+    t =     1.32s     Launch io.speedshift.chimeburst
+2026-12-26 07:22:51.962 xcodebuild[6662:23878] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:22:51.962 xcodebuild[6662:23878] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.87s         Interface orientation changed to Landscape Right
+    t =     4.96s         Setting up automation session
+    t =     7.37s         Wait for io.speedshift.chimeburst to idle
+    t =    11.51s Getting hinge angle
+    t =    11.52s Checking existence of `"probe" StaticText`
+    t =    11.61s Find the "probe" StaticText
+PROBE card-closed-side-welcome | hinge Optional(0.0) | safe (594.0, 432.0) insets t0.0 l84.0 b34.0 r0.0 state welcome level 24 claps 0 count 0 left 0.0 ran 3.191681 at 1798269781.338387 stage 
+SHOT card-closed-side-welcome-0 2469996
+/Users/runner/work/Chimeburst/Chimeburst/DuoTests/DuoTests.swift:12: error: -[DuoTests.DuoTests testCards] : Failed to get screenshot: Failed to create screenshot. Cannot screenshot inactive display. Only request screenshots for the active display.
+    t =    12.26s Tear Down
+Test Case '-[DuoTests.DuoTests testCards]' failed (12.908 seconds).
+Test Case '-[DuoTests.DuoTests testFoldsMidLevel]' started.
+    t =     0.00s Start Test at 2026-12-26 07:23:02.600
+    t =     0.03s Set Up
+    t =     0.03s Setting hinge angle to 180.00° (3.14 radians)
+    t =     0.03s Setting device orientation to Portrait
+    t =     0.07s     Device orientation changed to Portrait
+    t =     0.15s     Device orientation changed to Portrait
+    t =     0.15s     Interface orientation changed to Portrait
+    t =     0.53s     Device orientation changed to Portrait
+    t =     0.85s     Wait for io.speedshift.chimeburst to idle
+    t =     0.99s     Wait for com.apple.springboard to idle
+    t =     1.01s         Interface orientation changed to Landscape Left
+    t =     1.71s Open io.speedshift.chimeburst
+    t =     1.72s     Launch io.speedshift.chimeburst
+    t =     1.72s         Terminate io.speedshift.chimeburst:8771
+2026-12-26 07:23:08.540 xcodebuild[6662:23878] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:23:08.540 xcodebuild[6662:23878] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     8.45s         Setting up automation session
+    t =     9.06s         Wait for io.speedshift.chimeburst to idle
+    t =    10.54s Tap "Play" Button
+    t =    10.54s     Wait for io.speedshift.chimeburst to idle
+    t =    10.55s     Find the "Play" Button
+    t =    10.70s     Check for interrupting elements affecting "Play" Button
+    t =    10.76s         Wait for com.apple.springboard to idle
+    t =    10.85s     Synthesize event
+    t =    11.30s     Wait for io.speedshift.chimeburst to idle
+<unknown>:0: warning: -[DuoTests.DuoTests testFoldsMidLevel] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    12.88s Getting hinge angle
+    t =    12.89s Checking existence of `"probe" StaticText`
+    t =    12.92s Find the "probe" StaticText
+PROBE mid9-0-open | hinge Optional(3.141592653589793) | safe (951.0, 635.0) insets t0.0 l0.0 b34.0 r0.0 division false (455.5, 0.0, 40.0, 669.0) occlusion false (677.3333333333334, 21.0, 58.0, 37.0) state playing level 9 claps 6 count 13 left 0.0 ran 0.9999994 at 1798269795.4788122 stage hub (646.6800000000001, 334.5) scale 1.5606153846153845 panel (20.0, 0.0, 302.36, 619.0) split true
+SHOT mid9-0-open-0 5742073
+/Users/runner/work/Chimeburst/Chimeburst/DuoTests/DuoTests.swift:12: error: -[DuoTests.DuoTests testFoldsMidLevel] : Failed to get screenshot: Failed to create screenshot. Cannot screenshot inactive display. Only request screenshots for the active display.
+    t =    13.45s Tear Down
+Test Case '-[DuoTests.DuoTests testFoldsMidLevel]' failed (15.113 seconds).
+Test Case '-[DuoTests.DuoTests testPoses]' started.
+    t =     0.00s Start Test at 2026-12-26 07:23:17.716
+    t =     0.06s Set Up
+    t =     0.07s Setting hinge angle to 0.00° (0.00 radians)
+    t =     0.09s Setting device orientation to Portrait
+    t =     0.36s     Device orientation changed to Portrait
+    t =     0.61s     Device orientation changed to Portrait
+    t =     1.19s     Interface orientation changed to Portrait
+    t =     1.53s     Wait for io.speedshift.chimeburst to idle
+    t =     1.80s     Wait for com.apple.springboard to idle
+    t =     4.38s Open io.speedshift.chimeburst
+    t =     4.38s     Launch io.speedshift.chimeburst
+    t =     4.38s         Terminate io.speedshift.chimeburst:9536
+2026-12-26 07:23:23.153 xcodebuild[6662:23878] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 07:23:23.153 xcodebuild[6662:23878] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.11s         Setting up automation session
+    t =     8.28s         Wait for io.speedshift.chimeburst to idle
+    t =    12.99s Getting hinge angle
+<unknown>:0: warning: -[DuoTests.DuoTests testPoses] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    13.00s Checking existence of `"probe" StaticText`
+    t =    13.09s Find the "probe" StaticText
+PROBE closed-up-play | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 6 count 13 left 0.0 ran 2.3833368 at 1798269810.762254 stage 
+SHOT closed-up-play-0 2877847
+/Users/runner/work/Chimeburst/Chimeburst/DuoTests/DuoTests.swift:12: error: -[DuoTests.DuoTests testPoses] : Failed to get screenshot: Failed to create screenshot. Cannot screenshot inactive display. Only request screenshots for the active display.
+    t =    13.38s Tear Down
+Test Case '-[DuoTests.DuoTests testPoses]' failed (13.838 seconds).
+Test Suite 'DuoTests' failed at 2026-12-26 07:23:31.554.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 41.859 (41.868) seconds
+Test Suite 'DuoTests.xctest' failed at 2026-12-26 07:23:31.558.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 41.859 (41.872) seconds
+Test Suite 'Selected tests' failed at 2026-12-26 07:23:31.559.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 41.859 (41.874) seconds
+2026-12-26 07:24:03.122 xcodebuild[6662:23878] [MT] IDETestOperationsObserverDebug: 104.909 elapsed -- Testing started completed.
+2026-12-26 07:24:03.122 xcodebuild[6662:23878] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 07:24:03.122 xcodebuild[6662:23878] [MT] IDETestOperationsObserverDebug: 104.909 sec, +104.909 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chimeburst/Chimeburst/dd/Logs/Test/Test-Duo-2026.12.26_07-22-17-+0000.xcresult
+
+Failing tests:
+	DuoTests.testCards()
+	DuoTests.testFoldsMidLevel()
+	DuoTests.testPoses()
+
+** TEST EXECUTE FAILED **
+
+Testing started

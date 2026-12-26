@@ -1,0 +1,944 @@
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath dd
+
+Build settings from command line:
+    ARCHS = arm64
+
+2026-12-26 07:19:14.206 xcodebuild[4750:16239] [MT] IDESchemeActionsInvocationRecord: Device <DVTiOSDeviceSimulatorPlaceholder: 0x7ba404f5c0 (Any iOS Simulator Device | undefined_arch)> is missing operatingSystemVersion, operatingSystemVersionWithBuildNumber.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'DuoTests' in project 'Duo'
+        ➜ Explicit dependency on target 'Chimeburst' in project 'Duo'
+    Target 'Chimeburst' in project 'Duo'
+        ➜ Explicit dependency on target 'ChimeRules' in project 'Duo'
+    Target 'ChimeRules' in project 'Duo' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/Chimeburst/Chimeburst/App/AppIcon.icon /Users/runner/work/Chimeburst/Chimeburst/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: eb7b3c4f617ac162c7501663e9ed179e
+Build description path: /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/XCBuildData/eb7b3c4f617ac162c7501663e9ed179e.xcbuilddata
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex
+
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/CompilationCache.noindex
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/CompilationCache.noindex
+
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products
+
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -o /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/Chimeburst/Chimeburst/Duo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/empty-DuoTests.plist (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/empty-DuoTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/ProductTypeInfoPlistAdditions.plist (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests_const_extract_protocols.json (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.SwiftFileList (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.SwiftConstValuesFileList (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.LinkFileList (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-OutputFileMap.json (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.hmap (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.DependencyStaticMetadataFileList (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.DependencyMetadataFileList (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-project-headers.hmap (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-own-target-headers.hmap (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-generated-files.hmap (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-all-target-headers.hmap (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-all-non-framework-target-headers.hmap (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources/Entitlements-Simulated.plist (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources/Entitlements-Simulated.plist
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst_const_extract_protocols.json (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.SwiftFileList (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.SwiftConstValuesFileList (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.LinkFileList (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-OutputFileMap.json (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/Entitlements-Simulated.plist (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/Entitlements-Simulated.plist
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.hmap (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.DependencyStaticMetadataFileList (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.DependencyMetadataFileList (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-project-headers.hmap (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-own-target-headers.hmap (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-generated-files.hmap (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-all-target-headers.hmap (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-all-non-framework-target-headers.hmap (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/module.modulemap (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/module.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/empty-ChimeRules.plist (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/empty-ChimeRules.plist
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.SwiftFileList (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_const_extract_protocols.json (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.SwiftConstValuesFileList (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.LinkFileList (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-OutputFileMap.json (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+'-std=gnu11' -fmodules -gmodules '-fmodules-cache-path=/Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex' '-fmodule-name=ChimeRules' -fpascal-strings -O0 -fno-common '-DDEBUG=1' -g -iquote /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-generated-files.hmap -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-own-target-headers.hmap -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-all-non-framework-target-headers.hmap -ivfsoverlay /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -iquote /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-project-headers.hmap -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources-normal/arm64 -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/arm64 -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources -F/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/ChimeRules_vers.c (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/ChimeRules_vers.c
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules.hmap (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules.DependencyStaticMetadataFileList (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules.DependencyMetadataFileList (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-project-headers.hmap (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-own-target-headers.hmap (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-generated-files.hmap (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-all-target-headers.hmap (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-all-non-framework-target-headers.hmap (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    write-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-all-non-framework-target-headers.hmap
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules/module.modulemap /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/module.modulemap (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/module.modulemap /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules
+
+MkDir /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /bin/mkdir -p /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest
+
+MkDir /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /bin/mkdir -p /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks
+
+MkDir /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /bin/mkdir -p /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app
+
+MkDir /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Headers (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /bin/mkdir -p /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Headers
+
+MkDir /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /bin/mkdir -p /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework
+
+ProcessInfoPlistFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Info.plist /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/empty-ChimeRules.plist (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-infoPlistUtility /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/empty-ChimeRules.plist -producttype com.apple.product-type.framework -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Info.plist
+
+SwiftDriver ChimeRules normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftDriver -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ChimeRules -O @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -output-file-map /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-generated-files.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-own-target-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-project-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-Swift.h -working-directory /Users/runner/work/Chimeburst/Chimeburst -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-8MA3TZTJZFUIHMJK5FY3HN0WQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_float-4JNG1Y0WN99YRN4460UAR6XDV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_stdarg-CLOJQF06LKARAKR4ZJHGK49SZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_stdbool-82I96E2E07DZLFHBVBZLMERYO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/ptrauth-6ZXUBR0ROEWLQIGQVXOT9TCHB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_stddef-AM8EL4K9N8BU2ULPATNVEEVC7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_AvailabilityInternal-DNG13U7HQ8T3H23X0FKZM0QPA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/SwiftShims-5JEUZNA2XSMPA3Z7S9ULBA172.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/ptrcheck-DWE8M61GOJ40MTXIC1CDGDU2G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_DarwinFoundation1-57PFVDFJGEQO5VT3BMOGIJ2WZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_limits-DZWBZL6DCRRW59E3WQCF5SRG2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_DarwinFoundation2-9NRBH1N8DGFE2TGIN9H2Q5NWY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/sys_types-145GAQ7SQJAZIFD772DEWOZG0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_stdint-EYDGAR8G72OZ4IIBO48MLFVRW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/string_h-290W47DRLP9YXT44Q7NR9TSFM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_DarwinFoundation3-DR1UYJ5WPXIYZ5XTZVTLMWOLT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_inttypes-GOIZ5FHNDMGG7HXU9XK4XE44.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/Darwin-C0O45S5LEK0BYVAZR59TK83F8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/ObjectiveC-A1X4D3T81NYA1YUQ6FO3UXO1A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/os_object-B1QUM8ZPC9IAA0J2KUVJWPL8G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/os_workgroup-7KCT4AJS62MR27RK6ZD5UL4NW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/Dispatch-6SORXELA94H7FXCRO05MZSL0E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreFoundation-E3P1I9M72JGSJIOWJMBO1NYD5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/XPC-EJW765S32YOMO2273TBX1F5R6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/Security-91UVMRL9RZHFBAAYN9J063P4N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CFNetwork-AHIT276RVK3GB6VTICVFCGFFR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreGraphics-5HUDP0U7TW8ULA4WGVJ3JR3IL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/Foundation-1FMTYTHA47JC3LP6CXH96AFJN.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ChimeRules (in target 'ChimeRules' from project 'Duo')
+
+SwiftCompile normal arm64 (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+
+SwiftCompile normal arm64 Compiling\ Angles.swift,\ Journey.swift /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Angles.swift /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Journey.swift (in target 'ChimeRules' from project 'Duo')
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Angles.swift (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Angles.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Journey.swift (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Journey.swift
+
+SwiftCompile normal arm64 Compiling\ Simulation.swift,\ Stage.swift /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Simulation.swift /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Stage.swift (in target 'ChimeRules' from project 'Duo')
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Simulation.swift (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Simulation.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Stage.swift (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Stage.swift
+
+SwiftCompile normal arm64 Compiling\ Level.swift,\ SeededRandom.swift /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Level.swift /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/SeededRandom.swift (in target 'ChimeRules' from project 'Duo')
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/Level.swift (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Level.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/ChimeRules/Sources/ChimeRules/SeededRandom.swift (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile SeededRandom.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for ChimeRules (in target 'ChimeRules' from project 'Duo')
+
+SwiftDriver\ Compilation\ Requirements ChimeRules normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ChimeRules -O @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -output-file-map /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-generated-files.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-own-target-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-project-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-Swift.h -working-directory /Users/runner/work/Chimeburst/Chimeburst -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Level.swift, SeededRandom.swift (in target 'ChimeRules' from project 'Duo')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Headers/ChimeRules-Swift.h /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-Swift.h (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-Swift.h -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Headers/ChimeRules-Swift.h
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules/ChimeRules.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftmodule (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftmodule /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules/ChimeRules.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules/ChimeRules.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftdoc (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftdoc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules/ChimeRules.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules/ChimeRules.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.abi.json (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.abi.json /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules/ChimeRules.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules/ChimeRules.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftsourceinfo (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftsourceinfo /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Modules/ChimeRules.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ScanDependencies /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/ChimeRules_vers.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+    Using response file: /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.o.scan -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -target arm64-apple-ios17.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path /Users/runner/work/Chimeburst/Chimeburst/dd/Index.noindex/DataStore @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.d --serialize-diagnostics /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.dia -c /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/ChimeRules_vers.c -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.o -index-unit-output-path /Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.o
+
+SwiftDriverJobDiscovery normal arm64 Compiling Angles.swift, Journey.swift (in target 'ChimeRules' from project 'Duo')
+
+ProcessProductPackaging "" /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.app-Simulated.xcent (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.io.speedshift.chimeburst";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.app-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.app-Simulated.xcent /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.app-Simulated.xcent.der (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /usr/bin/derq query -f xml -i /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.app-Simulated.xcent -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.app-Simulated.xcent.der --raw
+
+MkDir /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/unthinned (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /bin/mkdir -p /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/thinned (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /bin/mkdir -p /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/Chimeburst/Chimeburst/App/AppIcon.icon /Users/runner/work/Chimeburst/Chimeburst/App/Assets.xcassets (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/actool /Users/runner/work/Chimeburst/Chimeburst/App/AppIcon.icon /Users/runner/work/Chimeburst/Chimeburst/App/Assets.xcassets --compile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier io.speedshift.chimeburst --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileMetalFile /Users/runner/work/Chimeburst/Chimeburst/App/Shaders.metal (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.3.47.0.5h3ySn/Metal.xctoolchain/usr/bin/metal -c -target air64-apple-ios17.0-simulator -gline-tables-only -frecord-sources -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -F/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -fmetal-math-mode\=fast -fmetal-math-fp32-functions\=fast -serialize-diagnostics /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Metal/Shaders.dia -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Metal/Shaders.air -index-store-path /Users/runner/work/Chimeburst/Chimeburst/dd/Index.noindex/DataStore -MMD -MT dependencies -MF /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Metal/Shaders.dat /Users/runner/work/Chimeburst/Chimeburst/App/Shaders.metal
+
+CompileC /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/ChimeRules_vers.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+    Using response file: /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -target arm64-apple-ios17.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path /Users/runner/work/Chimeburst/Chimeburst/dd/Index.noindex/DataStore @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.d --serialize-diagnostics /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.dia -c /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/ChimeRules_vers.c -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.o -index-unit-output-path /Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_vers.o
+
+CompileAssetCatalogVariant thinned /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app /Users/runner/work/Chimeburst/Chimeburst/App/AppIcon.icon /Users/runner/work/Chimeburst/Chimeburst/App/Assets.xcassets (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/actool /Users/runner/work/Chimeburst/Chimeburst/App/AppIcon.icon /Users/runner/work/Chimeburst/Chimeburst/App/Assets.xcassets --compile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriverJobDiscovery normal arm64 Compiling Simulation.swift, Stage.swift (in target 'ChimeRules' from project 'Duo')
+
+SwiftDriver Chimeburst normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftDriver -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Chimeburst -O @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -output-file-map /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-generated-files.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-own-target-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-project-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-Swift.h -working-directory /Users/runner/work/Chimeburst/Chimeburst -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation ChimeRules normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-Swift-Compilation -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ChimeRules -O @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -output-file-map /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-generated-files.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-own-target-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules-project-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules-Swift.h -working-directory /Users/runner/work/Chimeburst/Chimeburst -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/ChimeRules normal (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.LinkFileList -install_name @rpath/ChimeRules.framework/ChimeRules -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.swiftmodule -Xlinker -no_adhoc_codesign -compatibility_version 1 -current_version 1 -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/ChimeRules
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/MachO-9HVDZXC99NQM5D1MLRWEBWGDL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_tgmath-6KJ6IO5YG565PV1ABMI24JV2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/IOSurface-AY3V5OXK9LO4U8XZVT1LWFSGF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-28M0L8HP64F5SAJ48ZEEVYWYI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreData-8AA9MW3AE32QYZUFFJ1KENQMX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/OpenGLES-47I3B25IVP713YNFM3ZN0L4IB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreHaptics-E8LXIZ5I4L599MVPB64UWVW0H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/FileProvider-ERPYJZIT0V45EJ5HH2ZRHZ0NU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/ImageIO-CJG47IHTK0MJTHXY2U67TGO2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_LocationEssentials-C1WBRQSLDIFX1PRAUHV3XFTIB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_stdatomic-2RRQO3YST57J9L6OJPH0C5LX7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreAudioTypes-A3XX1F2H2YSUBPHULFH9L3J0N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreLocation-3WTYO1ONNC8DQGCDEMMHUGV41.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/os-2IG90GS602LKVQ93N0SNW4QQR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreTransferable-41J0YOMPS79YMQWH4IAUXCF45.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/Metal-4ASJAQHOI5NQ8OBLTLY1IOT5G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/DataDetection-1RFH3GACJFQNMM839UNQ7MD1Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/UserNotifications-ME61CVXU5TKAP2LLD4804F5Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/UIUtilities-F4JBKX2DS0GF38M16ZEJJES9S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreVideo-AHRAXGJICHBCQ9UNL8C19KYY8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/Symbols-5XFY5JR3NT55XAFW12SX9F9KL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/Accessibility-Y05RC1KJ6S0FQ8VFW6NGSR8P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/QuartzCore-4YCPBA24C8T7GEOVUCZ037L1O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreImage-24F9JSMBXXB1GBMPUK284R964.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/OSLog-26P4BAP25DPG8500J7BC4UPGA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreMotion-DAUZ7TWJO5CRFL1OEJZJMHP4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/DeveloperToolsSupport-394OV90IKW773ZHP0TK4HZD15.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreText-3CP79G7YWKQBECSHA0A24JHAG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/_Builtin_intrinsics-CBYR0CUC0T86L9QLOHWABISYM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreMIDI-3HY39JYZ08IAAMHUCIV90KMX9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/SwiftUICore-7K5BT6ZKYDX6NHH6BX0LHLWX2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/AudioToolbox-AER12BK7CD6Z7VLUMBKBHP5UB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/UIKit-4NBFPVIUVBIQ3SN2PC6HWTWJG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/simd-E9ET3DI15HT91VOMSH8L18DX3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreAudio-2S631PE6IH1TYY17TKBJ3KZOT.pcm
+
+MetalLink /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/default.metallib (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.3.47.0.5h3ySn/Metal.xctoolchain/usr/bin/metal -target air64-apple-ios17.0-simulator -frecord-sources -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/default.metallib /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Metal/Shaders.air
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/CoreMedia-C4SYGTQSQABOXYXB9177ZR737.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/ModelIO-QK2WOU3P019WNCDTZPPZO7R6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/AVFAudio-ADJ2KFVUFZ4TP254V7YDY7NBT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/Spatial-7TD2EKX7AQ7KYWC6K07ZSZNSW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/MetalKit-8FKQ8WC4WHJ3GISZKI90A030Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules/SwiftUI-4KPH3JN7I2AAAFO6YCJ77UMF3.pcm
+
+LinkAssetCatalog /Users/runner/work/Chimeburst/Chimeburst/App/AppIcon.icon /Users/runner/work/Chimeburst/Chimeburst/App/Assets.xcassets (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-linkAssetCatalog --thinned /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app --plist-output /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/AppIcon60x60@2x.png (in target 'Chimeburst' from project 'Duo')
+note: Emplaced /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Assets.car (in target 'Chimeburst' from project 'Duo')
+note: Emplaced /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/AppIcon76x76@2x~ipad.png (in target 'Chimeburst' from project 'Duo')
+
+ExtractAppIntentsMetadata (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.3.47.0.5h3ySn/Metal.xctoolchain --module-name ChimeRules --sdk-root /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk --xcode-version 27C47 --platform-family iOS --deployment-target 17.0 --bundle-identifier io.speedshift.chimerules --output /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/ChimeRules --dependency-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules_dependency_info.dat --stringsdata-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.SwiftFileList --metadata-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/Objects-normal/arm64/ChimeRules.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-26 07:19:32.104 appintentsmetadataprocessor[5734:18970] Starting App Intents metadata extraction
+2026-12-26 07:19:32.113 appintentsmetadataprocessor[5734:18970] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Chimeburst (in target 'Chimeburst' from project 'Duo')
+
+SwiftCompile normal arm64 (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+
+SwiftCompile normal arm64 Compiling\ ChimeburstApp.swift,\ ContentView.swift,\ Game.swift,\ GameView.swift,\ HapticEngine.swift /Users/runner/work/Chimeburst/Chimeburst/App/ChimeburstApp.swift /Users/runner/work/Chimeburst/Chimeburst/App/ContentView.swift /Users/runner/work/Chimeburst/Chimeburst/App/Game.swift /Users/runner/work/Chimeburst/Chimeburst/App/GameView.swift /Users/runner/work/Chimeburst/Chimeburst/App/HapticEngine.swift (in target 'Chimeburst' from project 'Duo')
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/ChimeburstApp.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile ChimeburstApp.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/ContentView.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile ContentView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/Game.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Game.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/GameView.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile GameView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/HapticEngine.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile HapticEngine.swift
+
+SwiftCompile normal arm64 Compiling\ WebPages.swift,\ Words.swift,\ World.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/Chimeburst/Chimeburst/App/WebPages.swift /Users/runner/work/Chimeburst/Chimeburst/App/Words.swift /Users/runner/work/Chimeburst/Chimeburst/App/World.swift /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Chimeburst' from project 'Duo')
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/WebPages.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile WebPages.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/Words.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Words.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/World.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile World.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal arm64 Compiling\ Mixer.swift,\ Notes.swift,\ Renderer.swift,\ ShaderTypes.swift,\ SoundEngine.swift /Users/runner/work/Chimeburst/Chimeburst/App/Mixer.swift /Users/runner/work/Chimeburst/Chimeburst/App/Notes.swift /Users/runner/work/Chimeburst/Chimeburst/App/Renderer.swift /Users/runner/work/Chimeburst/Chimeburst/App/ShaderTypes.swift /Users/runner/work/Chimeburst/Chimeburst/App/SoundEngine.swift (in target 'Chimeburst' from project 'Duo')
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/Mixer.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Mixer.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/Notes.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Notes.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/Renderer.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile Renderer.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/ShaderTypes.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile ShaderTypes.swift
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/App/SoundEngine.swift (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile SoundEngine.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling WebPages.swift, Words.swift, World.swift, GeneratedAssetSymbols.swift (in target 'Chimeburst' from project 'Duo')
+
+AppIntentsSSUTraining (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Info.plist --temp-dir-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ssu --bundle-id io.speedshift.chimerules --product-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework --extracted-metadata-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Metadata.appintents --metadata-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/ChimeRules.build/ChimeRules.DependencyMetadataFileList --source-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/Info.plist --archive-ssu-assets
+2026-12-26 07:19:32.665 appintentsnltrainingprocessor[5741:18995] Parsing options for appintentsnltrainingprocessor
+2026-12-26 07:19:32.665 appintentsnltrainingprocessor[5741:18995] Starting AppIntents SSU YAML Generation
+2026-12-26 07:19:32.668 appintentsnltrainingprocessor[5741:18995] No AppShortcuts found - Skipping.
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Chimeburst (in target 'Chimeburst' from project 'Duo')
+
+SwiftDriver\ Compilation\ Requirements Chimeburst normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Chimeburst -O @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -output-file-map /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-generated-files.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-own-target-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-project-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-Swift.h -working-directory /Users/runner/work/Chimeburst/Chimeburst -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/Chimeburst-Swift.h /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-Swift.h (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-Swift.h -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/Chimeburst-Swift.h
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftmodule (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftmodule /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftdoc (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftdoc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.abi.json (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.abi.json /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftsourceinfo (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftsourceinfo /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+GenerateTAPI /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator/ChimeRules.framework/ChimeRules.tbd (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/tapi stubify -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -F/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -L/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework/ChimeRules -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator/ChimeRules.framework/ChimeRules.tbd
+
+ProcessProductPackaging "" /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.xctest-Simulated.xcent (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.io.speedshift.DuoTests.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.io.speedshift.DuoTests.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.xctest-Simulated.xcent /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.xctest-Simulated.xcent.der (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /usr/bin/derq query -f xml -i /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.xctest-Simulated.xcent -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.xctest-Simulated.xcent.der --raw
+
+CodeSign /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework
+
+RegisterExecutionPolicyException /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework
+
+SwiftDriver DuoTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftDriver -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DuoTests -O @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -output-file-map /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-generated-files.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-own-target-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-project-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-Swift.h -working-directory /Users/runner/work/Chimeburst/Chimeburst -experimental-emit-module-separately -disable-cmo
+
+Touch /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework (in target 'ChimeRules' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /usr/bin/touch -c /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-1YYISJK00Y019CC5UE9JFOJZ3.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2JHFYZRFYDEG0.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-3INNEASNOE4XWX2OJH15SPGXS.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2VCDGHTJBGRU3.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ DuoTests (in target 'DuoTests' from project 'Duo')
+
+SwiftCompile normal arm64 (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+
+SwiftCompile normal arm64 Compiling\ DuoTests.swift /Users/runner/work/Chimeburst/Chimeburst/DuoTests/DuoTests.swift (in target 'DuoTests' from project 'Duo')
+
+SwiftCompile normal arm64 /Users/runner/work/Chimeburst/Chimeburst/DuoTests/DuoTests.swift (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-SwiftPerFileCompile DuoTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for DuoTests (in target 'DuoTests' from project 'Duo')
+
+SwiftDriver\ Compilation\ Requirements DuoTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DuoTests -O @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -output-file-map /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-generated-files.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-own-target-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-project-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-Swift.h -working-directory /Users/runner/work/Chimeburst/Chimeburst -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling DuoTests.swift (in target 'DuoTests' from project 'Duo')
+
+SwiftDriver\ Compilation DuoTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-Swift-Compilation -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DuoTests -O @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -output-file-map /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-generated-files.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-own-target-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests-project-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-Swift.h -working-directory /Users/runner/work/Chimeburst/Chimeburst -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources/DuoTests-Swift.h /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-Swift.h (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests-Swift.h -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DerivedSources/DuoTests-Swift.h
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftmodule (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftmodule /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftdoc (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftdoc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.abi.json (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.abi.json /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftsourceinfo (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftsourceinfo /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+CpResource /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/PrivacyInfo.xcprivacy /Users/runner/work/Chimeburst/Chimeburst/App/PrivacyInfo.xcprivacy (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Chimeburst/Chimeburst/App/PrivacyInfo.xcprivacy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app
+
+SwiftDriverJobDiscovery normal arm64 Compiling Mixer.swift, Notes.swift, Renderer.swift, ShaderTypes.swift, SoundEngine.swift (in target 'Chimeburst' from project 'Duo')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ChimeburstApp.swift, ContentView.swift, Game.swift, GameView.swift, HapticEngine.swift (in target 'Chimeburst' from project 'Duo')
+
+SwiftDriver\ Compilation Chimeburst normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-Swift-Compilation -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Chimeburst -O @/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/SDKStatCaches.noindex/iphonesimulator27.3-24C60-9839732bbbaeb55941afa31d70fd75bac6da2a957b134b2e825a549b8064f0c7.sdkstatcache -output-file-map /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Chimeburst/Chimeburst/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-generated-files.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-own-target-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Duo-68768fd83ad5ceb8999e0d31d77ebbc4-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst-project-headers.hmap -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst-Swift.h -working-directory /Users/runner/work/Chimeburst/Chimeburst -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Chimeburst normal (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.swiftmodule -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.app-Simulated.xcent.der -framework ChimeRules -Xlinker -no_adhoc_codesign -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Chimeburst
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks/ChimeRules.framework /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks
+
+ProcessInfoPlistFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Info.plist /Users/runner/work/Chimeburst/Chimeburst/Config/Info.plist (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-infoPlistUtility /Users/runner/work/Chimeburst/Chimeburst/Config/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks/ChimeRules.framework -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Info.plist
+
+CodeSign /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks/ChimeRules.framework (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --preserve-metadata\=identifier,entitlements,flags --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks/ChimeRules.framework
+/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks/ChimeRules.framework: replacing existing signature
+
+CopySwiftLibs /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Chimeburst --scan-folder /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks --scan-folder /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/PlugIns --scan-folder /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/SystemExtensions --scan-folder /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Extensions --scan-folder /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/ChimeRules.framework --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.3.47.0.5h3ySn/Metal.xctoolchain --toolchain /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+ExtractAppIntentsMetadata (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.3.47.0.5h3ySn/Metal.xctoolchain --module-name Chimeburst --sdk-root /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk --xcode-version 27C47 --platform-family iOS --deployment-target 17.0 --bundle-identifier io.speedshift.chimeburst --output /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Chimeburst --dependency-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst_dependency_info.dat --stringsdata-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.SwiftFileList --metadata-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Objects-normal/arm64/Chimeburst.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-26 07:19:36.333 appintentsmetadataprocessor[5767:19200] Starting App Intents metadata extraction
+2026-12-26 07:19:36.334 appintentsmetadataprocessor[5767:19200] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+AppIntentsSSUTraining (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Info.plist --temp-dir-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/ssu --bundle-id io.speedshift.chimeburst --product-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app --extracted-metadata-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Metadata.appintents --metadata-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/Chimeburst.build/Chimeburst.DependencyMetadataFileList --source-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app/Info.plist --archive-ssu-assets
+2026-12-26 07:19:36.359 appintentsnltrainingprocessor[5768:19201] Parsing options for appintentsnltrainingprocessor
+2026-12-26 07:19:36.359 appintentsnltrainingprocessor[5768:19201] Starting AppIntents SSU YAML Generation
+2026-12-26 07:19:36.359 appintentsnltrainingprocessor[5768:19201] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app
+
+RegisterExecutionPolicyException /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app
+
+Validate /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-validationUtility /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app (in target 'Chimeburst' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /usr/bin/touch -c /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/Chimeburst.app
+
+ProcessInfoPlistFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/Info.plist /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/empty-DuoTests.plist (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-infoPlistUtility /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/empty-DuoTests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/Info.plist
+
+Ld /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/DuoTests normal (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/DuoTests
+
+ExtractAppIntentsMetadata (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.3.47.0.5h3ySn/Metal.xctoolchain --module-name DuoTests --sdk-root /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.3.sdk --xcode-version 27C47 --platform-family iOS --deployment-target 17.0 --bundle-identifier io.speedshift.DuoTests --output /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/DuoTests --dependency-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests_dependency_info.dat --stringsdata-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.SwiftFileList --metadata-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/Objects-normal/arm64/DuoTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-26 07:19:36.609 appintentsmetadataprocessor[5773:19214] Starting App Intents metadata extraction
+2026-12-26 07:19:36.610 appintentsmetadataprocessor[5773:19214] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/DuoTests --scan-folder /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/Frameworks --scan-folder /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/PlugIns --scan-folder /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/SystemExtensions --scan-folder /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.3.47.0.5h3ySn/Metal.xctoolchain --toolchain /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+AppIntentsSSUTraining (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/Info.plist --temp-dir-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/ssu --bundle-id io.speedshift.DuoTests --product-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest --extracted-metadata-path /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/Duo.build/Debug-iphonesimulator/DuoTests.build/DuoTests.DependencyMetadataFileList --source-file /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/Info.plist --archive-ssu-assets
+2026-12-26 07:19:36.630 appintentsnltrainingprocessor[5774:19215] Parsing options for appintentsnltrainingprocessor
+2026-12-26 07:19:36.630 appintentsnltrainingprocessor[5774:19215] Starting AppIntents SSU YAML Generation
+2026-12-26 07:19:36.630 appintentsnltrainingprocessor[5774:19215] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /bin/mkdir -p /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app
+
+CopyPlistFile /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/Info.plist /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME DuoTests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER io.speedshift.DuoTests.xctrunner --macro-expansion TESTPRODUCTNAME DuoTests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER io.speedshift.DuoTests --copy-value UIDeviceFamily /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest/Info.plist --outdir /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app -- /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/DuoTests-Runner (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/DuoTests-Runner -extract arm64
+
+Copy /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PkgInfo /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app
+
+CodeSign /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest
+
+CodeSign /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app
+/Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest
+
+Touch /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest (in target 'DuoTests' from project 'Duo')
+    cd /Users/runner/work/Chimeburst/Chimeburst
+    /usr/bin/touch -c /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Products/Debug-iphonesimulator/DuoTests-Runner.app/PlugIns/DuoTests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/Chimeburst/Chimeburst/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/Chimeburst/Chimeburst/dd/SDKExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+
