@@ -41,7 +41,7 @@ struct ContentView: View {
         .foregroundStyle(ink)
         .fontDesign(.rounded)
         .background(Color.black)
-        .overlay { GeometryReader { proxy in TimelineView(.periodic(from: .now, by: 0.1)) { now in Text(Self.probe(proxy) + " state \(game.screen) level \(game.number) claps \(game.claps) count \(game.count) left \(game.simulation.timeLeft) ran \(game.simulation.time) at \(now.date.timeIntervalSince1970) stage \(game.probeStage)") }.font(.system(size: 4)).opacity(0.02).accessibilityIdentifier("probe").allowsHitTesting(false) } }
+        .overlay { GeometryReader { proxy in TimelineView(.periodic(from: .now, by: 0.1)) { now in Text(Self.probe(proxy) + " state \(game.screen) level \(game.number) claps \(game.claps) count \(game.count) left \(game.simulation.timeLeft) ran \(game.simulation.time) at \(now.date.timeIntervalSince1970) presses\(game.presses) stage \(game.probeStage)") }.font(.system(size: 4)).opacity(0.02).accessibilityIdentifier("probe").allowsHitTesting(false) } }
     }
 
     private var real: some View {

@@ -54,6 +54,7 @@ final class Game: ObservableObject {
     private let haptics = HapticEngine()
     private var cardDelay: Float?
     var probeStage = ""
+    var presses = ""
     /// Seconds the round still waits, while the phone is being folded.
     private var hold: Float = 0
     private var demoWait: Float = 0
@@ -121,6 +122,7 @@ final class Game: ObservableObject {
 
     func press(at angle: Float) {
         guard screen == .playing, hold <= 0 else { return }
+        presses += " \(angle)"
         if simulation.press(at: angle) { finger = angle }
     }
 

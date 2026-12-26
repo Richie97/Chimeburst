@@ -65,17 +65,24 @@ final class DuoTests: XCTestCase {
             app.launchEnvironment["AUTOPLAY"] = nil
             app.launch()
             app.buttons["Play"].tap()
-            sleep(1)
+            sleep(2)
             snap("mid\(level)-0-open")
+            touch(0.9, 0.5); sleep(3)
+            snap("mid\(level)-0b-clapped")
             for (n, angle) in [("1-half", CGFloat.pi / 2), ("2-closed", 0), ("3-half", CGFloat.pi / 2), ("4-open", CGFloat.pi)] {
                 hinge.angle = angle
-                sleep(1)
                 snap("mid\(level)-\(n)")
+                sleep(4)
+                snap("mid\(level)-\(n)-later")
             }
-            // A clap still goes where it's pointed.
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap()
+            // A clap still goes where it's pointed: right of the ring's middle is 0, below it is 1.57.
+            touch(0.68, 0.9); sleep(3)
             snap("mid\(level)-5-clap")
         }
+    }
+
+    func touch(_ x: CGFloat, _ y: CGFloat) {
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).press(forDuration: 0.3)
     }
 
     /// Settings bigger text can't break, and the lost card in the shortest window.
