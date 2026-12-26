@@ -22,7 +22,7 @@ final class DuoTests: XCTestCase {
             app.launch(); sleep(3)
             snap("flat-\(turn)-welcome")
             app.launchEnvironment["AUTOPLAY"] = "1"
-            for level in ["9", "45", "75"] {
+            for level in ["9", "45"] {
                 app.launchArguments = ["-furthest", level]
                 app.launch(); sleep(4)
                 for k in 1...4 { snap("flat-\(turn)-\(level)-\(k)"); sleep(1) }

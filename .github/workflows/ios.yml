@@ -9,7 +9,7 @@ env:
   PICK: '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name==$n)]|last|.udid'
 jobs:
   shots:
-    strategy: { fail-fast: false, matrix: { kind: [fold] } }
+    strategy: { fail-fast: false, matrix: { kind: [phone] } }
     runs-on: xcode-27
     timeout-minutes: 75
     steps:
@@ -18,7 +18,7 @@ jobs:
         timeout-minutes: 6
         run: mkdir -p shots; date; xcodebuild -downloadComponent MetalToolchain; date
       - name: Newer Duo
-        if: true
+        if: false
         timeout-minutes: 22
         run: |
           df -h / /System/Volumes/Data | cat; xcrun simctl runtime list | head -30; true
@@ -36,9 +36,9 @@ jobs:
         if: true
         timeout-minutes: 22
         run: |
-          mkdir -p duo; want=iOS-27-3
-          only=(-only-testing:DuoTests/DuoTests/testFoldsMidLevel)
-          ID=$(xcrun simctl list devices available -j | jq -r --arg w $want '[.devices|to_entries[]|select(.key|contains($w))|.value[]|select(.name=="iPhone Duo")]|last|.udid // empty')
+          mkdir -p duo; want=iOS-27-2
+          only=(-only-testing:DuoTests/DuoTests/testAsItStarts)
+          ID=$(xcrun simctl list devices available -j | jq -r --arg w $want '[.devices|to_entries[]|select(.key|contains($w))|.value[]|select(.name=="iPhone 18 Pro")]|last|.udid // empty')
           [ -n "$ID" ] || { echo "no $want Duo"; exit 1; }
           xcrun simctl boot $ID; xcrun simctl bootstatus "$ID" | tail -2; date; xcrun simctl io $ID enumerate | head -60
           export TEST_RUNNER_OUT="$PWD/duo"
