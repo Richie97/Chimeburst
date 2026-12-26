@@ -111,11 +111,12 @@ final class Game: ObservableObject {
     }
 
     /// The window changed shape: the phone was opened, closed, half folded or turned. The round stands still for
-    /// a moment, so it costs no time, and a thumb that slips on the way costs no clap. A clap already on its way
-    /// keeps its direction, because the finger is now somewhere else on the ring.
+    /// a moment, so a thumb that slips on the way costs no clap, and the clock of a rush waits for the next press.
+    /// A clap already on its way keeps its direction, because the finger is now somewhere else on the ring.
     func windowChanged() {
         guard screen == .playing else { return }
         hold = 0.9
+        simulation.pauseClock()
         finger = nil
         haptics.setClosing(0, fill: 0)
     }
