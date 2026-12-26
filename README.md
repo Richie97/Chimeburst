@@ -32,7 +32,7 @@ The first hundred levels teach the game. From there on it keeps getting harder, 
 | Shrinking gold | levels 131 to 140 | the gold arc narrows with each miss, and a hit opens it again |
 | Rings in rings | level 150 | every tenth level has two rings to fill, and three from level 500. A ring that breaks gives three claps back |
 
-From level 141 on, three twists come together, one or two of them from this table. Behind them the goals creep closer to the most that the claps can reach, the gold arc gets smaller, and streams, tilts and stones get faster. The climb is steep at first and gentler later, and it levels off near level 4,600, where a very good player can still win.
+From level 141 on, three twists come together, one or two of them from this table. Behind them the goals creep closer to the most that the claps can reach, the gold arc gets smaller, and streams, tilts and stones get faster. The climb is steep at first and gentler later, and it levels off near level 4,500, where good play still wins.
 
 After every second loss on a level the game gives one more clap, up to three, so nobody gets stuck.
 

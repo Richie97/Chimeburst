@@ -264,7 +264,7 @@ final class SimulationTests: XCTestCase {
     func testTheClimbNeverTurnsBack() {
         XCTAssertEqual(Journey.climb(100), 0)
         for number in 101...5000 { XCTAssertGreaterThanOrEqual(Journey.climb(number), Journey.climb(number - 1)) }
-        for number in 101...4600 { XCTAssertGreaterThan(Journey.climb(number), Journey.climb(number - 1)) }
+        for number in 101...4500 { XCTAssertGreaterThan(Journey.climb(number), Journey.climb(number - 1)) }
         for (i, twist) in Twist.late.enumerated() {
             for number in (101 + i * 10)...(110 + i * 10) { XCTAssertTrue(Journey.level(number).twists.contains(twist)) }
         }
@@ -314,16 +314,19 @@ final class SimulationTests: XCTestCase {
         level.burnout = 2
         let game = Simulation(level: level, seed: 3)
         let first = clap(game, at: { 1 })
-        let missed = (0..<game.total).filter { game.beads[$0].missed == 1 }.count
-        XCTAssertEqual(missed, 60 - first.caught)
-        let second = clap(game, at: { 1 })
-        let out = (0..<game.total).filter { game.beads[$0].exit == .burnout }.count
-        let before = game.count
-        _ = game.step()
-        XCTAssertGreaterThan(out, 0)
-        XCTAssertEqual(game.count, before - out)
-        XCTAssertEqual(before, 60 + first.made + second.made)
-        XCTAssertFalse((0..<game.total).contains { game.beads[$0].missed >= 2 })
+        XCTAssertEqual((0..<game.total).filter { game.beads[$0].missed == 1 }.count, 60 - first.caught)
+        var burned = 0
+        while game.claps > 0 {
+            let before = game.count
+            let result = clap(game, at: { 1 })
+            XCTAssertEqual(game.count, before + result.made)
+            let out = (0..<game.total).filter { game.beads[$0].exit == .burnout }.count
+            _ = game.step()
+            XCTAssertEqual(game.count, before + result.made - out)
+            XCTAssertFalse((0..<game.total).contains { game.beads[$0].missed >= 2 })
+            burned += out
+        }
+        XCTAssertGreaterThan(burned, 0)
     }
 
     func testAJamSplitsTheStoneUpToALimit() throws {
