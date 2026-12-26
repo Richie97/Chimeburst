@@ -1,0 +1,309 @@
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination id=5E9B932F-94AF-49B7-884D-7CD6F7425C12 -derivedDataPath dd "-only-testing:DuoTests/DuoTests/testStoreClosed" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 900
+
+2026-12-26 08:00:46.970830+0000 DuoTests-Runner[8108:28578] [Default] Running tests...
+    t =      nans Device orientation changed to Portrait
+objc[8108]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.GlAxgy/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10622c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.GlAxgy/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106160398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[8108]: Class AXSpringBoardUtilities is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.GlAxgy/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices (0x22dea1ea0) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.3.64.0.GlAxgy/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.3.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/SpringBoardFoundation.axbundle/SpringBoardFoundation (0x106260438). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Suite 'Selected tests' started at 2026-12-26 08:00:59.567.
+Test Suite 'DuoTests.xctest' started at 2026-12-26 08:00:59.568.
+Test Suite 'DuoTests' started at 2026-12-26 08:00:59.568.
+Test Case '-[DuoTests.DuoTests testStoreClosed]' started.
+    t =     0.02s Start Test at 2026-12-26 08:00:59.591
+    t =     1.30s Set Up
+    t =     1.31s Setting hinge angle to 0.00° (0.00 radians)
+    t =     1.31s Setting device orientation to Portrait
+    t =     1.44s     Wait for com.apple.springboard to idle
+    t =     5.66s Open io.speedshift.chimeburst
+    t =     5.66s     Launch io.speedshift.chimeburst
+2026-12-26 08:01:06.487 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:01:06.489 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    12.78s         Setting up automation session
+    t =    16.89s         Wait for io.speedshift.chimeburst to idle
+    t =    24.76s Getting hinge angle
+    t =    24.77s Checking existence of `"probe" StaticText`
+<unknown>:0: warning: -[DuoTests.DuoTests testStoreClosed] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    25.01s Find the "probe" StaticText
+PROBE closed-9-1 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 70 left 0.0 ran 3.4666846 at 1798272084.513043 presses 0.21124238 stage 
+    t =    25.58s Getting hinge angle
+    t =    25.61s Checking existence of `"probe" StaticText`
+    t =    25.67s Find the "probe" StaticText
+PROBE closed-9-2 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 70 left 0.0 ran 4.166689 at 1798272085.2130432 presses 0.21124238 stage 
+    t =    26.06s Getting hinge angle
+    t =    26.06s Checking existence of `"probe" StaticText`
+    t =    26.12s Find the "probe" StaticText
+PROBE closed-9-3 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 70 left 0.0 ran 4.566683 at 1798272085.6130433 presses 0.21124238 -2.0612383 stage 
+    t =    26.48s Getting hinge angle
+    t =    26.49s Checking existence of `"probe" StaticText`
+    t =    26.52s Find the "probe" StaticText
+PROBE closed-9-4 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 70 left 0.0 ran 4.9666767 at 1798272086.0130434 presses 0.21124238 -2.0612383 stage 
+    t =    26.90s Getting hinge angle
+    t =    26.91s Checking existence of `"probe" StaticText`
+    t =    26.96s Find the "probe" StaticText
+PROBE closed-9-5 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 189 left 0.0 ran 5.3666706 at 1798272086.422237 presses 0.21124238 -2.0612383 stage 
+    t =    27.33s Getting hinge angle
+    t =    27.33s Checking existence of `"probe" StaticText`
+    t =    27.37s Find the "probe" StaticText
+PROBE closed-9-6 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 189 left 0.0 ran 5.866663 at 1798272086.9222372 presses 0.21124238 -2.0612383 stage 
+    t =    27.79s Getting hinge angle
+    t =    27.79s Checking existence of `"probe" StaticText`
+    t =    27.82s Find the "probe" StaticText
+PROBE closed-9-7 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 189 left 0.0 ran 6.2833233 at 1798272087.3222373 presses 0.21124238 -2.0612383 stage 
+    t =    28.21s Getting hinge angle
+    t =    28.22s Checking existence of `"probe" StaticText`
+    t =    28.26s Find the "probe" StaticText
+PROBE closed-9-8 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 189 left 0.0 ran 6.7666492 at 1798272087.8222375 presses 0.21124238 -2.0612383 stage 
+    t =    28.68s Getting hinge angle
+    t =    28.69s Checking existence of `"probe" StaticText`
+    t =    28.74s Find the "probe" StaticText
+PROBE closed-9-9 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 189 left 0.0 ran 7.1833096 at 1798272088.2222376 presses 0.21124238 -2.0612383 2.0943952 stage 
+    t =    29.12s Getting hinge angle
+    t =    29.13s Checking existence of `"probe" StaticText`
+    t =    29.16s Find the "probe" StaticText
+PROBE closed-9-10 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 5 count 189 left 0.0 ran 7.5833035 at 1798272088.6222377 presses 0.21124238 -2.0612383 2.0943952 stage 
+    t =    29.56s Getting hinge angle
+    t =    29.67s Checking existence of `"probe" StaticText`
+    t =    29.76s Find the "probe" StaticText
+PROBE closed-9-11 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 4 count 427 left 0.0 ran 8.24996 at 1798272089.299007 presses 0.21124238 -2.0612383 2.0943952 stage 
+    t =    30.16s Getting hinge angle
+    t =    30.16s Checking existence of `"probe" StaticText`
+    t =    30.20s Find the "probe" StaticText
+PROBE closed-9-12 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 9 claps 4 count 427 left 0.0 ran 8.649954 at 1798272089.699007 presses 0.21124238 -2.0612383 2.0943952 stage 
+    t =    30.57s Open io.speedshift.chimeburst
+    t =    30.58s     Launch io.speedshift.chimeburst
+    t =    30.58s         Terminate io.speedshift.chimeburst:8926
+2026-12-26 08:01:31.388 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:01:31.389 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    33.37s         Setting up automation session
+    t =    36.88s         Wait for io.speedshift.chimeburst to idle
+    t =    43.99s Getting hinge angle
+    t =    44.00s Checking existence of `"probe" StaticText`
+    t =    44.10s Find the "probe" StaticText
+PROBE closed-45-1 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 57 left 6.591688 ran 4.0750237 at 1798272103.622006 presses -1.0333756 stage 
+    t =    44.52s Getting hinge angle
+    t =    44.53s Checking existence of `"probe" StaticText`
+    t =    44.58s Find the "probe" StaticText
+PROBE closed-45-2 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 57 left 6.0500298 ran 4.616682 at 1798272104.1220062 presses -1.0333756 4.712389 stage 
+    t =    44.98s Getting hinge angle
+    t =    44.99s Checking existence of `"probe" StaticText`
+    t =    45.03s Find the "probe" StaticText
+PROBE closed-45-3 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 57 left 5.650036 ran 5.016676 at 1798272104.524178 presses -1.0333756 4.712389 stage 
+    t =    45.45s Getting hinge angle
+    t =    45.45s Checking existence of `"probe" StaticText`
+    t =    45.50s Find the "probe" StaticText
+PROBE closed-45-4 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 123 left 5.1833763 ran 5.4833355 at 1798272104.990685 presses -1.0333756 4.712389 stage 
+    t =    45.92s Getting hinge angle
+    t =    45.92s Checking existence of `"probe" StaticText`
+    t =    45.96s Find the "probe" StaticText
+PROBE closed-45-5 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 123 left 4.650051 ran 6.0166607 at 1798272105.522997 presses -1.0333756 4.712389 stage 
+    t =    46.35s Getting hinge angle
+    t =    46.35s Checking existence of `"probe" StaticText`
+    t =    46.43s Find the "probe" StaticText
+PROBE closed-45-6 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 123 left 4.250057 ran 6.4166546 at 1798272105.922997 presses -1.0333756 4.712389 stage 
+    t =    46.84s Getting hinge angle
+    t =    46.84s Checking existence of `"probe" StaticText`
+    t =    47.05s Find the "probe" StaticText
+PROBE closed-45-7 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 123 left 3.6500564 ran 7.0166454 at 1798272106.523689 presses -1.0333756 4.712389 4.712389 stage 
+    t =    47.48s Getting hinge angle
+    t =    47.49s Checking existence of `"probe" StaticText`
+    t =    47.58s Find the "probe" StaticText
+PROBE closed-45-8 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 277 left 3.0167146 ran 7.649969 at 1798272107.174169 presses -1.0333756 4.712389 4.712389 stage 
+    t =    48.10s Getting hinge angle
+    t =    48.10s Checking existence of `"probe" StaticText`
+    t =    48.14s Find the "probe" StaticText
+PROBE closed-45-9 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 277 left 2.6333761 ran 8.033297 at 1798272107.607327 presses -1.0333756 4.712389 4.712389 stage 
+    t =    48.53s Getting hinge angle
+    t =    48.54s Checking existence of `"probe" StaticText`
+    t =    48.61s Find the "probe" StaticText
+PROBE closed-45-10 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 277 left 2.1167026 ran 8.549955 at 1798272108.1073272 presses -1.0333756 4.712389 4.712389 stage 
+    t =    49.05s Getting hinge angle
+    t =    49.05s Checking existence of `"probe" StaticText`
+    t =    49.12s Find the "probe" StaticText
+PROBE closed-45-11 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 277 left 1.6667013 ran 8.9999485 at 1798272108.5846992 presses -1.0333756 4.712389 4.712389 stage 
+    t =    49.45s Getting hinge angle
+    t =    49.56s Checking existence of `"probe" StaticText`
+    t =    49.60s Find the "probe" StaticText
+PROBE closed-45-12 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 45 claps 0 count 277 left 1.1667018 ran 9.499941 at 1798272109.0846992 presses -1.0333756 4.712389 4.712389 3.9269905 stage 
+    t =    50.11s Open io.speedshift.chimeburst
+    t =    50.11s     Launch io.speedshift.chimeburst
+    t =    50.11s         Terminate io.speedshift.chimeburst:9239
+2026-12-26 08:01:50.695 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:01:50.695 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    51.37s         Setting up automation session
+    t =    55.07s         Wait for io.speedshift.chimeburst to idle
+    t =    61.95s Getting hinge angle
+    t =    61.96s Checking existence of `"probe" StaticText`
+    t =    62.02s Find the "probe" StaticText
+PROBE closed-75-1 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 60 left 7.591688 ran 4.083357 at 1798272121.5589209 presses -2.2481303 stage 
+    t =    62.37s Getting hinge angle
+    t =    62.37s Checking existence of `"probe" StaticText`
+    t =    62.42s Find the "probe" StaticText
+PROBE closed-75-2 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 60 left 7.1666946 ran 4.5083504 at 1798272121.958921 presses -2.2481303 2.3561945 stage 
+    t =    62.79s Getting hinge angle
+    t =    62.79s Checking existence of `"probe" StaticText`
+    t =    62.84s Find the "probe" StaticText
+PROBE closed-75-3 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 60 left 6.7583675 ran 4.9166775 at 1798272122.3571749 presses -2.2481303 2.3561945 stage 
+    t =    63.18s Getting hinge angle
+    t =    63.18s Checking existence of `"probe" StaticText`
+    t =    63.23s Find the "probe" StaticText
+PROBE closed-75-4 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 60 left 6.37504 ran 5.300005 at 1798272122.757175 presses -2.2481303 2.3561945 stage 
+    t =    63.60s Getting hinge angle
+    t =    63.60s Checking existence of `"probe" StaticText`
+    t =    63.65s Find the "probe" StaticText
+PROBE closed-75-5 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 155 left 5.975046 ran 5.699999 at 1798272123.155482 presses -2.2481303 2.3561945 stage 
+    t =    63.97s Getting hinge angle
+    t =    63.97s Checking existence of `"probe" StaticText`
+    t =    64.02s Find the "probe" StaticText
+PROBE closed-75-6 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 155 left 5.5750523 ran 6.0999928 at 1798272123.5554821 presses -2.2481303 2.3561945 stage 
+    t =    64.36s Getting hinge angle
+    t =    64.37s Checking existence of `"probe" StaticText`
+    t =    64.42s Find the "probe" StaticText
+PROBE closed-75-7 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 155 left 5.1750584 ran 6.4999866 at 1798272123.9554822 presses -2.2481303 2.3561945 stage 
+    t =    64.88s Getting hinge angle
+    t =    64.88s Checking existence of `"probe" StaticText`
+    t =    64.92s Find the "probe" StaticText
+PROBE closed-75-8 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 155 left 4.666733 ran 7.008312 at 1798272124.455768 presses -2.2481303 2.3561945 2.6179936 stage 
+    t =    65.27s Getting hinge angle
+    t =    65.27s Checking existence of `"probe" StaticText`
+    t =    65.33s Find the "probe" StaticText
+PROBE closed-75-9 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 155 left 4.275072 ran 7.399973 at 1798272124.8557682 presses -2.2481303 2.3561945 2.6179936 stage 
+    t =    65.65s Getting hinge angle
+    t =    65.65s Checking existence of `"probe" StaticText`
+    t =    65.73s Find the "probe" StaticText
+PROBE closed-75-10 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 155 left 3.8417408 ran 7.8332996 at 1798272125.289383 presses -2.2481303 2.3561945 2.6179936 stage 
+    t =    66.10s Getting hinge angle
+    t =    66.10s Checking existence of `"probe" StaticText`
+    t =    66.14s Find the "probe" StaticText
+PROBE closed-75-11 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 155 left 3.4417355 ran 8.233294 at 1798272125.689383 presses -2.2481303 2.3561945 2.6179936 stage 
+    t =    66.48s Getting hinge angle
+    t =    66.48s Checking existence of `"probe" StaticText`
+    t =    66.51s Find the "probe" StaticText
+PROBE closed-75-12 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 75 claps 0 count 155 left 3.1250646 ran 8.549955 at 1798272125.9893832 presses -2.2481303 2.3561945 2.6179936 stage 
+    t =    66.95s Open io.speedshift.chimeburst
+    t =    66.96s     Launch io.speedshift.chimeburst
+    t =    66.96s         Terminate io.speedshift.chimeburst:9776
+2026-12-26 08:02:07.548 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:02:07.548 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    68.47s         Setting up automation session
+    t =    71.84s         Wait for io.speedshift.chimeburst to idle
+    t =    78.93s Getting hinge angle
+    t =    78.93s Checking existence of `"probe" StaticText`
+    t =    79.03s Find the "probe" StaticText
+PROBE closed-20-1 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 7 count 15 left 0.0 ran 4.000025 at 1798272138.532429 presses -1.2533151 1.0471976 stage 
+    t =    79.33s Getting hinge angle
+    t =    79.34s Checking existence of `"probe" StaticText`
+    t =    79.37s Find the "probe" StaticText
+PROBE closed-20-2 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 7 count 15 left 0.0 ran 4.4250183 at 1798272138.932429 presses -1.2533151 1.0471976 stage 
+    t =    79.68s Getting hinge angle
+    t =    79.71s Checking existence of `"probe" StaticText`
+    t =    79.84s Find the "probe" StaticText
+PROBE closed-20-3 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 6 count 25 left 0.0 ran 4.97501 at 1798272139.4890332 presses -1.2533151 1.0471976 stage 
+    t =    80.40s Getting hinge angle
+    t =    80.40s Checking existence of `"probe" StaticText`
+    t =    80.48s Find the "probe" StaticText
+PROBE closed-20-4 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 6 count 25 left 0.0 ran 5.466669 at 1798272139.9890332 presses -1.2533151 1.0471976 stage 
+    t =    80.93s Getting hinge angle
+    t =    80.93s Checking existence of `"probe" StaticText`
+    t =    81.02s Find the "probe" StaticText
+PROBE closed-20-5 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 6 count 25 left 0.0 ran 6.0416603 at 1798272140.5890334 presses -1.2533151 1.0471976 stage 
+    t =    81.39s Getting hinge angle
+    t =    81.39s Checking existence of `"probe" StaticText`
+    t =    81.47s Find the "probe" StaticText
+PROBE closed-20-6 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 6 count 25 left 0.0 ran 6.466654 at 1798272140.9890335 presses -1.2533151 1.0471976 0.772391 stage 
+    t =    81.94s Getting hinge angle
+    t =    81.94s Checking existence of `"probe" StaticText`
+    t =    82.01s Find the "probe" StaticText
+PROBE closed-20-7 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 6 count 25 left 0.0 ran 7.0499783 at 1798272141.5890336 presses -1.2533151 1.0471976 0.772391 stage 
+    t =    82.47s Getting hinge angle
+    t =    82.47s Checking existence of `"probe" StaticText`
+    t =    82.74s Find the "probe" StaticText
+PROBE closed-20-8 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 5 count 77 left 0.0 ran 7.6583023 at 1798272142.211795 presses -1.2533151 1.0471976 0.772391 stage 
+    t =    83.31s Getting hinge angle
+    t =    83.32s Checking existence of `"probe" StaticText`
+    t =    83.76s Find the "probe" StaticText
+PROBE closed-20-9 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 5 count 77 left 0.0 ran 8.649954 at 1798272143.3117952 presses -1.2533151 1.0471976 0.772391 stage 
+    t =    84.35s Getting hinge angle
+    t =    84.36s Checking existence of `"probe" StaticText`
+    t =    84.63s Find the "probe" StaticText
+PROBE closed-20-10 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 4 count 227 left 0.0 ran 9.441608 at 1798272144.173502 presses -1.2533151 1.0471976 0.772391 3.6651912 stage 
+    t =    85.22s Getting hinge angle
+    t =    85.22s Checking existence of `"probe" StaticText`
+    t =    85.91s Find the "probe" StaticText
+PROBE closed-20-11 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 4 count 227 left 0.0 ran 10.708256 at 1798272145.4735024 presses -1.2533151 1.0471976 0.772391 3.6651912 stage 
+    t =    86.52s Getting hinge angle
+    t =    86.53s Checking existence of `"probe" StaticText`
+    t =    86.83s Find the "probe" StaticText
+PROBE closed-20-12 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 20 claps 4 count 227 left 0.0 ran 11.491577 at 1798272146.3735027 presses -1.2533151 1.0471976 0.772391 3.6651912 4.1887903 stage 
+    t =    87.45s Open io.speedshift.chimeburst
+    t =    87.45s     Launch io.speedshift.chimeburst
+    t =    87.45s         Terminate io.speedshift.chimeburst:10012
+2026-12-26 08:02:28.206 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:02:28.207 xcodebuild[6828:25041] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    90.57s         Setting up automation session
+    t =    92.81s         Wait for io.speedshift.chimeburst to idle
+    t =    99.79s Getting hinge angle
+    t =    99.79s Checking existence of `"probe" StaticText`
+    t =   100.05s Find the "probe" StaticText
+PROBE closed-15-1 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 20 left 6.7917004 ran 4.1916885 at 1798272159.568645 presses -1.5378494 0.5235988 stage 
+    t =   100.96s Getting hinge angle
+    t =   100.96s Checking existence of `"probe" StaticText`
+    t =   101.33s Find the "probe" StaticText
+PROBE closed-15-2 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 56 left 5.6583843 ran 5.3250046 at 1798272160.839026 presses -1.5378494 0.5235988 stage 
+    t =   101.95s Getting hinge angle
+    t =   101.96s Checking existence of `"probe" StaticText`
+    t =   102.30s Find the "probe" StaticText
+PROBE closed-15-3 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 56 left 4.8167305 ran 6.1666584 at 1798272161.8224301 presses -1.5378494 0.5235988 stage 
+    t =   103.03s Getting hinge angle
+    t =   103.03s Checking existence of `"probe" StaticText`
+    t =   103.30s Find the "probe" StaticText
+PROBE closed-15-4 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 56 left 3.8417408 ran 7.1416435 at 1798272162.805959 presses -1.5378494 0.5235988 4.450589 stage 
+    t =   104.15s Getting hinge angle
+    t =   104.15s Checking existence of `"probe" StaticText`
+    t =   104.41s Find the "probe" StaticText
+PROBE closed-15-5 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 62 left 2.6917255 ran 8.291626 at 1798272163.989123 presses -1.5378494 0.5235988 4.450589 stage 
+    t =   105.00s Getting hinge angle
+    t =   105.00s Checking existence of `"probe" StaticText`
+    t =   105.55s Find the "probe" StaticText
+PROBE closed-15-6 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 171 left 4.5833836 ran 9.399942 at 1798272165.139379 presses -1.5378494 0.5235988 4.450589 1.8777912 stage 
+    t =   105.93s Getting hinge angle
+    t =   105.93s Checking existence of `"probe" StaticText`
+    t =   106.01s Find the "probe" StaticText
+PROBE closed-15-7 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 171 left 4.1667233 ran 9.816603 at 1798272165.5393791 presses -1.5378494 0.5235988 4.450589 1.8777912 stage 
+    t =   106.41s Getting hinge angle
+    t =   106.41s Checking existence of `"probe" StaticText`
+    t =   106.47s Find the "probe" StaticText
+PROBE closed-15-8 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 171 left 3.7500558 ran 10.233263 at 1798272165.9580579 presses -1.5378494 0.5235988 4.450589 1.8777912 stage 
+    t =   106.80s Getting hinge angle
+    t =   106.80s Checking existence of `"probe" StaticText`
+    t =   106.92s Find the "probe" StaticText
+PROBE closed-15-9 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 171 left 3.2583826 ran 10.724922 at 1798272166.458058 presses -1.5378494 0.5235988 4.450589 1.8777912 stage 
+    t =   107.38s Getting hinge angle
+    t =   107.38s Checking existence of `"probe" StaticText`
+    t =   107.44s Find the "probe" StaticText
+PROBE closed-15-10 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 171 left 2.741709 ran 11.241581 at 1798272166.957528 presses -1.5378494 0.5235988 4.450589 1.8777912 0.7853981 stage 
+    t =   107.80s Getting hinge angle
+    t =   107.81s Checking existence of `"probe" StaticText`
+    t =   107.87s Find the "probe" StaticText
+PROBE closed-15-11 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 171 left 2.3750374 ran 11.608242 at 1798272167.3575282 presses -1.5378494 0.5235988 4.450589 1.8777912 0.7853981 stage 
+    t =   108.30s Getting hinge angle
+    t =   108.30s Checking existence of `"probe" StaticText`
+    t =   108.37s Find the "probe" StaticText
+PROBE closed-15-12 | hinge Optional(0.0) | safe (382.0, 644.0) insets t0.0 l0.0 b34.0 r84.0 state playing level 15 claps 0 count 447 left 1.9083658 ran 12.074902 at 1798272167.8490949 presses -1.5378494 0.5235988 4.450589 1.8777912 0.7853981 stage 
+    t =   108.76s Tear Down
+Test Case '-[DuoTests.DuoTests testStoreClosed]' passed (112.698 seconds).
+Test Suite 'DuoTests' passed at 2026-12-26 08:02:52.297.
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.698 (112.728) seconds
+Test Suite 'DuoTests.xctest' passed at 2026-12-26 08:02:52.303.
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.698 (112.735) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 08:02:52.304.
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.698 (112.737) seconds
+2026-12-26 08:03:58.959 xcodebuild[6828:25041] [MT] IDETestOperationsObserverDebug: 215.906 elapsed -- Testing started completed.
+2026-12-26 08:03:58.960 xcodebuild[6828:25041] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 08:03:58.960 xcodebuild[6828:25041] [MT] IDETestOperationsObserverDebug: 215.906 sec, +215.906 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chimeburst/Chimeburst/dd/Logs/Test/Test-Duo-2026.12.26_08-00-21-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
