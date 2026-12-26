@@ -30,6 +30,18 @@ public enum Twist: UInt8, Sendable, CaseIterable {
     case drift
     /// The lights go out between claps.
     case night
+    /// The stones move to where the last clap was.
+    case hunt
+    /// Beads that claps keep missing burn out.
+    case burnout
+    /// A clap that jams on a stone makes another stone.
+    case split
+    /// The gold arc narrows with every clap that misses it.
+    case shrink
+
+    /// The rules of the first hundred levels, and the ones that only come after them.
+    static let early: [Twist] = [.current, .rocks, .crack, .tumble, .drift, .night]
+    static let late: [Twist] = [.hunt, .burnout, .split, .shrink]
 }
 
 /// What a level asks for.
@@ -70,6 +82,17 @@ public struct Level: Sendable, Equatable {
     public var weight: Float = 0
     /// Half-width of the crack in radians. 0 means no crack.
     public var crack: Float = 0
+    /// How fast the stones hunt, in radians a second. 0 means they only circle.
+    public var hunt: Float = 0
+    /// How many claps in a row can miss a bead before it burns out. 0 means it never does.
+    public var burnout = 0
+    /// True if a jam makes another stone.
+    public var splits = false
+    /// True if the gold arc narrows when a clap misses it.
+    public var shrinks = false
+    /// Rings, one inside the other. Each has to be filled, and all but the last give `refill` claps as they break.
+    public var rings = 1
+    public var refill = 0
 
     public init(goal: Int, claps: Int, start: Int) {
         self.goal = goal

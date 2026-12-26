@@ -36,7 +36,6 @@ struct GameView: UIViewRepresentable {
         }
         coordinator.window = window
         coordinator.stage = stage
-        game.probeStage = "hub \(stage.hub) scale \(stage.scale) panel \(stage.panel) split \(stage.isSplit)"
         game.windowChanged()
     }
 

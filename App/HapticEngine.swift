@@ -93,6 +93,8 @@ final class HapticEngine {
                 for gift in clap.gifts { events += feel(of: gift) }
                 play(events)
             }
+        case .shell:
+            play([knock(at: 0, strength: 1, sharpness: 0.5), shake(at: 0, for: 0.35, strength: 0.8, sharpness: 0.2)])
         case .full:
             play((0..<6).map { knock(at: Double($0) * 0.085, strength: 0.4 + 0.1 * Float($0), sharpness: 0.7) })
         case .burst:

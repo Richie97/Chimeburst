@@ -1,67 +1,45 @@
-# Temporary: plays the build in iOS 27 simulators and takes pictures. Not for merging.
-name: Look on iOS 27
-on: { push: { branches: ["store/captures", "store/icon-check"] } }
+# Temporary: compares rounds with a copy of the rules and takes pictures in the simulator. Not for merging.
+name: Look after 100
+on: { push: { branches: ["store/icon-check"] } }
 permissions: { contents: write }
 concurrency: { group: "look-${{ github.sha }}", cancel-in-progress: true }
-env:
-  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
-  OUT_BRANCH: ${{ github.ref_name == 'store/captures' && 'store/captures-out' || 'store/icon-out' }}
-  PICK: '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name==$n)]|last|.udid'
 jobs:
-  shots:
-    strategy: { fail-fast: false, matrix: { kind: [phone] } }
-    runs-on: xcode-27
-    timeout-minutes: 75
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-      - name: Metal
-        timeout-minutes: 6
-        run: mkdir -p shots; date; xcodebuild -downloadComponent MetalToolchain; date
-      - name: Newer Duo
-        if: false
-        timeout-minutes: 22
+      - run: swift test -c release -Xswiftc -enable-testing --package-path ChimeRules --filter Parity 2>&1 | grep -E "^P |error|passed|failed"
+  shots:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - run: xcodebuild -downloadComponent MetalToolchain
+      - name: Build and take pictures
         run: |
-          df -h / /System/Volumes/Data | cat; xcrun simctl runtime list | head -30; true
-          xcodebuild -downloadPlatform iOS 2>&1 | tail -5 || true; date
-          xcrun simctl list devices available | grep -E "^--|Duo"; xcrun simctl list runtimes
-      - name: Build
-        timeout-minutes: 14
-        run: |
-          date
-          command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
-          xcodegen -q -s duo.yml
-          xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath dd > shots/build.txt 2>&1 || { grep -A6 "error:" shots/build.txt | head -40; exit 1; }
-          date
-      - name: Duo
-        if: true
-        timeout-minutes: 22
-        run: |
-          mkdir -p duo; want=iOS-27-2
-          only=(-only-testing:DuoTests/DuoTests/testAsItStarts)
-          ID=$(xcrun simctl list devices available -j | jq -r --arg w $want '[.devices|to_entries[]|select(.key|contains($w))|.value[]|select(.name=="iPhone 18 Pro")]|last|.udid // empty')
-          [ -n "$ID" ] || { echo "no $want Duo"; exit 1; }
-          xcrun simctl boot $ID; xcrun simctl bootstatus "$ID" | tail -2; date; xcrun simctl io $ID enumerate | head -60
-          export TEST_RUNNER_OUT="$PWD/duo"
-          xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination "id=$ID" -derivedDataPath dd "${only[@]}" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 900 2>&1 | tee shots/duo.txt | grep --line-buffered -E "PROBE|SHOT|HIT|error:|failed|passed|Executed" | cut -c1-900
-      - name: Shapes
-        if: matrix.kind == 'shapes'
-        timeout-minutes: 20
-        run: |
+          set -o pipefail
           app=io.speedshift.chimeburst
-          id=$(xcrun simctl list devices available -j | jq -r '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name|test("iPad Pro 13"))]|last|.udid'); echo $id
-          xcrun simctl boot $id; xcrun simctl bootstatus $id | tail -1; date
-          xcrun simctl install $id $(ls -d dd/Build/Products/*-iphonesimulator/Chimeburst.app | head -1)
-          go() { xcrun simctl terminate $id $app >/dev/null 2>&1 || true; SIMCTL_CHILD_AUTOPLAY=$2 SIMCTL_CHILD_SHAPES="$3" xcrun simctl launch --stdout=$PWD/shots/$1.txt $id $app -furthest $4 >/dev/null; }
-          snap() { xcrun simctl io $id screenshot --type=png shots/$1.png >/dev/null 2>&1; }
-          S="closed,466,678,0,0,0,0 closedside,678,466,0,0,0,0 open,669,951,0,0,0,0 openside,951,669,0,0,0,0 laptop,669,951,0,0,0,0,h book,951,669,0,0,0,0,v half,475,669,0,0,0,0"
-          for s in $S; do n=${s%%,*}; go s-$n-welcome "" $s 24; sleep 5; snap s-$n-welcome; go s-$n-play 1 $s 9; sleep 7; snap s-$n-play; go s-$n-lost lose $s 9; sleep 12; snap s-$n-lost; done
-          for l in 9 15; do go fold-$l start "open,669,951,0,0,0,0 laptop,669,951,0,0,0,0,h closed,466,678,0,0,0,0 openside,951,669,0,0,0,0 book,951,669,0,0,0,0,v" $l; sleep 17; done
-          xcrun simctl terminate $id $app; ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i chime || echo "no crash reports"
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name=="iPhone 18 Pro")]|last|.udid')
+          echo "device $id"; xcrun simctl boot "$id" &
+          xcodebuild build -project Chimeburst.xcodeproj -scheme Chimeburst -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error|\*\*"
+          wait; xcrun simctl bootstatus "$id" | tail -1
+          xcrun simctl install "$id" "$(ls -d dd/Build/Products/*-iphonesimulator/Chimeburst.app | head -1)"
+          mkdir -p shots
+          snap() { xcrun simctl io "$id" screenshot --type=png raw.png >/dev/null 2>&1 && sips -Z 1300 -s format jpeg -s formatOptions 80 raw.png --out "shots/$1.jpg" >/dev/null; }
+          for n in 101 111 121 131 143 150 291 510; do
+            xcrun simctl terminate "$id" $app >/dev/null 2>&1 || true
+            m=1; [ $n = 121 ] && m=jam
+            SIMCTL_CHILD_AUTOPLAY=$m xcrun simctl launch "$id" $app -furthest $n
+            sleep 2.5
+            for k in $(seq -w 1 22); do snap "$n-$k"; sleep 0.3; done
+          done
+          ls shots | wc -l; ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i chime || echo "no crash reports"
       - name: Put them on a branch of their own
         if: always()
         run: |
-          for f in duo/*.png; do [ -f "$f" ] && cp "$f" shots/ ; done; ls shots
           cd shots && git init -q -b x
           git -c user.name=ci -c user.email=ci@users.noreply.github.com add .
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Simulator pictures"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "x:$OUT_BRANCH-${{ matrix.kind }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "x:store/icon-out"

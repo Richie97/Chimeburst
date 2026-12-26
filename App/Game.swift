@@ -10,6 +10,8 @@ final class Game: ObservableObject {
     @Published private(set) var screen = Screen.welcome
     @Published private(set) var count = 0
     @Published private(set) var claps = 0
+    /// Rings still to break in this level.
+    @Published private(set) var rings = 1
     /// Whole seconds left in a rush.
     @Published private(set) var seconds = 0
     @Published private(set) var notice = Notice()
@@ -53,8 +55,6 @@ final class Game: ObservableObject {
     private let sound = SoundEngine()
     private let haptics = HapticEngine()
     private var cardDelay: Float?
-    var probeStage = ""
-    var presses = ""
     /// Seconds the round still waits, while the phone is being folded.
     private var hold: Float = 0
     private var demoWait: Float = 0
@@ -105,6 +105,7 @@ final class Game: ObservableObject {
         hold = 0
         count = simulation.count
         claps = simulation.claps
+        rings = simulation.ringsLeft
         seconds = Int(level.seconds)
         screen = .playing
         show(Notice.opening(number, level))
@@ -123,7 +124,6 @@ final class Game: ObservableObject {
 
     func press(at angle: Float) {
         guard screen == .playing, hold <= 0 else { return }
-        presses += " \(angle)"
         if simulation.press(at: angle) { finger = angle }
     }
 
@@ -140,13 +140,10 @@ final class Game: ObservableObject {
             hold -= min(passed, 0.05)
             return
         }
-        if ProcessInfo.processInfo.environment["AUTOPLAY"] == "start" {
-            if screen == .welcome { play() }
-        } else if ProcessInfo.processInfo.environment["AUTOPLAY"] == "lose" {
-            if screen == .welcome { play() } else if screen == .playing && simulation.time > 1 { simulation.press(at: .pi / 2) }
-        } else if ProcessInfo.processInfo.environment["AUTOPLAY"] != nil {
+        if let mode = ProcessInfo.processInfo.environment["AUTOPLAY"] {
             if screen != .playing { shot += passed; if shot > 1.5 { shot = 0; play() } }
-            else if simulation.phase != .closing && simulation.sinceClap > 1.6 && simulation.time > 1.6 { press(at: target()) }
+            else if simulation.phase != .closing && simulation.sinceClap > 1.6 && simulation.time > 1.6 { press(at: target(mode)) }
+            else if mode == "jam" && simulation.used < 3 && simulation.phase == .closing { steer(to: target(mode)) }
         } else if screen == .welcome { demonstrate(passed) }
         leftover += min(passed, 0.05)
         while leftover >= Simulation.stepLength {
@@ -202,7 +199,7 @@ final class Game: ObservableObject {
             finger = nil
             claps = simulation.claps
             if clap.jammed {
-                show("Jammed")
+                show(clap.split ? "The stone split" : "Jammed")
             } else if let gift = clap.gifts.first {
                 show(clap.gifts.count > 1 ? clap.gifts.map(\.name).joined(separator: " + ") : gift.name)
             } else if clap.caught == 0 {
@@ -212,6 +209,10 @@ final class Game: ObservableObject {
             } else {
                 notice = Notice(id: notice.id + 1)
             }
+        case .shell:
+            claps = simulation.claps
+            rings = simulation.ringsLeft
+            show(rings == 1 ? "Last ring" : "\(rings) rings to go")
         case .burst:
             cardDelay = 2.2
         case .lost:
@@ -241,7 +242,8 @@ final class Game: ObservableObject {
     }
 
     private var shot: Float = 0
-    private func target() -> Float {
+    private func target(_ mode: String) -> Float {
+        for i in 0..<simulation.total where mode == "jam" && simulation.used < 3 && simulation.beads[i].isStone { return atan2(simulation.beads[i].y, simulation.beads[i].x) }
         for i in 0..<simulation.total where simulation.beads[i].gift != nil && simulation.beads[i].gift != .comet {
             let a = atan2(simulation.beads[i].y, simulation.beads[i].x)
             if !(0..<simulation.total).contains(where: { simulation.beads[$0].isStone && abs(wrapped(atan2(simulation.beads[$0].y, simulation.beads[$0].x) - a)) < 0.6 }) { return a }
