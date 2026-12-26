@@ -93,10 +93,10 @@ public enum Journey {
 
     // MARK: After the summit
 
-    /// How far the climb has come: 0 at the summit, 1 fifty levels later, and one more each time the way from there
-    /// has about doubled. It stops near level 4,600, while a very good player can still win without help.
+    /// How far the climb has come. It starts with a small step up, is steep at first and gets gentler: about 1 at
+    /// level 130, 2 at 230, 3 at 430 and 4 at 830. It stops near level 4,500, where good play still wins.
     static func climb(_ number: Int) -> Double {
-        number <= summit ? 0 : min(6.5, log2(1 + Double(number - summit) / 50))
+        number <= summit ? 0 : min(6.5, log2(1.4 + Double(number - summit) / 50))
     }
 
     /// A level after the summit. The next four worlds each bring a rule never seen before, and later ones mix them all.
@@ -148,6 +148,7 @@ public enum Journey {
 
         let slack = 0.35 - 0.4 * climb + (unit() - 0.5) * 0.4
         var cost = 0.2 + 0.5 * Double(level.stones)
+        if level.hunt > 0 { cost -= 0.3 } // stones that gather block less of the ring
         if level.crack > 0 { cost += 0.25 }
         if level.weight > 0 { cost -= 0.45 }
         level.start = 8 + whole(below: 7)
