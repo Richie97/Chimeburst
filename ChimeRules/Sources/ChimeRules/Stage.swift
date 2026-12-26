@@ -23,8 +23,10 @@ public struct Stage: Equatable, Sendable {
     public let hub: CGPoint
     /// Points in one game unit.
     public let scale: CGFloat
-    /// Where the claps, the count, the words and the card go.
+    /// Where the claps, the count and the words go during a level.
     public let panel: CGRect
+    /// Where the card goes between levels. It may cover part of the ring, but it's never too narrow to read.
+    public let card: CGRect
     /// True when the words have a side of the window to themselves, so nothing covers the ring.
     public let isSplit: Bool
 
@@ -35,6 +37,8 @@ public struct Stage: Equatable, Sendable {
     /// Kept free above the ring for the claps and the count, and below it for a line of words.
     static let above: CGFloat = 150, below: CGFloat = 100
     static let margin: CGFloat = 20
+    /// The narrowest side of the window that a card fits in.
+    static let cardWidth: CGFloat = 380
 
     /// `crease` is the fold while the phone is half open, and nil when it's flat or closed.
     public init(window: CGSize, edges: Edges = Edges(), crease: CGRect? = nil) {
@@ -50,6 +54,7 @@ public struct Stage: Equatable, Sendable {
             hub = CGPoint(x: ring.midX, y: ring.midY)
             scale = min(ring.width / Stage.ringWidth, ring.height / Stage.ringHeight)
             panel = Stage.inset(words.intersection(safe))
+            card = panel
         } else if window.width > window.height * 1.1 {
             isSplit = true
             let column = min(360, max(230, safe.width * 0.36))
@@ -57,14 +62,17 @@ public struct Stage: Equatable, Sendable {
             hub = CGPoint(x: ring.midX, y: ring.midY)
             scale = min(ring.width / Stage.ringWidth, ring.height / Stage.ringHeight)
             panel = Stage.inset(CGRect(x: safe.minX, y: safe.minY, width: column, height: safe.height))
+            card = Stage.inset(CGRect(x: safe.minX, y: safe.minY, width: min(safe.width, max(column, Stage.cardWidth)), height: safe.height))
         } else {
             isSplit = false
             let top = safe.minY + Stage.above, bottom = safe.maxY - Stage.below
             // On a tall phone the ring sits in the middle. A shorter window moves and shrinks it to clear the words.
-            scale = max(0.1, min(window.width / Stage.ringWidth, window.height / 600, (bottom - top) / Stage.ringWidth))
+            // Closed, iPhone Duo keeps a strip free down one side, so the ring lines up with the words beside it.
+            scale = max(0.1, min(safe.width / Stage.ringWidth, window.height / 600, (bottom - top) / Stage.ringWidth))
             let reach = Stage.ringWidth / 2 * scale
-            hub = CGPoint(x: all.midX, y: max(top + reach, min(bottom - reach, all.midY)))
+            hub = CGPoint(x: safe.midX, y: max(top + reach, min(bottom - reach, all.midY)))
             panel = Stage.inset(safe)
+            card = panel
         }
     }
 

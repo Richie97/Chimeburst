@@ -63,9 +63,10 @@ struct ContentView: View {
                     .padding(fake ? EdgeInsets(top: -edges.top, leading: -edges.leading, bottom: -edges.bottom, trailing: -edges.trailing) : EdgeInsets())
                     .ignoresSafeArea()
                     .accessibilityLabel("Game area. Touch a direction and the two arms clap there.")
-                words(clearOfMute: !stage.isSplit)
-                    .frame(width: stage.panel.width, height: stage.panel.height)
-                    .offset(x: stage.panel.minX - edges.leading, y: stage.panel.minY - edges.top)
+                let place = game.screen == .playing ? stage.panel : stage.card
+                words(on: stage)
+                    .frame(width: place.width, height: place.height)
+                    .offset(x: place.minX - edges.leading, y: place.minY - edges.top)
                     .animation(.smooth(duration: 0.35), value: stage)
                 muteButton
                     .frame(height: 50)
@@ -92,16 +93,15 @@ struct ContentView: View {
             .offsetBy(dx: proxy.safeAreaInsets.leading, dy: proxy.safeAreaInsets.top)
     }
 
-    private func words(clearOfMute: Bool) -> some View {
+    private func words(on stage: Stage) -> some View {
         VStack(spacing: 6) {
-            status
-                .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50, alignment: .leading)
-                .padding(.trailing, clearOfMute ? 54 : 0)
             if game.screen == .playing {
+                status(on: stage)
                 counter
                 Spacer()
                 NoticeLine(notice: game.notice, gold: gold)
             } else {
+                if !stage.isSplit { status(on: stage) }
                 // The card needs most of a short panel. The count goes first, and then the card scrolls.
                 ViewThatFits(in: .vertical) {
                     VStack(spacing: 6) {
@@ -121,7 +121,13 @@ struct ContentView: View {
 
     // MARK: The top of the screen
 
-    @ViewBuilder private var status: some View {
+    private func status(on stage: Stage) -> some View {
+        clapsOrClock
+            .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50, alignment: .leading)
+            .padding(.trailing, stage.isSplit ? 0 : 54)
+    }
+
+    @ViewBuilder private var clapsOrClock: some View {
         if game.screen != .welcome {
             if game.level.isRush {
                 Label("\(game.seconds)", systemImage: "timer")

@@ -9,7 +9,7 @@ env:
   PICK: '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name==$n)]|last|.udid'
 jobs:
   shots:
-    strategy: { fail-fast: false, matrix: { kind: [duo, shapes, runtime] } }
+    strategy: { fail-fast: false, matrix: { kind: [poses, fold] } }
     runs-on: xcode-27
     timeout-minutes: 75
     steps:
@@ -18,10 +18,10 @@ jobs:
         timeout-minutes: 6
         run: mkdir -p shots; date; xcodebuild -downloadComponent MetalToolchain; date
       - name: Newer Duo
-        if: matrix.kind == 'runtime'
+        if: true
         timeout-minutes: 22
         run: |
-          df -h / /System/Volumes/Data | cat; xcrun simctl runtime list | head -30; xcodebuild -help | grep -i -A2 "download" | head -40
+          df -h / /System/Volumes/Data | cat; xcrun simctl runtime list | head -30; true
           xcodebuild -downloadPlatform iOS 2>&1 | tail -5 || true; date
           xcrun simctl list devices available | grep -E "^--|Duo"; xcrun simctl list runtimes
       - name: Build
@@ -33,11 +33,11 @@ jobs:
           xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath dd > shots/build.txt 2>&1 || { grep -A6 "error:" shots/build.txt | head -40; exit 1; }
           date
       - name: Duo
-        if: matrix.kind != 'shapes'
+        if: true
         timeout-minutes: 22
         run: |
-          mkdir -p duo; want=iOS-27-2; only=(-only-testing:DuoTests/DuoTests/testAsItStarts)
-          if [ ${{ matrix.kind }} = runtime ]; then want=iOS-27-3; only=(-skip-testing:DuoTests/DuoTests/testAsItStarts); fi
+          mkdir -p duo; want=iOS-27-3
+          if [ ${{ matrix.kind }} = poses ]; then only=(-only-testing:DuoTests/DuoTests/testPoses); else only=(-only-testing:DuoTests/DuoTests/testCards -only-testing:DuoTests/DuoTests/testFoldsMidLevel); fi
           ID=$(xcrun simctl list devices available -j | jq -r --arg w $want '[.devices|to_entries[]|select(.key|contains($w))|.value[]|select(.name=="iPhone Duo")]|last|.udid // empty')
           [ -n "$ID" ] || { echo "no $want Duo"; exit 1; }
           xcrun simctl boot $ID; xcrun simctl bootstatus "$ID" | tail -2; date; xcrun simctl io $ID enumerate | head -60

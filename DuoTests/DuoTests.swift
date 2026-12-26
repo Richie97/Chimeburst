@@ -8,11 +8,8 @@ final class DuoTests: XCTestCase {
     func snap(_ name: String) {
         let probe = app.staticTexts["probe"]
         print("PROBE \(name) | hinge \(String(describing: XCUIDevice.shared.hinge?.angle)) | \(probe.exists ? probe.label : "none")")
-        for (i, screen) in XCUIScreen.screens.enumerated() {
-            let png = screen.screenshot().pngRepresentation
-            print("SHOT \(name)-\(i) \(png.count)")
-            try? png.write(to: URL(fileURLWithPath: "\(out)/\(name)-s\(i).png"))
-        }
+        let png = XCUIScreen.screens[0].screenshot().pngRepresentation
+        try? png.write(to: URL(fileURLWithPath: "\(out)/\(name).png"))
     }
 
     /// The Duo as the simulator starts it, both ways up.
@@ -45,7 +42,7 @@ final class DuoTests: XCTestCase {
                 sleep(2)
                 app.launch()
                 sleep(3)
-                snap("\(pose)-\(turn)-play")
+                for k in 1...4 { snap("\(pose)-\(turn)-play\(k)"); usleep(900_000) }
             }
         }
         app.launchEnvironment["AUTOPLAY"] = nil

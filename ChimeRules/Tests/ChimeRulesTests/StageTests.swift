@@ -38,14 +38,30 @@ final class StageTests: XCTestCase {
         }
     }
 
+    /// iPhone Duo as iOS 27.3 reports it, closed on its side: the card is as wide as on a small iPhone.
+    func testCardIsReadableOnAShortScreen() {
+        let stage = Stage(window: CGSize(width: 678, height: 466), edges: .init(left: 84, bottom: 34))
+        XCTAssertTrue(stage.isSplit)
+        XCTAssertGreaterThanOrEqual(stage.card.width, 335)
+        XCTAssertGreaterThanOrEqual(stage.card.height, 400)
+        XCTAssertGreaterThanOrEqual(stage.card.minX, 84)
+    }
+
+    /// Closed and upright, the ring lines up with the words, and both leave the strip with the camera free.
+    func testRingLinesUpWithTheWords() {
+        let stage = Stage(window: CGSize(width: 466, height: 678), edges: .init(bottom: 34, right: 84))
+        XCTAssertEqual(stage.hub.x, stage.panel.midX, accuracy: 0.001)
+        XCTAssertLessThanOrEqual(ring(stage).maxX, 382.5)
+    }
+
     /// Half open, neither the ring nor the words cross the fold.
     func testNothingCrossesTheFold() {
-        let book = CGRect(x: 465, y: 0, width: 21, height: 669)
+        let book = CGRect(x: 455.5, y: 0, width: 40, height: 669)
         let side = Stage(window: CGSize(width: 951, height: 669), crease: book)
         XCTAssertGreaterThanOrEqual(ring(side).minX, book.maxX - 0.5)
         XCTAssertLessThanOrEqual(side.panel.maxX, book.minX)
 
-        let laptop = CGRect(x: 0, y: 465, width: 669, height: 21)
+        let laptop = CGRect(x: 0, y: 455.5, width: 669, height: 40)
         let up = Stage(window: CGSize(width: 669, height: 951), crease: laptop)
         XCTAssertGreaterThanOrEqual(ring(up).minY, laptop.maxY - 0.5)
         XCTAssertLessThanOrEqual(up.panel.maxY, laptop.minY)
