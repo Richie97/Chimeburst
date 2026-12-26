@@ -1,0 +1,38 @@
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination id=02705C03-0C87-48E3-9E18-DA670F27CAE9 -derivedDataPath dd -test-timeouts-enabled YES -maximum-test-execution-time-allowance 240
+
+2026-12-26 06:54:08.278 xcodebuild[9087:32992] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 06:54:32.026310+0000 DuoTests-Runner[10116:35736] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-26 06:54:46.627.
+Test Suite 'DuoTests.xctest' started at 2026-12-26 06:54:46.630.
+Test Suite 'DuoTests' started at 2026-12-26 06:54:46.631.
+Test Case '-[DuoTests.DuoTests testPoses]' started.
+    t =     0.02s Start Test at 2026-12-26 06:54:46.648
+    t =     0.87s Set Up
+    t =     0.87s Setting hinge angle to 0.00° (0.00 radians)
+/Users/runner/work/Chimeburst/Chimeburst/DuoTests/DuoTests.swift:25: error: -[DuoTests.DuoTests testPoses] : Failed to set hinge angle: Setting hinge angle is unsupported on this device, ignoring.
+    t =     1.63s Tear Down
+Test Case '-[DuoTests.DuoTests testPoses]' failed (1.730 seconds).
+Test Suite 'DuoTests' failed at 2026-12-26 06:54:48.379.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1.730 (1.748) seconds
+Test Suite 'DuoTests.xctest' failed at 2026-12-26 06:54:48.381.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1.730 (1.750) seconds
+Test Suite 'All tests' failed at 2026-12-26 06:54:48.381.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1.730 (1.754) seconds
+2026-12-26 06:54:48.503 xcodebuild[9087:32992] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 06:54:48.504 xcodebuild[9087:32992] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 06:54:48.505 xcodebuild[9087:32992] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 06:55:21.189 xcodebuild[9087:32992] [MT] IDETestOperationsObserverDebug: 74.896 elapsed -- Testing started completed.
+2026-12-26 06:55:21.190 xcodebuild[9087:32992] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 06:55:21.190 xcodebuild[9087:32992] [MT] IDETestOperationsObserverDebug: 74.896 sec, +74.896 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chimeburst/Chimeburst/dd/Logs/Test/Test-Duo-2026.12.26_06-54-05-+0000.xcresult
+
+Failing tests:
+	DuoTests.testPoses()
+
+** TEST EXECUTE FAILED **
+
+Testing started
