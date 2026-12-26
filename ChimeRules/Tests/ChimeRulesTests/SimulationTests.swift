@@ -310,13 +310,13 @@ final class SimulationTests: XCTestCase {
     }
 
     func testBeadsThatAreMissedBurnOut() {
-        var level = Level(goal: 2000, claps: 9, start: 60)
+        var level = Level(goal: 20_000, claps: 7, start: 60)
         level.burnout = 2
         let game = Simulation(level: level, seed: 3)
         let first = clap(game, at: { 1 })
         XCTAssertEqual((0..<game.total).filter { game.beads[$0].missed == 1 }.count, 60 - first.caught)
         var burned = 0
-        while game.claps > 0 {
+        while game.claps > 0 && game.state == .playing {
             let before = game.count
             let result = clap(game, at: { 1 })
             XCTAssertEqual(game.count, before + result.made)

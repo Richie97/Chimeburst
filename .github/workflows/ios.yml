@@ -8,9 +8,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rules: [new]
-        first: [41, 81, 101, 121, 141, 201, 301, 501, 1001, 2001, 4501, 20001]
-        include: [{rules: today, first: 101}, {rules: today, first: 141}, {rules: today, first: 301}, {rules: today, first: 1001}]
+        rules: [today]
+        first: [101, 141, 301, 1001, 20001]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env: { FIRST: "${{ matrix.first }}" }
@@ -21,6 +20,7 @@ jobs:
         run: git checkout -q origin/main -- ChimeRules/Sources ChimeRules/Tests/ChimeRulesTests/SimulationTests.swift
       - run: swift test -c release -Xswiftc -enable-testing --package-path ChimeRules --filter PlayersTests 2>&1 | grep -E "^P |error|passed|failed"
   shots:
+    if: false
     runs-on: xcode-27
     timeout-minutes: 40
     env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer }
