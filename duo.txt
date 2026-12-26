@@ -1,0 +1,138 @@
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination id=F852F897-E237-4900-A00E-504F5C61EED1 -derivedDataPath dd "-only-testing:DuoTests/DuoTests/testAsItStarts" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 900
+
+2026-12-26 08:18:59.499452+0000 DuoTests-Runner[5387:21547] [Default] Running tests...
+objc[5387]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.i4etGQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107ae8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.i4etGQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107a9c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-26 08:19:10.015.
+Test Suite 'DuoTests.xctest' started at 2026-12-26 08:19:10.016.
+Test Suite 'DuoTests' started at 2026-12-26 08:19:10.016.
+Test Case '-[DuoTests.DuoTests testAsItStarts]' started.
+    t =     0.01s Start Test at 2026-12-26 08:19:10.026
+    t =     1.18s Set Up
+    t =     1.18s Setting device orientation to Portrait
+    t =     1.22s     Device orientation changed to Portrait
+    t =     1.30s     Wait for com.apple.springboard to idle
+    t =     3.52s Open io.speedshift.chimeburst
+2026-12-26 08:19:14.973 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:19:14.973 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.53s     Launch io.speedshift.chimeburst
+    t =     9.95s         Setting up automation session
+    t =    16.44s         Wait for io.speedshift.chimeburst to idle
+    t =    22.47s Checking existence of `"probe" StaticText`
+    t =    22.76s Find the "probe" StaticText
+PROBE flat-up-welcome | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state welcome level 24 claps 0 count 0 left 0.0 ran 4.2250214 at 1798273172.738268 presses stage 
+    t =    23.20s Open io.speedshift.chimeburst
+    t =    23.20s     Launch io.speedshift.chimeburst
+    t =    23.20s         Terminate io.speedshift.chimeburst:5883
+2026-12-26 08:19:34.284 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:19:34.284 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    25.35s         Setting up automation session
+    t =    31.42s         Wait for io.speedshift.chimeburst to idle
+    t =    37.32s Checking existence of `"probe" StaticText`
+<unknown>:0: warning: -[DuoTests.DuoTests testAsItStarts] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    37.54s Find the "probe" StaticText
+PROBE flat-up-9-1 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 9 claps 6 count 13 left 0.0 ran 2.5666726 at 1798273187.496776 presses -2.4364016 stage 
+    t =    39.18s Checking existence of `"probe" StaticText`
+    t =    40.13s Find the "probe" StaticText
+PROBE flat-up-9-2 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 9 claps 5 count 70 left 0.0 ran 4.3166866 at 1798273190.0894327 presses -2.4364016 4.450589 stage 
+    t =    41.86s Checking existence of `"probe" StaticText`
+    t =    42.01s Find the "probe" StaticText
+PROBE flat-up-9-3 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 9 claps 4 count 186 left 0.0 ran 6.183325 at 1798273191.9730453 presses -2.4364016 4.450589 stage 
+    t =    43.41s Checking existence of `"probe" StaticText`
+    t =    43.62s Find the "probe" StaticText
+PROBE flat-up-9-4 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 9 claps 4 count 186 left 0.0 ran 7.883299 at 1798273193.6730456 presses -2.4364016 4.450589 0.2617994 stage 
+    t =    45.43s Open io.speedshift.chimeburst
+    t =    45.43s     Launch io.speedshift.chimeburst
+    t =    45.44s         Terminate io.speedshift.chimeburst:5998
+2026-12-26 08:19:57.613 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:19:57.613 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    48.45s         Setting up automation session
+    t =    55.39s         Wait for io.speedshift.chimeburst to idle
+    t =    61.50s Checking existence of `"probe" StaticText`
+    t =    61.61s Find the "probe" StaticText
+PROBE flat-up-45-1 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 45 claps 0 count 57 left 7.516674 ran 2.9583445 at 1798273211.560192 presses 1.5707963 stage 
+    t =    63.08s Checking existence of `"probe" StaticText`
+    t =    63.13s Find the "probe" StaticText
+PROBE flat-up-45-2 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 45 claps 0 count 57 left 5.866699 ran 4.608349 at 1798273213.173689 presses 1.5707963 1.5707963 stage 
+    t =    64.66s Checking existence of `"probe" StaticText`
+    t =    64.85s Find the "probe" StaticText
+PROBE flat-up-45-3 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 45 claps 0 count 213 left 4.1750584 ran 6.2999897 at 1798273214.874102 presses 1.5707963 1.5707963 stage 
+    t =    66.35s Checking existence of `"probe" StaticText`
+    t =    66.40s Find the "probe" StaticText
+PROBE flat-up-45-4 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 45 claps 0 count 483 left 2.6250427 ran 7.849966 at 1798273216.406856 presses 1.5707963 1.5707963 2.3561945 stage 
+    t =    67.84s Setting device orientation to Landscape Left
+    t =    67.89s     Device orientation changed to Landscape Left
+    t =    67.91s     Wait for io.speedshift.chimeburst to idle
+    t =    69.94s Open io.speedshift.chimeburst
+    t =    69.94s     Launch io.speedshift.chimeburst
+    t =    69.94s         Terminate io.speedshift.chimeburst:6652
+2026-12-26 08:20:21.034 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:20:21.034 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    71.30s         Interface orientation changed to Landscape Right
+    t =    71.90s         Setting up automation session
+    t =    77.77s         Wait for io.speedshift.chimeburst to idle
+    t =    78.53s             Interface orientation changed to Portrait
+    t =    82.55s Checking existence of `"probe" StaticText`
+    t =    82.70s Find the "probe" StaticText
+PROBE flat-side-welcome | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state welcome level 24 claps 0 count 0 left 0.0 ran 4.1166897 at 1798273232.6666908 presses stage 
+    t =    83.05s Open io.speedshift.chimeburst
+    t =    83.06s     Launch io.speedshift.chimeburst
+    t =    83.06s         Terminate io.speedshift.chimeburst:6979
+2026-12-26 08:20:34.132 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:20:34.132 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    84.31s         Interface orientation changed to Landscape Right
+    t =    85.02s         Setting up automation session
+    t =    90.24s         Wait for io.speedshift.chimeburst to idle
+    t =    91.04s             Interface orientation changed to Portrait
+    t =    96.11s Checking existence of `"probe" StaticText`
+    t =    96.19s Find the "probe" StaticText
+PROBE flat-side-9-1 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 9 claps 5 count 70 left 0.0 ran 2.950011 at 1798273246.158453 presses -1.0208582 stage 
+    t =    97.58s Checking existence of `"probe" StaticText`
+    t =    97.62s Find the "probe" StaticText
+PROBE flat-side-9-2 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 9 claps 5 count 70 left 0.0 ran 4.3833523 at 1798273247.5584533 presses -1.0208582 0.21244499 stage 
+    t =    98.99s Checking existence of `"probe" StaticText`
+    t =    99.01s Find the "probe" StaticText
+PROBE flat-side-9-3 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 9 claps 5 count 179 left 0.0 ran 5.7749977 at 1798273248.956293 presses -1.0208582 0.21244499 stage 
+    t =   100.36s Checking existence of `"probe" StaticText`
+    t =   100.39s Find the "probe" StaticText
+PROBE flat-side-9-4 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 9 claps 5 count 179 left 0.0 ran 7.166643 at 1798273250.3562934 presses -1.0208582 0.21244499 1.3089968 stage 
+    t =   101.79s Open io.speedshift.chimeburst
+    t =   101.79s     Launch io.speedshift.chimeburst
+    t =   101.80s         Terminate io.speedshift.chimeburst:7326
+2026-12-26 08:20:52.848 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 08:20:52.848 xcodebuild[3939:17718] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   103.04s         Interface orientation changed to Landscape Right
+    t =   103.70s         Setting up automation session
+    t =   111.56s         Wait for io.speedshift.chimeburst to idle
+    t =   112.85s             Interface orientation changed to Portrait
+    t =   117.88s Checking existence of `"probe" StaticText`
+    t =   117.99s Find the "probe" StaticText
+PROBE flat-side-45-1 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 45 claps 0 count 57 left 7.641672 ran 2.8500097 at 1798273267.9397001 presses 1.5031474 stage 
+    t =   119.40s Checking existence of `"probe" StaticText`
+    t =   119.47s Find the "probe" StaticText
+PROBE flat-side-45-2 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 45 claps 0 count 57 left 6.058363 ran 4.4333515 at 1798273269.4906862 presses 1.5031474 -1.0693724 stage 
+    t =   120.90s Checking existence of `"probe" StaticText`
+    t =   120.96s Find the "probe" StaticText
+PROBE flat-side-45-3 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 45 claps 0 count 80 left 7.650051 ran 5.8416634 at 1798273270.891058 presses 1.5031474 -1.0693724 stage 
+    t =   122.36s Checking existence of `"probe" StaticText`
+    t =   122.40s Find the "probe" StaticText
+PROBE flat-side-45-4 | hinge nil | safe (402.0, 778.0) insets t62.0 l0.0 b34.0 r0.0 state playing level 45 claps 0 count 240 left 6.2167397 ran 7.274975 at 1798273272.3241053 presses 1.5031474 -1.0693724 1.5707963 stage 
+    t =   123.78s Tear Down
+Test Case '-[DuoTests.DuoTests testAsItStarts]' passed (125.441 seconds).
+Test Suite 'DuoTests' passed at 2026-12-26 08:21:15.466.
+	 Executed 1 test, with 0 failures (0 unexpected) in 125.441 (125.450) seconds
+Test Suite 'DuoTests.xctest' passed at 2026-12-26 08:21:15.467.
+	 Executed 1 test, with 0 failures (0 unexpected) in 125.441 (125.451) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 08:21:15.468.
+	 Executed 1 test, with 0 failures (0 unexpected) in 125.441 (125.453) seconds
+2026-12-26 08:22:15.745 xcodebuild[3939:17718] [MT] IDETestOperationsObserverDebug: 219.955 elapsed -- Testing started completed.
+2026-12-26 08:22:15.745 xcodebuild[3939:17718] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 08:22:15.745 xcodebuild[3939:17718] [MT] IDETestOperationsObserverDebug: 219.955 sec, +219.955 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chimeburst/Chimeburst/dd/Logs/Test/Test-Duo-2026.12.26_08-18-31-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
