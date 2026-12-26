@@ -30,6 +30,21 @@ final class DuoTests: XCTestCase {
         }
     }
 
+    func testStoreClosed() throws { try store("closed", 0) }
+    func testStoreOpen() throws { try store("open", CGFloat.pi) }
+    func store(_ pose: String, _ angle: CGFloat) throws {
+        let hinge = try XCTUnwrap(XCUIDevice.shared.hinge)
+        hinge.angle = angle
+        XCUIDevice.shared.orientation = .portrait
+        sleep(4)
+        app.launchEnvironment["AUTOPLAY"] = "1"
+        for level in ["9", "45", "75", "20", "15"] {
+            app.launchArguments = ["-furthest", level]
+            app.launch(); sleep(5)
+            for k in 1...12 { snap("\(pose)-\(level)-\(k)") }
+        }
+    }
+
     func testPoses() throws {
         continueAfterFailure = true
         let hinge = try XCTUnwrap(XCUIDevice.shared.hinge)
