@@ -1,54 +1,66 @@
-# Temporary: plays the Xcode 27.3 build in iOS 27 simulators and takes pictures. Not for merging.
+# Temporary: plays the build in iOS 27 simulators and takes pictures. Not for merging.
 name: Look on iOS 27
 on: { push: { branches: ["store/captures", "store/icon-check"] } }
 permissions: { contents: write }
 concurrency: { group: "look-${{ github.ref }}", cancel-in-progress: true }
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+  OUT_BRANCH: ${{ github.ref_name == 'store/captures' && 'store/captures-out' || 'store/icon-out' }}
+  PICK: '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name==$n)]|last|.udid'
 jobs:
   shots:
+    strategy: { fail-fast: false, matrix: { kind: [phones, duo] } }
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-      - name: Build and take pictures
-        shell: bash
+      - name: Metal
+        timeout-minutes: 6
+        run: mkdir -p shots; date; xcodebuild -downloadComponent MetalToolchain; date
+      - name: Build
+        timeout-minutes: 9
         run: |
-          app=io.speedshift.chimeburst; mkdir -p shots
-          time xcodebuild -downloadComponent MetalToolchain
-          xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|iPhone"
-          pick() { xcrun simctl list devices available -j | jq -r --arg n "$1" '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name==$n)]|last|.udid'; }
-          first=$(pick "iPhone 18 Pro")
-          xcodebuild build -project Chimeburst.xcodeproj -scheme Chimeburst -destination "id=$first" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { tail -40 build.log; exit 1; }
-          grep -E "warning:|\*\*" build.log | sort -u | head -20
-          command -v xcodegen >/dev/null || brew install -q xcodegen
-          xcodegen -q -s duo.yml
-          mkdir -p duo; duo=$(pick "iPhone Duo"); echo "duo $duo"
-          TEST_RUNNER_OUT="$PWD/duo" xcodebuild test -project Duo.xcodeproj -scheme Duo -destination "id=$duo" -derivedDataPath dd2 > duo.log 2>&1 || true
-          grep -E "PROBE|SHOT|error:|failed|passed|Executed|XCUI.*(rror|ail)" duo.log | cut -c1-900 | head -80; tail -5 duo.log
-          ls -la duo
-          for f in duo/*.png; do sips -Z 1400 -s format jpeg -s formatOptions 80 "$f" --out "shots/duo-$(basename "$f" .png).jpg" >/dev/null || true; done
+          date
+          if [ ${{ matrix.kind }} = phones ]; then id=$(xcrun simctl list devices available -j | jq -r --arg n "iPhone 18 Pro" "$PICK")
+            xcodebuild build -project Chimeburst.xcodeproj -scheme Chimeburst -destination "id=$id" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
+          else id=$(xcrun simctl list devices available -j | jq -r --arg n "iPhone Duo" "$PICK"); echo "ID=$id" >> $GITHUB_ENV; xcrun simctl boot "$id" &
+            command -v xcodegen >/dev/null || brew install -q xcodegen
+            xcodegen -q -s duo.yml
+            xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "id=$id" -derivedDataPath dd > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
+          fi
+          date; grep -E "warning:|\*\*" shots/build.txt | sort -u | head -20
+      - name: Duo
+        if: matrix.kind == 'duo'
+        timeout-minutes: 14
+        run: |
+          mkdir -p duo; xcrun simctl bootstatus "$ID" | tail -2; date
+          export TEST_RUNNER_OUT="$PWD/duo"
+          xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination "id=$ID" -derivedDataPath dd -test-timeouts-enabled YES -maximum-test-execution-time-allowance 240 2>&1 | tee shots/duo.txt | grep --line-buffered -E "PROBE|SHOT|HIT|error:|failed|passed|Executed" | cut -c1-900
+      - name: Phones
+        if: matrix.kind == 'phones'
+        timeout-minutes: 12
+        run: |
+          app=io.speedshift.chimeburst
           for d in "iPhone 18 Pro" "iPhone 17e"; do
-            id=$(pick "$d"); t=$(echo "$d" | tr ' ' '-'); echo "== $d $id"
-            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" >/dev/null
-            xcrun simctl install "$id" dd/Build/Products/Release-iphonesimulator/Chimeburst.app
+            id=$(xcrun simctl list devices available -j | jq -r --arg n "$d" "$PICK"); t=$(echo "$d" | tr ' ' '-'); echo "== $d $id"; date
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" >/dev/null; date
+            xcrun simctl install "$id" $(ls -d dd/Build/Products/*-iphonesimulator/Chimeburst.app | head -1)
             snap() { xcrun simctl io "$id" screenshot --type=png raw.png >/dev/null 2>&1 && sips -s format jpeg -s formatOptions 85 raw.png --out "shots/$t-$1.jpg" >/dev/null; }
             xcrun simctl launch "$id" $app -furthest 24; sleep 8; snap welcome
             for n in 9 45; do
               xcrun simctl terminate "$id" $app || true
               SIMCTL_CHILD_AUTOPLAY=1 xcrun simctl launch "$id" $app -furthest $n; sleep 3
-              for k in 1 2 3 4 5 6; do snap "$n-$k"; sleep 1; done
+              for k in 1 2 3 4; do snap "$n-$k"; sleep 1; done
             done
             xcrun simctl spawn "$id" launchctl list | grep -i chimeburst || echo "NOT RUNNING on $d"
             xcrun simctl shutdown "$id"
           done
           ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i chime || echo "no crash reports"
-          ls shots | wc -l
       - name: Put them on a branch of their own
-        env: { OUT_BRANCH: "${{ github.ref_name == 'store/captures' && 'store/captures-out' || 'store/icon-out' }}" }
+        if: always()
         run: |
-          mkdir out && cp shots/*.jpg out/ && cd out
-          git init -q -b $OUT_BRANCH
+          for f in duo/*.png; do [ -f "$f" ] && cp "$f" shots/ ; done; ls shots
+          cd shots && git init -q -b x
           git -c user.name=ci -c user.email=ci@users.noreply.github.com add .
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Simulator pictures"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $OUT_BRANCH
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "x:$OUT_BRANCH-${{ matrix.kind }}"
