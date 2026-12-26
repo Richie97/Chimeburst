@@ -15,6 +15,24 @@ final class DuoTests: XCTestCase {
         }
     }
 
+    /// The Duo as the simulator starts it, both ways up.
+    func testAsItStarts() throws {
+        for (turn, orientation) in [("up", UIDeviceOrientation.portrait), ("side", .landscapeLeft)] {
+            XCUIDevice.shared.orientation = orientation
+            sleep(2)
+            app.launchEnvironment["AUTOPLAY"] = nil
+            app.launchArguments = ["-furthest", "24"]
+            app.launch(); sleep(3)
+            snap("flat-\(turn)-welcome")
+            app.launchEnvironment["AUTOPLAY"] = "1"
+            for level in ["9", "45", "75"] {
+                app.launchArguments = ["-furthest", level]
+                app.launch(); sleep(4)
+                for k in 1...4 { snap("flat-\(turn)-\(level)-\(k)"); sleep(1) }
+            }
+        }
+    }
+
     func testPoses() throws {
         continueAfterFailure = true
         let hinge = try XCTUnwrap(XCUIDevice.shared.hinge)

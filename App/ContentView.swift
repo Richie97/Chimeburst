@@ -8,7 +8,43 @@ struct ContentView: View {
     private let gold = Color(red: 1, green: 0.79, blue: 0.24)
     private let plum = Color(red: 0.17, green: 0.09, blue: 0.2)
 
+    /// Test only: a made-up window with its insets and fold.
+    struct Shape: Equatable {
+        var name = "", size = CGSize.zero, edges = Stage.Edges(), fold: CGRect?
+        /// name,width,height,top,left,bottom,right[,v|h] with the fold 20 points wide in the middle
+        init(_ text: String) {
+            let p = text.split(separator: ",").map(String.init), n = p.map { CGFloat(Double($0) ?? 0) }
+            name = p[0]; size = CGSize(width: n[1], height: n[2]); edges = .init(top: n[3], left: n[4], bottom: n[5], right: n[6])
+            if p.count > 7 { fold = p[7] == "v" ? CGRect(x: size.width / 2 - 10, y: 0, width: 20, height: size.height) : CGRect(x: 0, y: size.height / 2 - 10, width: size.width, height: 20) }
+        }
+        static let all = (ProcessInfo.processInfo.environment["SHAPES"] ?? "").split(separator: " ").map { Shape(String($0)) }
+        static var now: Shape? {
+            all.isEmpty ? nil : all[Int(ProcessInfo.processInfo.systemUptime - start) / 3 % all.count]
+        }
+        static let start = ProcessInfo.processInfo.systemUptime
+    }
+
     var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.1)) { _ in
+            if let shape = Shape.now {
+                let _ = print("STATE \(shape.name) at \(ProcessInfo.processInfo.systemUptime) \(game.screen) level \(game.number) claps \(game.claps) count \(game.count) left \(game.simulation.timeLeft) ran \(game.simulation.time) \(game.probeStage)")
+                let _ = fflush(stdout)
+                let e = shape.edges, stage = Stage(window: shape.size, edges: e, crease: shape.fold)
+                content(EdgeInsets(top: e.top, leading: e.left, bottom: e.bottom, trailing: e.right), shape.size, stage, fake: true)
+                    .padding(EdgeInsets(top: e.top, leading: e.left, bottom: e.bottom, trailing: e.right))
+                    .frame(width: shape.size.width, height: shape.size.height).clipped()
+                    .overlay { if let f = shape.fold { Rectangle().fill(.white.opacity(0.12)).frame(width: f.width, height: f.height) } }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else { real }
+        }
+        .persistentSystemOverlays(.hidden)
+        .foregroundStyle(ink)
+        .fontDesign(.rounded)
+        .background(Color.black)
+        .overlay { GeometryReader { proxy in TimelineView(.periodic(from: .now, by: 0.1)) { now in Text(Self.probe(proxy) + " state \(game.screen) level \(game.number) claps \(game.claps) count \(game.count) left \(game.simulation.timeLeft) ran \(game.simulation.time) at \(now.date.timeIntervalSince1970) stage \(game.probeStage)") }.font(.system(size: 4)).opacity(0.02).accessibilityIdentifier("probe").allowsHitTesting(false) } }
+    }
+
+    private var real: some View {
         GeometryReader { proxy in
             let edges = proxy.safeAreaInsets
             let window = CGSize(width: proxy.size.width + edges.leading + edges.trailing, height: proxy.size.height + edges.top + edges.bottom)
@@ -17,8 +53,14 @@ struct ContentView: View {
                 edges: Stage.Edges(top: edges.top, left: edges.leading, bottom: edges.bottom, right: edges.trailing),
                 crease: crease(in: proxy)
             )
+            content(edges, window, stage, fake: false)
+        }
+    }
+
+    private func content(_ edges: EdgeInsets, _ window: CGSize, _ stage: Stage, fake: Bool) -> some View {
             ZStack(alignment: .topLeading) {
                 GameView(game: game, window: window, stage: stage)
+                    .padding(fake ? EdgeInsets(top: -edges.top, leading: -edges.leading, bottom: -edges.bottom, trailing: -edges.trailing) : EdgeInsets())
                     .ignoresSafeArea()
                     .accessibilityLabel("Game area. Touch a direction and the two arms clap there.")
                 words(clearOfMute: !stage.isSplit)
@@ -30,11 +72,6 @@ struct ContentView: View {
                     .padding(.horizontal, 20)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-        }
-        .foregroundStyle(ink)
-        .fontDesign(.rounded)
-        .background(Color.black)
-        .overlay { GeometryReader { proxy in TimelineView(.periodic(from: .now, by: 0.1)) { now in Text(Self.probe(proxy) + " state \(game.screen) level \(game.number) claps \(game.claps) count \(game.count) left \(game.simulation.timeLeft) ran \(game.simulation.time) at \(now.date.timeIntervalSince1970) stage \(game.probeStage)") }.font(.system(size: 4)).opacity(0.02).accessibilityIdentifier("probe").allowsHitTesting(false) } }
     }
 
     static func probe(_ proxy: GeometryProxy) -> String {

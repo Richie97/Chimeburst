@@ -137,7 +137,11 @@ final class Game: ObservableObject {
             hold -= min(passed, 0.05)
             return
         }
-        if ProcessInfo.processInfo.environment["AUTOPLAY"] != nil {
+        if ProcessInfo.processInfo.environment["AUTOPLAY"] == "start" {
+            if screen == .welcome { play() }
+        } else if ProcessInfo.processInfo.environment["AUTOPLAY"] == "lose" {
+            if screen == .welcome { play() } else if screen == .playing && simulation.time > 1 { simulation.press(at: .pi / 2) }
+        } else if ProcessInfo.processInfo.environment["AUTOPLAY"] != nil {
             if screen != .playing { shot += passed; if shot > 1.5 { shot = 0; play() } }
             else if simulation.phase != .closing && simulation.sinceClap > 1.6 && simulation.time > 1.6 { press(at: target()) }
         } else if screen == .welcome { demonstrate(passed) }

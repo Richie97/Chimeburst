@@ -9,54 +9,54 @@ env:
   PICK: '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name==$n)]|last|.udid'
 jobs:
   shots:
-    strategy: { fail-fast: false, matrix: { kind: [duo] } }
+    strategy: { fail-fast: false, matrix: { kind: [duo, shapes, runtime] } }
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Metal
         timeout-minutes: 6
         run: mkdir -p shots; date; xcodebuild -downloadComponent MetalToolchain; date
+      - name: Newer Duo
+        if: matrix.kind == 'runtime'
+        timeout-minutes: 22
+        run: |
+          df -h / /System/Volumes/Data | cat; xcrun simctl runtime list | head -30; xcodebuild -help | grep -i -A2 "download" | head -40
+          xcodebuild -downloadPlatform iOS 2>&1 | tail -5 || true; date
+          xcrun simctl list devices available | grep -E "^--|Duo"; xcrun simctl list runtimes
       - name: Build
-        timeout-minutes: 12
+        timeout-minutes: 14
         run: |
           date
-          if [ ${{ matrix.kind }} = phones ]; then id=$(xcrun simctl list devices available -j | jq -r --arg n "iPhone 18 Pro" "$PICK")
-            xcodebuild build -project Chimeburst.xcodeproj -scheme Chimeburst -destination "id=$id" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
-          else xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|Duo"
-            id=$(xcrun simctl list devices available -j | jq -r '[.devices|to_entries[]|select(.key|contains("iOS-27-2"))|.value[]|select(.name=="iPhone Duo")]|last|.udid'); echo "ID=$id" >> $GITHUB_ENV; xcrun simctl boot "$id" &
-            command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
-            xcodegen -q -s duo.yml
-            xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath dd > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
-          fi
-          date; grep -E "warning:|\*\*" shots/build.txt | sort -u | head -20
+          command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
+          xcodegen -q -s duo.yml
+          xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath dd > shots/build.txt 2>&1 || { grep -A6 "error:" shots/build.txt | head -40; exit 1; }
+          date
       - name: Duo
-        if: matrix.kind == 'duo'
+        if: matrix.kind != 'shapes'
+        timeout-minutes: 22
+        run: |
+          mkdir -p duo; want=iOS-27-2; only=(-only-testing:DuoTests/DuoTests/testAsItStarts)
+          if [ ${{ matrix.kind }} = runtime ]; then want=iOS-27-3; only=(-skip-testing:DuoTests/DuoTests/testAsItStarts); fi
+          ID=$(xcrun simctl list devices available -j | jq -r --arg w $want '[.devices|to_entries[]|select(.key|contains($w))|.value[]|select(.name=="iPhone Duo")]|last|.udid // empty')
+          [ -n "$ID" ] || { echo "no $want Duo"; exit 1; }
+          xcrun simctl boot $ID; xcrun simctl bootstatus "$ID" | tail -2; date; xcrun simctl io $ID enumerate | head -60
+          export TEST_RUNNER_OUT="$PWD/duo"
+          xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination "id=$ID" -derivedDataPath dd "${only[@]}" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 400 2>&1 | tee shots/duo.txt | grep --line-buffered -E "PROBE|SHOT|HIT|error:|failed|passed|Executed" | cut -c1-900
+      - name: Shapes
+        if: matrix.kind == 'shapes'
         timeout-minutes: 20
         run: |
-          mkdir -p duo; xcrun simctl bootstatus "$ID" | tail -2; date
-          export TEST_RUNNER_OUT="$PWD/duo"
-          xcodebuild test-without-building -project Duo.xcodeproj -scheme Duo -destination "id=$ID" -derivedDataPath dd -test-timeouts-enabled YES -maximum-test-execution-time-allowance 240 2>&1 | tee shots/duo.txt | grep --line-buffered -E "PROBE|SHOT|HIT|error:|failed|passed|Executed" | cut -c1-900
-      - name: Phones
-        if: matrix.kind == 'phones'
-        timeout-minutes: 12
-        run: |
           app=io.speedshift.chimeburst
-          for d in "iPhone 18 Pro" "iPhone 17e"; do
-            id=$(xcrun simctl list devices available -j | jq -r --arg n "$d" "$PICK"); t=$(echo "$d" | tr ' ' '-'); echo "== $d $id"; date
-            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" >/dev/null; date
-            xcrun simctl install "$id" $(ls -d dd/Build/Products/*-iphonesimulator/Chimeburst.app | head -1)
-            snap() { xcrun simctl io "$id" screenshot --type=png raw.png >/dev/null 2>&1 && sips -s format jpeg -s formatOptions 85 raw.png --out "shots/$t-$1.jpg" >/dev/null; }
-            xcrun simctl launch "$id" $app -furthest 24; sleep 8; snap welcome
-            for n in 9 45; do
-              xcrun simctl terminate "$id" $app || true
-              SIMCTL_CHILD_AUTOPLAY=1 xcrun simctl launch "$id" $app -furthest $n; sleep 3
-              for k in 1 2 3 4; do snap "$n-$k"; sleep 1; done
-            done
-            xcrun simctl spawn "$id" launchctl list | grep -i chimeburst || echo "NOT RUNNING on $d"
-            xcrun simctl shutdown "$id"
-          done
-          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i chime || echo "no crash reports"
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name|test("iPad Pro 13"))]|last|.udid'); echo $id
+          xcrun simctl boot $id; xcrun simctl bootstatus $id | tail -1; date
+          xcrun simctl install $id $(ls -d dd/Build/Products/*-iphonesimulator/Chimeburst.app | head -1)
+          go() { xcrun simctl terminate $id $app >/dev/null 2>&1 || true; SIMCTL_CHILD_AUTOPLAY=$2 SIMCTL_CHILD_SHAPES="$3" xcrun simctl launch --stdout=$PWD/shots/$1.txt $id $app -furthest $4 >/dev/null; }
+          snap() { xcrun simctl io $id screenshot --type=png shots/$1.png >/dev/null 2>&1; }
+          S="closed,466,678,0,0,0,0 closedside,678,466,0,0,0,0 open,669,951,0,0,0,0 openside,951,669,0,0,0,0 laptop,669,951,0,0,0,0,h book,951,669,0,0,0,0,v half,475,669,0,0,0,0"
+          for s in $S; do n=${s%%,*}; go s-$n-welcome "" $s 24; sleep 5; snap s-$n-welcome; go s-$n-play 1 $s 9; sleep 7; snap s-$n-play; go s-$n-lost lose $s 9; sleep 12; snap s-$n-lost; done
+          for l in 9 15; do go fold-$l start "open,669,951,0,0,0,0 laptop,669,951,0,0,0,0,h closed,466,678,0,0,0,0 openside,951,669,0,0,0,0 book,951,669,0,0,0,0,v" $l; sleep 17; done
+          xcrun simctl terminate $id $app; ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i chime || echo "no crash reports"
       - name: Put them on a branch of their own
         if: always()
         run: |
