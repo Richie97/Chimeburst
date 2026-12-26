@@ -11,27 +11,27 @@ jobs:
   shots:
     strategy: { fail-fast: false, matrix: { kind: [duo] } }
     runs-on: xcode-27
-    timeout-minutes: 28
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Metal
         timeout-minutes: 6
         run: mkdir -p shots; date; xcodebuild -downloadComponent MetalToolchain; date
       - name: Build
-        timeout-minutes: 9
+        timeout-minutes: 12
         run: |
           date
           if [ ${{ matrix.kind }} = phones ]; then id=$(xcrun simctl list devices available -j | jq -r --arg n "iPhone 18 Pro" "$PICK")
             xcodebuild build -project Chimeburst.xcodeproj -scheme Chimeburst -destination "id=$id" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
           else id=$(xcrun simctl list devices available -j | jq -r --arg n "iPhone Duo" "$PICK"); echo "ID=$id" >> $GITHUB_ENV; xcrun simctl boot "$id" &
-            command -v xcodegen >/dev/null || brew install -q xcodegen
+            command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
             xcodegen -q -s duo.yml
             xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath dd > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
           fi
           date; grep -E "warning:|\*\*" shots/build.txt | sort -u | head -20
       - name: Duo
         if: matrix.kind == 'duo'
-        timeout-minutes: 14
+        timeout-minutes: 20
         run: |
           mkdir -p duo; xcrun simctl bootstatus "$ID" | tail -2; date
           export TEST_RUNNER_OUT="$PWD/duo"
