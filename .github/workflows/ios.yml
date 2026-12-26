@@ -2,14 +2,14 @@
 name: Look on iOS 27
 on: { push: { branches: ["store/captures", "store/icon-check"] } }
 permissions: { contents: write }
-concurrency: { group: "look-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: "look-${{ github.sha }}", cancel-in-progress: true }
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
   OUT_BRANCH: ${{ github.ref_name == 'store/captures' && 'store/captures-out' || 'store/icon-out' }}
   PICK: '[.devices|to_entries[]|select(.key|contains("iOS-27"))|.value[]|select(.name==$n)]|last|.udid'
 jobs:
   shots:
-    strategy: { fail-fast: false, matrix: { kind: [phones, duo] } }
+    strategy: { fail-fast: false, matrix: { kind: [duo] } }
     runs-on: xcode-27
     timeout-minutes: 28
     steps:
