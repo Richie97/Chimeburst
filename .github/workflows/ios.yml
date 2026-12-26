@@ -23,7 +23,8 @@ jobs:
           date
           if [ ${{ matrix.kind }} = phones ]; then id=$(xcrun simctl list devices available -j | jq -r --arg n "iPhone 18 Pro" "$PICK")
             xcodebuild build -project Chimeburst.xcodeproj -scheme Chimeburst -destination "id=$id" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
-          else id=$(xcrun simctl list devices available -j | jq -r --arg n "iPhone Duo" "$PICK"); echo "ID=$id" >> $GITHUB_ENV; xcrun simctl boot "$id" &
+          else xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|Duo"
+            id=$(xcrun simctl list devices available -j | jq -r '[.devices|to_entries[]|select(.key|contains("iOS-27-2"))|.value[]|select(.name=="iPhone Duo")]|last|.udid'); echo "ID=$id" >> $GITHUB_ENV; xcrun simctl boot "$id" &
             command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
             xcodegen -q -s duo.yml
             xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath dd > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
