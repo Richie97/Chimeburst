@@ -1,0 +1,214 @@
+import ChimeRules
+import SwiftUI
+
+struct ContentView: View {
+    @ObservedObject var game: Game
+
+    private let ink = Color(red: 1, green: 0.94, blue: 0.86)
+    private let gold = Color(red: 1, green: 0.79, blue: 0.24)
+    private let plum = Color(red: 0.17, green: 0.09, blue: 0.2)
+
+    var body: some View {
+        ZStack {
+            GameView(game: game)
+                .ignoresSafeArea()
+                .accessibilityLabel("Game area. Touch a direction and the two arms clap there.")
+            VStack(spacing: 6) {
+                header
+                if game.screen != .welcome { counter }
+                Spacer()
+                if game.screen == .playing {
+                    NoticeLine(notice: game.notice, gold: gold)
+                } else {
+                    card
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 16)
+        }
+        .foregroundStyle(ink)
+        .fontDesign(.rounded)
+        .background(Color.black)
+    }
+
+    // MARK: The top of the screen
+
+    private var header: some View {
+        HStack {
+            if game.screen != .welcome {
+                if game.level.isRush {
+                    Label("\(game.seconds)", systemImage: "timer")
+                        .font(.system(size: 22, weight: .heavy))
+                        .monospacedDigit()
+                        .foregroundStyle(game.seconds <= 3 ? Color.red : gold)
+                        .accessibilityLabel("\(game.seconds) seconds left")
+                } else {
+                    clapDots
+                }
+            }
+            Spacer()
+            Button {
+                game.isMuted.toggle()
+            } label: {
+                Image(systemName: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                    .font(.system(size: 18, weight: .semibold))
+                    .frame(width: 46, height: 46)
+                    .background(ink.opacity(0.12), in: Circle())
+            }
+            .accessibilityLabel(game.isMuted ? "Turn sound on" : "Mute sound")
+        }
+        .frame(height: 50)
+    }
+
+    private var clapDots: some View {
+        HStack(spacing: 6) {
+            ForEach(0..<max(game.level.claps, game.claps), id: \.self) { k in
+                Circle()
+                    .strokeBorder(gold, lineWidth: 2)
+                    .background(Circle().fill(k < game.claps ? gold : .clear))
+                    .frame(width: 13, height: 13)
+                    .opacity(k < game.claps ? 1 : 0.4)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(game.claps) claps left")
+    }
+
+    private var counter: some View {
+        VStack(spacing: 0) {
+            Text(game.count, format: .number)
+                .font(.system(size: 42, weight: .heavy))
+                .monospacedDigit()
+            Text("of \(game.level.goal) to burst")
+                .font(.system(size: 16, weight: .medium))
+                .opacity(0.8)
+            Text("\(World.title(of: game.number)) · Level \(game.number)")
+                .font(.system(size: 14, weight: .semibold))
+                .opacity(0.6)
+                .padding(.top, 2)
+        }
+        .allowsHitTesting(false)
+    }
+
+    // MARK: Between levels
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.system(size: 32, weight: .heavy))
+            Text(detail).font(.system(size: 17, weight: .medium)).fixedSize(horizontal: false, vertical: true)
+            if game.screen == .welcome && game.furthest > 1 { picker }
+            Button {
+                game.play()
+            } label: {
+                Text(action)
+                    .font(.system(size: 19, weight: .bold))
+                    .foregroundStyle(plum)
+                    .frame(maxWidth: .infinity, minHeight: 54)
+                    .background(gold, in: Capsule())
+            }
+            .padding(.top, 8)
+            if game.screen == .welcome {
+                Link("Privacy and help", destination: WebPages.privacy)
+                    .font(.system(size: 17, weight: .semibold))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            if game.screen != .welcome {
+                Button("Levels") { game.showLevels() }
+                    .font(.system(size: 17, weight: .semibold))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+        }
+        .padding(22)
+        .frame(maxWidth: 440)
+        .background(plum, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+    }
+
+    /// Any level reached so far can be played again.
+    private var picker: some View {
+        HStack {
+            step("chevron.left", by: -1, label: "Level before")
+            VStack(spacing: 0) {
+                Text("Level \(game.number)").font(.system(size: 20, weight: .heavy)).monospacedDigit()
+                Text(World.title(of: game.number)).font(.system(size: 15, weight: .medium)).opacity(0.7)
+            }
+            .frame(maxWidth: .infinity)
+            step("chevron.right", by: 1, label: "Level after")
+        }
+        .padding(.top, 6)
+    }
+
+    private func step(_ symbol: String, by change: Int, label: String) -> some View {
+        Button {
+            game.pick(game.number + change)
+        } label: {
+            Image(systemName: symbol)
+                .font(.system(size: 18, weight: .bold))
+                .frame(width: 48, height: 48)
+                .background(ink.opacity(0.12), in: Circle())
+        }
+        .buttonRepeatBehavior(.enabled)
+        .disabled(!(1...game.furthest).contains(game.number + change))
+        .accessibilityLabel(label)
+    }
+
+    private var action: String {
+        switch game.screen {
+        case .welcome: "Play"
+        case .won: "Level \(game.number + 1)"
+        case .lost, .playing: "Try again"
+        }
+    }
+
+    private var title: String {
+        switch game.screen {
+        case .welcome: "Chimeburst"
+        case .won: game.level.kind == .big ? "\(World.title(of: game.number)) is clear" : "It burst"
+        case .lost, .playing: game.level.isRush ? "Time's up" : game.count > game.level.goal * 7 / 10 ? "So close" : "The ring held"
+        }
+    }
+
+    private var detail: String {
+        switch game.screen {
+        case .welcome:
+            return "Touch where the two arms should clap. Every bead they catch multiplies, until the ring bursts."
+        case .won:
+            let run = game.streak > 1 ? " That's \(game.streak) levels in a row." : ""
+            return "You used \(game.used) claps, and your biggest made \(game.biggest) beads.\(run)"
+        case .lost, .playing:
+            let reached = "You reached \(game.count) of \(game.level.goal)."
+            guard game.help > 0 else { return "\(reached) Let the arms open wide, then clap where the beads are thickest." }
+            let extra = game.level.isRush ? "\(game.help * 3) more seconds" : game.help == 1 ? "1 extra clap" : "\(game.help) extra claps"
+            return "\(reached) You get \(extra) this time."
+        }
+    }
+}
+
+/// A few words that appear and fade.
+private struct NoticeLine: View {
+    let notice: Notice
+    let gold: Color
+    @State private var isShowing = false
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text(notice.title)
+                .font(.system(size: 28, weight: .heavy))
+                .foregroundStyle(gold)
+            if !notice.detail.isEmpty {
+                Text(notice.detail)
+                    .font(.system(size: 18, weight: .semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: 420, minHeight: 96)
+        .opacity(isShowing && !notice.title.isEmpty ? 1 : 0)
+        .animation(.easeOut(duration: 0.25), value: isShowing)
+        .allowsHitTesting(false)
+        .task(id: notice.id) {
+            isShowing = true
+            try? await Task.sleep(for: .seconds(notice.detail.isEmpty ? 1.1 : 5))
+            if !Task.isCancelled { isShowing = false }
+        }
+    }
+}
