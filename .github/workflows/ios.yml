@@ -26,7 +26,7 @@ jobs:
           else id=$(xcrun simctl list devices available -j | jq -r --arg n "iPhone Duo" "$PICK"); echo "ID=$id" >> $GITHUB_ENV; xcrun simctl boot "$id" &
             command -v xcodegen >/dev/null || brew install -q xcodegen
             xcodegen -q -s duo.yml
-            xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "id=$id" -derivedDataPath dd > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
+            xcodebuild build-for-testing -project Duo.xcodeproj -scheme Duo -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath dd > shots/build.txt 2>&1 || { tail -40 shots/build.txt; exit 1; }
           fi
           date; grep -E "warning:|\*\*" shots/build.txt | sort -u | head -20
       - name: Duo

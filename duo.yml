@@ -1,13 +1,17 @@
 name: Duo
 options: { bundleIdPrefix: io.speedshift, deploymentTarget: { iOS: "17.0" } }
-packages: { ChimeRules: { path: ChimeRules } }
 settings: { SWIFT_VERSION: "5.0", CODE_SIGN_IDENTITY: "-", SWIFT_OPTIMIZATION_LEVEL: "-O" }
 targets:
+  ChimeRules:
+    type: framework
+    platform: iOS
+    sources: [ChimeRules/Sources/ChimeRules]
+    settings: { GENERATE_INFOPLIST_FILE: "YES", PRODUCT_BUNDLE_IDENTIFIER: io.speedshift.chimerules, BUILD_LIBRARY_FOR_DISTRIBUTION: "NO" }
   Chimeburst:
     type: application
     platform: iOS
     sources: [App]
-    dependencies: [{ package: ChimeRules }]
+    dependencies: [{ target: ChimeRules }]
     settings:
       INFOPLIST_FILE: Config/Info.plist
       GENERATE_INFOPLIST_FILE: "YES"
