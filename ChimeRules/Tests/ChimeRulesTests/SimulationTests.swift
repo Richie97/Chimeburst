@@ -191,6 +191,23 @@ final class SimulationTests: XCTestCase {
         XCTAssertGreaterThan(game.used, 3)
     }
 
+    func testTheClockWaitsForAPressAfterAFold() {
+        var level = Level(goal: 100_000, claps: 0, start: 40)
+        level.seconds = 20
+        let game = Simulation(level: level, seed: 3)
+        game.press(at: 1.5)
+        for _ in 0..<240 { _ = game.step() }
+        XCTAssertEqual(game.used, 1)
+        let left = game.timeLeft
+        XCTAssertLessThan(left, 20)
+        game.pauseClock()
+        for _ in 0..<600 { _ = game.step() }
+        XCTAssertEqual(game.timeLeft, left)
+        game.press(at: 0)
+        for _ in 0..<120 { _ = game.step() }
+        XCTAssertLessThan(game.timeLeft, left)
+    }
+
     func testACrackLetsBeadsOut() {
         var level = Level(goal: 400, claps: 20, start: 60)
         level.crack = 0.25

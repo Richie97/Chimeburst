@@ -117,6 +117,8 @@ public final class Simulation {
     public private(set) var time: Float = 0
     /// Seconds left in a rush.
     public private(set) var timeLeft: Float
+    /// True while the clock waits for the player to touch the ring again.
+    private var clockWaits = false
     /// Middle of the crack, if the level has one.
     public private(set) var crack: Float?
     public private(set) var escapes: [Escape] = []
@@ -207,6 +209,7 @@ public final class Simulation {
     @discardableResult
     public func press(at angle: Float) -> Bool {
         guard state == .playing, claps > 0 || level.isRush, phase != .closing else { return false }
+        clockWaits = false
         if phase == .springing && springTime < 0.22 {
             queued = angle
             return true
@@ -221,6 +224,11 @@ public final class Simulation {
         left = span
         events.append(.swing(seconds: span))
         return true
+    }
+
+    /// Stops the clock of a rush until the next press, for when the player's hands are busy with the phone.
+    public func pauseClock() {
+        clockWaits = true
     }
 
     /// Bends the meeting point while the arms swing. It has to stay between them.
@@ -514,7 +522,7 @@ public final class Simulation {
         if let old = arc { arc = turned(old + level.arcDrift * dt) }
         if let old = crack { crack = turned(old + 0.16 * dt) }
         // The clock waits for the first clap.
-        if level.isRush && state == .playing && used > 0 { timeLeft = max(0, timeLeft - dt) }
+        if level.isRush && state == .playing && used > 0 && !clockWaits { timeLeft = max(0, timeLeft - dt) }
     }
 
     /// Returns true on the step when the arms meet.

@@ -24,7 +24,7 @@ After every second loss on a level the game gives one more clap, up to three, so
 
 ## Run it on your iPhone
 
-You need Xcode 27 and an Apple account. The free kind works.
+You need Xcode 27.1 or later and an Apple account. The free kind works.
 
 1. Open `Chimeburst.xcodeproj`.
 2. Select the **Chimeburst** target, open **Signing & Capabilities**, and pick your team. If Xcode says the bundle identifier is taken, change `io.speedshift.chimeburst` to one of your own.
@@ -66,6 +66,7 @@ To upload again without a merge, open **Actions > iOS** and press **Run workflow
 ## What's where
 
 - `ChimeRules/` holds the whole game with no drawing and no sound: beads, arms, ring, claps, special beads and levels.
+- `ChimeRules/Sources/ChimeRules/Stage.swift` decides where the ring and the words go in a window of any shape, iPhone Duo's two screens and its fold included.
 - `App/Game.swift` runs the rules and passes what happens to the sound, the haptics and the screen.
 - `App/Renderer.swift` and `App/Shaders.metal` draw it with Metal.
 - `App/AppIcon.icon` is the app icon. Open it with Icon Composer, which comes with Xcode.

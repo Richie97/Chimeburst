@@ -53,6 +53,8 @@ final class Game: ObservableObject {
     private let sound = SoundEngine()
     private let haptics = HapticEngine()
     private var cardDelay: Float?
+    /// Seconds the round still waits, while the phone is being folded.
+    private var hold: Float = 0
     private var demoWait: Float = 0
     /// Times this level has been lost since it was last won.
     private var losses = 0
@@ -98,6 +100,7 @@ final class Game: ObservableObject {
         finger = nil
         leftover = 0
         cardDelay = nil
+        hold = 0
         count = simulation.count
         claps = simulation.claps
         seconds = Int(level.seconds)
@@ -105,8 +108,19 @@ final class Game: ObservableObject {
         show(Notice.opening(number, level))
     }
 
-    func press(at angle: Float) {
+    /// The window changed shape: the phone was opened, closed, half folded or turned. The round stands still for
+    /// a moment, so a thumb that slips on the way costs no clap, and the clock of a rush waits for the next press.
+    /// A clap already on its way keeps its direction, because the finger is now somewhere else on the ring.
+    func windowChanged() {
         guard screen == .playing else { return }
+        hold = 0.9
+        simulation.pauseClock()
+        finger = nil
+        haptics.setClosing(0, fill: 0)
+    }
+
+    func press(at angle: Float) {
+        guard screen == .playing, hold <= 0 else { return }
         if simulation.press(at: angle) { finger = angle }
     }
 
@@ -119,6 +133,10 @@ final class Game: ObservableObject {
     /// Called once for every frame.
     func advance(by passed: Float) {
         guard isActive else { return }
+        if hold > 0 {
+            hold -= min(passed, 0.05)
+            return
+        }
         if screen == .welcome { demonstrate(passed) }
         leftover += min(passed, 0.05)
         while leftover >= Simulation.stepLength {

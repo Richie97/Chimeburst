@@ -9,55 +9,101 @@ struct ContentView: View {
     private let plum = Color(red: 0.17, green: 0.09, blue: 0.2)
 
     var body: some View {
-        ZStack {
-            GameView(game: game)
-                .ignoresSafeArea()
-                .accessibilityLabel("Game area. Touch a direction and the two arms clap there.")
-            VStack(spacing: 6) {
-                header
-                if game.screen != .welcome { counter }
-                Spacer()
-                if game.screen == .playing {
-                    NoticeLine(notice: game.notice, gold: gold)
-                } else {
-                    card
-                }
+        GeometryReader { proxy in
+            let edges = proxy.safeAreaInsets
+            let window = CGSize(width: proxy.size.width + edges.leading + edges.trailing, height: proxy.size.height + edges.top + edges.bottom)
+            let stage = Stage(
+                window: window,
+                edges: Stage.Edges(top: edges.top, left: edges.leading, bottom: edges.bottom, right: edges.trailing),
+                crease: crease(in: proxy)
+            )
+            ZStack(alignment: .topLeading) {
+                GameView(game: game, window: window, stage: stage)
+                    .ignoresSafeArea()
+                    .accessibilityLabel("Game area. Touch a direction and the two arms clap there.")
+                let place = game.screen == .playing ? stage.panel : stage.card
+                words(on: stage)
+                    .frame(width: place.width, height: place.height)
+                    .offset(x: place.minX - edges.leading, y: place.minY - edges.top)
+                    .animation(.smooth(duration: 0.35), value: stage)
+                muteButton
+                    .frame(height: 50)
+                    .padding(.horizontal, 20)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 16)
         }
         .foregroundStyle(ink)
         .fontDesign(.rounded)
         .background(Color.black)
     }
 
-    // MARK: The top of the screen
+    /// The fold of a half open iPhone Duo, in the window's own points. Nil while it's closed or flat.
+    private func crease(in proxy: GeometryProxy) -> CGRect? {
+        guard #available(iOS 27.1, *) else { return nil }
+        return proxy.reservedRegions(kind: .division, layoutDirectionBehavior: .fixed).first?.frame
+            .offsetBy(dx: proxy.safeAreaInsets.leading, dy: proxy.safeAreaInsets.top)
+    }
 
-    private var header: some View {
-        HStack {
-            if game.screen != .welcome {
-                if game.level.isRush {
-                    Label("\(game.seconds)", systemImage: "timer")
-                        .font(.system(size: 22, weight: .heavy))
-                        .monospacedDigit()
-                        .foregroundStyle(game.seconds <= 3 ? Color.red : gold)
-                        .accessibilityLabel("\(game.seconds) seconds left")
-                } else {
-                    clapDots
+    private func words(on stage: Stage) -> some View {
+        VStack(spacing: 6) {
+            if game.screen == .playing {
+                status(on: stage)
+                counter
+                Spacer()
+                NoticeLine(notice: game.notice, gold: gold)
+            } else {
+                if !stage.isSplit { status(on: stage) }
+                // The card needs most of a short panel. The count goes first, and then the card scrolls.
+                ViewThatFits(in: .vertical) {
+                    VStack(spacing: 6) {
+                        if game.screen != .welcome { counter }
+                        Spacer(minLength: 0)
+                        card
+                    }
+                    VStack(spacing: 6) {
+                        Spacer(minLength: 0)
+                        card
+                    }
+                    ScrollView { card }.scrollIndicators(.hidden)
                 }
             }
-            Spacer()
-            Button {
-                game.isMuted.toggle()
-            } label: {
-                Image(systemName: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
-                    .font(.system(size: 18, weight: .semibold))
-                    .frame(width: 46, height: 46)
-                    .background(ink.opacity(0.12), in: Circle())
-            }
-            .accessibilityLabel(game.isMuted ? "Turn sound on" : "Mute sound")
         }
-        .frame(height: 50)
+    }
+
+    // MARK: The top of the screen
+
+    private func status(on stage: Stage) -> some View {
+        clapsOrClock
+            .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50, alignment: .leading)
+            .padding(.trailing, stage.isSplit ? 0 : 54)
+    }
+
+    @ViewBuilder private var clapsOrClock: some View {
+        if game.screen != .welcome {
+            if game.level.isRush {
+                Label("\(game.seconds)", systemImage: "timer")
+                    .font(.system(size: 22, weight: .heavy))
+                    .monospacedDigit()
+                    .foregroundStyle(game.seconds <= 3 ? Color.red : gold)
+                    .accessibilityLabel("\(game.seconds) seconds left")
+            } else {
+                clapDots
+            }
+        } else {
+            Color.clear.allowsHitTesting(false)
+        }
+    }
+
+    private var muteButton: some View {
+        Button {
+            game.isMuted.toggle()
+        } label: {
+            Image(systemName: game.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                .font(.system(size: 18, weight: .semibold))
+                .frame(width: 46, height: 46)
+                .background(ink.opacity(0.12), in: Circle())
+        }
+        .accessibilityLabel(game.isMuted ? "Turn sound on" : "Mute sound")
     }
 
     private var clapDots: some View {
