@@ -35,10 +35,18 @@ jobs:
 
   app:
     name: Build the app
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 30
+    # The runner starts on an older Xcode, so this picks the newest release it has. When Apple
+    # releases another, change the number here and in the job below once the runner has it.
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      # Xcode comes without the compiler for the game's shaders, and the runner lacks it for this one.
+      - name: Get the Metal toolchain
+        run: xcodebuild -downloadComponent MetalToolchain
 
       # Unsigned, so a pull request needs no Apple account, and a fork's works too.
       - name: Build the app
@@ -54,8 +62,10 @@ jobs:
     name: Send to TestFlight
     needs: [rules, app]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     # The secrets live in this environment, which should allow the main branch only.
     environment: testflight
     concurrency:
@@ -84,6 +94,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
+
+      - name: Get the Metal toolchain
+        run: xcodebuild -downloadComponent MetalToolchain
 
       # Archived unsigned and signed at export: a signed archive would make a new
       # development certificate on every run, until Apple's limit stops the builds.

@@ -24,7 +24,7 @@ After every second loss on a level the game gives one more clap, up to three, so
 
 ## Run it on your iPhone
 
-You need Xcode 26 and an Apple account. The free kind works.
+You need Xcode 27 and an Apple account. The free kind works.
 
 1. Open `Chimeburst.xcodeproj`.
 2. Select the **Chimeburst** target, open **Signing & Capabilities**, and pick your team. If Xcode says the bundle identifier is taken, change `io.speedshift.chimeburst` to one of your own.
@@ -43,7 +43,7 @@ swift test -c release -Xswiftc -enable-testing --package-path ChimeRules
 
 ## TestFlight
 
-`.github/workflows/ios.yml` tests the rules and builds the app on every pull request. When one is merged to `main`, it also signs the app and sends it to TestFlight. The version is `MARKETING_VERSION` in the Xcode project, and the build number comes from the workflow run.
+`.github/workflows/ios.yml` tests the rules and builds the app on every pull request. When one is merged to `main`, it also signs the app and sends it to TestFlight. The version is `MARKETING_VERSION` in the Xcode project, and the build number comes from the workflow run. `DEVELOPER_DIR` in the workflow's two Mac jobs says which Xcode builds it.
 
 It needs this once:
 
