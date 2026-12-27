@@ -49,6 +49,8 @@ Use a real phone. The simulator has no haptics and doesn't show the real frame r
 
 The Run button builds the Release version, because thousands of bead checks a frame are slow without optimization.
 
+To try a level you haven't reached, open **Product > Scheme > Edit Scheme > Run > Arguments** and add `-furthest 101`, or any other number. The first screen then lets you pick every level up to it, for as long as the argument is there.
+
 ## Test the rules
 
 ```sh
