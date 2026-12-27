@@ -4,30 +4,18 @@ on: { push: { branches: ["store/icon-check"] } }
 permissions: { contents: write }
 concurrency: { group: "look-${{ github.sha }}", cancel-in-progress: true }
 jobs:
-  players:
+  shots:
     strategy:
       fail-fast: false
-      matrix:
-        rules: [today]
-        first: [101, 141, 301, 1001, 20001]
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env: { FIRST: "${{ matrix.first }}" }
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with: { fetch-depth: 0 }
-      - if: matrix.rules == 'today'
-        run: git checkout -q origin/main -- ChimeRules/Sources ChimeRules/Tests/ChimeRulesTests/SimulationTests.swift
-      - run: swift test -c release -Xswiftc -enable-testing --package-path ChimeRules --filter PlayersTests 2>&1 | grep -E "^P |error|passed|failed"
-  shots:
-    if: false
+      matrix: { include: [{out: duo, levels: 101 111}, {out: fold, levels: 121 131}, {out: phone, levels: 143 150}, {out: phones, levels: 291 510}] }
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 30
     env: { DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - run: xcodebuild -downloadComponent MetalToolchain
       - name: Build and take pictures
+        timeout-minutes: 20
         run: |
           set -o pipefail
           app=io.speedshift.chimeburst
@@ -38,10 +26,10 @@ jobs:
           xcrun simctl install "$id" "$(ls -d dd/Build/Products/*-iphonesimulator/Chimeburst.app | head -1)"
           mkdir -p shots
           snap() { xcrun simctl io "$id" screenshot --type=png raw.png >/dev/null 2>&1 && sips -Z 1300 -s format jpeg -s formatOptions 80 raw.png --out "shots/$1.jpg" >/dev/null; }
-          for n in 101 111 121 131 143 150 291 510; do
+          for n in ${{ matrix.levels }}; do date
             xcrun simctl terminate "$id" $app >/dev/null 2>&1 || true
             m=1; [ $n = 121 ] && m=jam
-            SIMCTL_CHILD_AUTOPLAY=$m xcrun simctl launch "$id" $app -furthest $n
+            SIMCTL_CHILD_AUTOPLAY=$m perl -e "alarm 60; exec @ARGV" xcrun simctl launch "$id" $app -furthest $n || true
             sleep 2.5
             for k in $(seq -w 1 22); do snap "$n-$k"; sleep 0.3; done
           done
@@ -52,4 +40,4 @@ jobs:
           cd shots && git init -q -b x
           git -c user.name=ci -c user.email=ci@users.noreply.github.com add .
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Simulator pictures"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "x:store/icon-out"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "x:store/icon-out-${{ matrix.out }}"
